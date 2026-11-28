@@ -96,7 +96,7 @@ footer{text-align:center;color:var(--ice);font-size:12px;margin-top:16px}
 .ov h3{margin:0;font-size:22px;font-weight:700}
 .bd{background:#2a4fd6;color:#fff;font:700 15px ui-monospace,Menlo,Consolas,monospace;padding:6px 12px;border-radius:9px}
 .big{display:flex;align-items:baseline;gap:10px;margin:14px 0}
-.big b{font-size:88px;font-weight:800;line-height:1}.big b span{font-size:inherit;color:inherit}
+.big b{font-size:88px;font-weight:600;line-height:1}.big b span{font-size:inherit;color:inherit}
 .big span{color:var(--ice);font-size:15px}
 .rows{background:#0b1322;border-radius:14px}
 .r{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:center;padding:12px 14px;font-size:14px}
@@ -169,7 +169,7 @@ h1{font-size:clamp(22px,4.6vw,38px);letter-spacing:.06em;text-transform:uppercas
 @media(max-width:760px){.shell{flex-direction:column}.side{width:auto;height:auto;flex-direction:row;overflow-x:auto;padding:8px;z-index:5}.side .sl{display:none}.side .tab{width:auto;white-space:nowrap;padding:9px 12px;font-size:13px}}
 [data-o]{white-space:pre-wrap;outline:none;border-radius:4px}[data-o]:hover{background:rgba(255,255,255,.07)}[data-o]:focus{background:rgba(30,155,224,.25)}
 #ld{position:fixed;inset:0;z-index:99;background:rgba(0,19,58,.94);overflow:hidden}#ld[hidden]{display:none}
-#ld .fp{position:absolute;top:40%;left:-380px;width:360px;animation:fly 2.6s linear forwards}#ld p{position:absolute;bottom:38%;width:100%;text-align:center;color:var(--ice);font-weight:700;letter-spacing:.1em;margin:0}
+#ld .fp{position:absolute;top:40%;left:-620px;display:flex;align-items:center;animation:fly 2.6s linear forwards}#ld p{position:absolute;bottom:38%;width:100%;text-align:center;color:var(--ice);font-weight:700;letter-spacing:.1em;margin:0}
 @keyframes fly{to{left:100%}}
 .pres{margin-top:16px}.ph{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(90deg,#0b3d91,#1546b3 60%,#ee4d2d);border-radius:16px;padding:16px 20px}
 .ph .pl{display:flex;align-items:center;gap:1em;font-size:14px;background:#fff1;border-radius:12px;padding:8px 14px}.ph .pt{flex:1;min-width:220px}.ph h2{margin:0;font-size:24px}.ph p{margin:2px 0 0;opacity:.85}
@@ -179,10 +179,20 @@ h1{font-size:clamp(22px,4.6vw,38px);letter-spacing:.06em;text-transform:uppercas
 .pc .ov{zoom:1.4}@media(max-width:760px){.pc .ov{zoom:1}}.pn{background:#fff8c9;color:#2b2500;border-radius:14px;padding:14px;box-shadow:0 8px 20px #0006;display:flex;flex-direction:column;min-height:320px}
 .pn h3{margin:0 0 8px;font-size:15px;color:#7a5b00}.pn div{flex:1;outline:none;white-space:pre-wrap;font-size:14px;line-height:1.5}
 @media print{.side{display:none}}
+#ld .bn{background:#fff;border-radius:10px;padding:6px 10px;display:flex;align-items:center;height:58px;flex:none;box-shadow:0 4px 14px #0006}#ld .bn svg{height:44px;width:auto;display:block}#ld .bn.s svg{height:32px}#ld .tw{width:18px;height:2px;background:#9fb4d6;flex:none}#ld .pln{width:230px;height:100px;flex:none}
 .side{background:linear-gradient(180deg,#2f7be0,#1a5fc9);border-right:0}.side .sl{color:#fff}.side .tab{color:#e6f0ff}.side .tab:hover{background:rgba(255,255,255,.18)}
 .side .tab span{background:#fff;color:#0b3d91}.side .tab[aria-pressed=true]{background:#fff;color:#0b3d91}.side .tab[aria-pressed=true] span{background:#1a5fc9;color:#fff}
 .nbh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 10px}.nbh h2{margin:0;font-size:24px;flex:1;outline:none}
 .nb{background:repeating-linear-gradient(#fffef7 0 31px,#b7d1f3 31px 32px);color:#14213d;line-height:32px;font-size:16px;padding:0 18px 0 60px;min-height:70vh;border-radius:14px;box-shadow:0 8px 20px #0006;outline:none;white-space:pre-wrap;border-left:3px solid #f19a9a}
+
+.side{background:rgba(150,175,215,.10);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-right:1px solid rgba(255,255,255,.12)}.side .sl{color:#dbe6f7}.side .tab{color:#c4d0e4}.side .tab:hover{background:rgba(255,255,255,.08)}
+.side .tab[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff}.side .tab span,.side .tab[aria-pressed=true] span{background:rgba(255,255,255,.2);color:#fff}
+.nbh{justify-content:center}.nbh h2{text-align:center}
+[data-o]:hover{background:none;box-shadow:0 1px 0 rgba(255,255,255,.35)}[data-o]:focus{background:none;box-shadow:0 1px 0 var(--sky)}[contenteditable]{-webkit-tap-highlight-color:transparent}
+
+body.full .side,body.full .top,body.full footer{display:none}
+#xf{display:none;position:fixed;right:12px;bottom:12px;width:30px;height:30px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font:15px/30px sans-serif;cursor:pointer;z-index:50}
+#xf:hover{background:rgba(255,255,255,.22);color:#fff}body.full #xf{display:block}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -312,7 +322,9 @@ h1{font-size:clamp(22px,4.6vw,38px);letter-spacing:.06em;text-transform:uppercas
   <div class="edb"><button class="g" id="edx">Cancelar</button><button id="eds">Salvar alterações</button></div>
 </div></dialog>
 
-<div id="ld" hidden><div class="fp"><svg viewBox="0 0 360 110"><path d="M100 52h20" stroke="#9fb4d6" stroke-width="2"/><path d="M50 52h6" stroke="#9fb4d6" stroke-width="2"/><circle cx="28" cy="52" r="22" fill="#0b3d91"/><path d="M18 38l10-4 10 6 2 10-6 10-6 12-8-8-4-12z" fill="#fff"/><circle cx="78" cy="52" r="22" fill="#ee4d2d"/><path d="M66 46h24l-2 20H68z" fill="#fff"/><path d="M73 46v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="3"/><path d="M215 48l35-34h18l-20 34z" fill="#9fb4d6"/><path d="M132 46l-14-30h22l22 30z" fill="#1e9be0"/><path d="M120 55q0-11 30-11h150q45 2 52 11-7 9-52 11H150q-30 0-30-11z" fill="#fff"/><path d="M318 49q16 1 24 6h-24z" fill="#1e9be0"/><rect x="135" y="55" width="190" height="4" fill="#1e9be0"/><path d="M205 62l45 36h22l-24-36z" fill="#cfe0ff"/></svg></div><p>CARREGANDO…</p></div>
+<div id="ld" hidden><div class="fp"><div class="bn" id="lga"></div><i class="tw"></i><div class="bn s" id="lgs"></div><i class="tw"></i><svg class="pln" viewBox="110 0 250 110"><path d="M215 48l35-34h18l-20 34z" fill="#9fb4d6"/><path d="M132 46l-14-30h22l22 30z" fill="#1e9be0"/><path d="M120 55q0-11 30-11h150q45 2 52 11-7 9-52 11H150q-30 0-30-11z" fill="#fff"/><path d="M318 49q16 1 24 6h-24z" fill="#1e9be0"/><rect x="135" y="55" width="190" height="4" fill="#1e9be0"/><path d="M205 62l45 36h22l-24-36z" fill="#cfe0ff"/></svg></div><p>CARREGANDO…</p></div>
+
+<button id="xf" title="Sair da apresentação" aria-label="Sair da apresentação">✕</button>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -531,8 +543,13 @@ h1{font-size:clamp(22px,4.6vw,38px);letter-spacing:.06em;text-transform:uppercas
   all("[data-pd]").forEach(b=>b.onclick=()=>{P.dest=b.dataset.pd;saveP();renderPres()});
   all("[data-p]").forEach(el=>el.addEventListener("input",()=>{P[el.dataset.p]=txt(el);saveP()}));
   // ---------- Menu lateral + tela de carregamento
+  {const pm=document.querySelector(".pxmap svg"),sp=document.querySelector(".shp-w svg"); if(pm)$("#lga").innerHTML=pm.outerHTML; if(sp)$("#lgs").innerHTML=sp.outerHTML}
+  const goFull=()=>{document.body.classList.add("full");try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+  const exitFull=()=>{document.body.classList.remove("full");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}};
+  $("#xf").onclick=exitFull;
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("full")});
   const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos"};
-  all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(t.getAttribute("aria-pressed")==="true")return;
+  all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
     all(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
     setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres()},1300);
