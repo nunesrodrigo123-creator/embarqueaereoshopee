@@ -202,6 +202,7 @@ body.full .side,body.full .top,body.full footer{display:none}
 @media(min-width:761px){body:not(.full) .meet{left:calc(50% + 105px)}}
 .pc{max-width:760px;margin:0 auto}
 .pres{max-width:760px;margin-left:auto;margin-right:auto}.pc{max-width:none}
+.pd select{flex:none;max-width:130px;background:#0b1730;color:var(--ice);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:600 11px Montserrat,sans-serif;opacity:.7}.pd select:hover{opacity:1}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -315,8 +316,8 @@ body.full .side,body.full .top,body.full footer{display:none}
 </div>
 
 <div id="v-apres" hidden><div class="pres">
-  <div class="ph"><div class="pl" id="plg"></div><div class="pt"><h2 contenteditable spellcheck="false" data-p="pt">Reunião de operação · Embarque Aéreo</h2><p contenteditable spellcheck="false" data-p="ps">Azul Logística × Shopee</p></div><select id="psel" aria-label="Overview"></select></div>
-  <div class="pd" id="ptabs"><button data-pd="MAO">MAO</button><button data-pd="PVH">PVH</button><button data-pd="FOR">FOR</button></div>
+  <div class="ph"><div class="pl" id="plg"></div><div class="pt"><h2 contenteditable spellcheck="false" data-p="pt">Reunião de operação · Embarque Aéreo</h2></div></div>
+  <div class="pd" id="ptabs"><button data-pd="MAO">MAO</button><button data-pd="PVH">PVH</button><button data-pd="FOR">FOR</button><select id="psel" aria-label="Overview"></select></div>
   <div class="pc" id="pcard"></div>
 <div class="meet"><svg viewBox="0 0 46 30"><rect x="4" y="5" width="26" height="18" rx="4"/><path d="M30 12l11-5v16l-11-5"/><path d="M17 27v0M10 28h14"/></svg><span contenteditable spellcheck="false" data-p="meet">Coloque a régua do Meet aqui</span></div></div></div>
 
