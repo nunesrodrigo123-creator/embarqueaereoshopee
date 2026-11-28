@@ -197,6 +197,9 @@ body.full .side,body.full .top,body.full footer{display:none}
 .meet{margin:26px auto 8px;max-width:520px;text-align:center;border:1px dashed rgba(255,255,255,.28);border-radius:14px;padding:10px 14px 8px;color:var(--ice);font-size:12px}.meet svg{width:46px;height:30px;stroke:var(--ice);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 4px}.meet [data-p]{outline:none}
 .nb:hover,.nb:focus{background:repeating-linear-gradient(#fffef7 0 31px,#b7d1f3 31px 32px);box-shadow:none;outline:none}
 .nbh h2:hover,.nbh h2:focus,.ph [data-p]:hover,.ph [data-p]:focus,.meet [data-p]:hover,.meet [data-p]:focus{background:none;box-shadow:0 1px 0 var(--sky)}
+.pc .ov{zoom:1}.pres{padding-bottom:96px}body.apres{overflow:hidden}
+.meet{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));margin:0;z-index:20;background:rgba(0,19,58,.88)}
+@media(min-width:761px){body:not(.full) .meet{left:calc(50% + 105px)}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -542,21 +545,27 @@ body.full .side,body.full .top,body.full footer{display:none}
     all("[data-pd]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pd===P.dest));
     const e=H.find(x=>x.id===sel.value);
     $("#pcard").innerHTML=e?card(P.dest,getD(e)[P.dest],e.date,(e.o||{})[P.dest],e.id):'<p class="empty">Gere um overview no Painel para apresentá-lo aqui.</p>';
+    fitPres();
   }
+  function fitPres(){const el=document.querySelector("#pcard .ov"); if(!el||$("#v-apres").hidden)return;
+    const avail=innerHeight-el.getBoundingClientRect().top-($(".meet").offsetHeight+34); let z=1; el.style.zoom=1;
+    for(let i=0;i<4;i++){const h=el.getBoundingClientRect().height; if(!h)break; z=Math.max(.5,Math.min(1.7,z*avail/h)); el.style.zoom=z}
+    el.style.zoom=z*.98}
+  addEventListener("resize",()=>requestAnimationFrame(fitPres)); $("#pcard").addEventListener("focusout",()=>setTimeout(fitPres,50));
   $("#psel").onchange=renderPres;
   all("[data-pd]").forEach(b=>b.onclick=()=>{P.dest=b.dataset.pd;saveP();renderPres()});
   all("[data-p]").forEach(el=>el.addEventListener("input",()=>{P[el.dataset.p]=txt(el);saveP()}));
   // ---------- Menu lateral + tela de carregamento
   {const pm=document.querySelector(".pxmap svg"),sp=document.querySelector(".shp-w svg"); if(pm)$("#lga").innerHTML=pm.outerHTML; if(sp)$("#lgs").innerHTML=sp.outerHTML}
-  const goFull=()=>{document.body.classList.add("full");try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
-  const exitFull=()=>{document.body.classList.remove("full");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}};
+  const goFull=()=>{document.body.classList.add("full");setTimeout(fitPres,300);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+  const exitFull=()=>{document.body.classList.remove("full");setTimeout(fitPres,150);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}};
   $("#xf").onclick=exitFull;
-  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("full")});
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("full"); setTimeout(fitPres,150)});
   const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos"};
   all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
     all(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
-    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres()},1300);
+    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres()},1300);
     setTimeout(()=>{ld.hidden=true},2600)});
 
 
