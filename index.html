@@ -227,6 +227,25 @@ body.full .side,body.full .top,body.full footer{display:none}
 #pga{margin:0;padding:1px 11px 3px;font-size:17px;line-height:1.2}.pgg{grid-auto-rows:auto;align-content:start}.pg{display:flex;flex-direction:column;justify-content:center;padding:10px 16px 12px}.pg .pm{margin-top:10px}
 .pgr{align-items:center}.pgl{align-items:center}.pgl .pgt{line-height:1;padding:0}#pga{line-height:1;padding:5px 12px;margin:0}
 #pga{position:relative;top:-1px}
+
+/* ===== Overview v3 ===== */
+.ov header.hc{justify-content:center}
+.ov header.hc .bd{font-size:24px;padding:8px 28px;border-radius:10px;letter-spacing:.04em}
+.odt{margin:14px 0 4px;text-align:center;font-size:17px;font-weight:600;color:var(--ice)}
+.odt [data-o]{display:inline-block;min-width:6em}
+.tot{margin:6px 0 16px}
+.tl{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;padding:7px 0;color:#fff;font-size:22px;font-weight:700}
+.tl .tx{text-align:right}
+.sq{display:inline-block;min-width:2.3em;text-align:center;background:var(--sky);color:#fff;border-radius:10px;padding:3px 12px;font-weight:800;font-size:1.1em;line-height:1.25;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.sq [data-o]{display:inline-block;min-width:1.4em}
+.eb{padding:12px 14px}.eb+.eb{border-top:1px solid var(--line)}
+.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;font-size:19px;font-weight:700}
+.eh .sq{margin-left:auto;font-size:1.25em}
+.ed{color:var(--ice);font-weight:600;font-size:16px}
+.ed [data-o]{display:inline-block;min-width:3.5em;border-bottom:1px dashed rgba(255,255,255,.3)}
+.vl{margin-top:8px;min-height:96px;padding:0 6px;font-size:16px;line-height:32px;color:#fff;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);outline:none;white-space:pre-wrap;border-radius:4px}
+.ov .vl[data-o]:hover,.ov .vl[data-o]:focus{background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);box-shadow:none}
+.snap [data-ph]:empty::before{content:none}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -295,13 +314,15 @@ body.full .side,body.full .top,body.full footer{display:none}
 <section class="sec">
   <h2>Overview</h2>
   <div class="grid">
-    <div class="card"><h3 contenteditable data-k="l12">Excedente (lâminas no piso)</h3><div class="val" contenteditable inputmode="numeric" data-k="exc">0</div></div>
-    <div class="card"><h3 contenteditable data-k="l13">Receb. D-1: posições</h3><div class="val" contenteditable inputmode="numeric" data-k="rpos">0</div></div>
-    <div class="card"><h3 contenteditable data-k="l14">Receb. D-1: TOs</h3><div class="val" contenteditable inputmode="numeric" data-k="rtos">0</div></div>
-    <div class="card"><h3 contenteditable data-k="l15">Embarcadas coleta D-1: posições</h3><div class="val" contenteditable inputmode="numeric" data-k="epos">0</div></div>
-    <div class="card"><h3 contenteditable data-k="l16">Embarcadas coleta D-1: TOs</h3><div class="val" contenteditable inputmode="numeric" data-k="eatos">0</div></div>
-    <div class="card"><h3 contenteditable data-k="l17">Voo / data (ex.: AD2025 - 30/11)</h3><div class="val sm" contenteditable data-ph="—" data-k="evoo"></div></div>
-    <div class="card"><h3 contenteditable data-k="l18">Embarcadas coleta D-2: posições excedentes</h3><div class="val" contenteditable inputmode="numeric" data-k="xpos">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l12">Total Recebidas</h3><div class="val" contenteditable inputmode="numeric" data-k="trec">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l13">Total Embarcadas</h3><div class="val" contenteditable inputmode="numeric" data-k="temb">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l14">Total no Piso</h3><div class="val" contenteditable inputmode="numeric" data-k="tpiso">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l15">Embarcadas 1: data (ex.: 25/11)</h3><div class="val sm" contenteditable data-ph="Automático (D-1)" data-k="ed1"></div></div>
+    <div class="card"><h3 contenteditable data-k="l16">Embarcadas 1: quantidade</h3><div class="val" contenteditable inputmode="numeric" data-k="en1">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l17">Embarcadas 1: voos</h3><div class="val sm" contenteditable data-ph="Um por linha. Ex.: AD2025" data-k="ev1"></div></div>
+    <div class="card"><h3 contenteditable data-k="l18">Embarcadas 2: data (ex.: 24/11)</h3><div class="val sm" contenteditable data-ph="Automático (D-2)" data-k="ed2"></div></div>
+    <div class="card"><h3 contenteditable data-k="l19">Embarcadas 2: quantidade</h3><div class="val" contenteditable inputmode="numeric" data-k="en2">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l20">Embarcadas 2: voos</h3><div class="val sm" contenteditable data-ph="Um por linha. Ex.: AD2025" data-k="ev2"></div></div>
   </div>
 </section>
 
@@ -387,7 +408,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   // Valores padrão exibidos para todos os visitantes do site. Edite aqui e faça commit no GitHub.
   // lancado:true = destino com dados lançados; false = aparece como "Nenhum dado lançado" no overview.
   const DEFAULTS={data:"2026-11-26",
-    PVH:{lancado:true,rem:"1",rec:"7",emb:"10",piso:"0",back:"2",rem2:"0",hemb:"0",hrec:"7",proj:"10",fret:"27/nov",obs:"Voo matutino atrasado",voos:""},
+    PVH:{lancado:true,rem:"1",rec:"7",emb:"10",piso:"0",back:"2",rem2:"0",hemb:"0",hrec:"7",proj:"10",fret:"27/nov",obs:"Voo matutino atrasado",voos:"",trec:"17",temb:"14",tpiso:"06"},
     FOR:{lancado:false,rem:"0",rec:"0",emb:"0",piso:"0",back:"0",rem2:"0",hemb:"0",hrec:"0",proj:"0",fret:"",obs:"",voos:""},
     MAO:{lancado:false,rem:"0",rec:"0",emb:"0",piso:"0",back:"0",rem2:"0",hemb:"0",hrec:"0",proj:"0",fret:"",obs:"",voos:""}};
   const KEY="azul-shopee-painel-v2", GL={titulo:1,sub:1};
@@ -399,8 +420,8 @@ body.full .side,body.full .top,body.full footer{display:none}
   const launched=dst=>!!get(dst,"lancado");
   const txt=el=>el.innerText.replace(/\n+$/,"");
   const n=x=>{const v=parseFloat(String(x==null?"0":x).replace(",","."));return isNaN(v)?0:v};
-  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos","exc","rpos","rtos","epos","eatos","evoo","xpos"];
-  const TXT=k=>k==="fret"||k==="obs"||k==="voos"||k==="evoo";
+  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos","trec","temb","tpiso","ed1","en1","ev1","ed2","en2","ev2"];
+  const TXT=k=>k==="fret"||k==="obs"||k==="voos"||k==="ed1"||k==="ev1"||k==="ed2"||k==="ev2";
   const vals=dst=>{const v={};KEYS.forEach(k=>{const g=get(dst,k);v[k]=g==null?(TXT(k)?"":"0"):g});return v};
 
   function metrics(v,lan){
@@ -437,7 +458,7 @@ body.full .side,body.full .top,body.full footer{display:none}
     if(t===d){S.data=d.value;save()}
   });
   document.addEventListener("paste",e=>{if(e.target.isContentEditable){e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text"))}});
-  document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(e.key==="Enter"&&e.target.isContentEditable&&k!=="obs"&&k!=="voos"&&!e.target.dataset.nb){e.preventDefault();e.target.blur()}});
+  document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.k;if(e.key==="Enter"&&e.target.isContentEditable&&k!=="obs"&&k!=="voos"&&k!=="ev1"&&k!=="ev2"&&!e.target.hasAttribute("data-ml")&&!e.target.dataset.nb){e.preventDefault();e.target.blur()}});
 
   // ---------- Overview ----------
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -446,35 +467,32 @@ body.full .side,body.full .top,body.full footer{display:none}
   const lines=s=>String(s).split("\n").map(x=>x.trim()).filter(Boolean);
   const dfmt=ds=>{const p=(ds||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:""};
   const cur=dst=>Object.assign({lancado:launched(dst)},vals(dst));
+  const dmf=(ds,k)=>{const p=(ds||"").split("-"); if(p.length!==3)return ""; const t=new Date(+p[0],+p[1]-1,+p[2]-k); return ("0"+t.getDate()).slice(-2)+"/"+("0"+(t.getMonth()+1)).slice(-2)};
   function card(dst,o,ds,ov,eid){
     ov=ov||{}; const E=(k,d)=>`<span contenteditable spellcheck="false" data-o="${k}">${esc(ov[k]!=null?ov[k]:d)}</span>`;
-    const h=`<header><span class="bd">${E("bd",dst)}</span><h3>${E("t","Shopee")}</h3><small>${E("dt",dfmt(ds))}</small></header>`;
+    const h=`<header class="hc"><span class="bd">${E("bd",dst)}</span></header>`;
     const at=`<article class="ov" data-eid="${eid||""}" data-dst="${dst}">`;
     if(!o||!o.lancado) return `${at}${h}<p class="mut" style="margin-top:14px">${E("nd","Nenhum dado lançado para "+dst)}</p></article>`;
-    const v=o, m=metrics(v,true), pl=(x,a,b,k)=>n(x)>0?`<em class="pill w">${E(k,b)}</em>`:`<em class="pill o">${E(k,a)}</em>`;
-    const voos=lines(v.voos).map((x,i)=>`<div class="sub">${E("vo"+i,x)}</div>`).join("");
-    const dm=k=>{const p=(ds||"").split("-"); if(p.length!==3)return ""; const t=new Date(+p[0],+p[1]-1,+p[2]-k); return ("0"+t.getDate()).slice(-2)+"/"+("0"+(t.getMonth()+1)).slice(-2)};
+    const v=o, sq=(k,d)=>`<b class="sq">${E(k,d)}</b>`;
+    const tl=(lk,l,k,d)=>`<div class="tl"><span class="tx">${E(lk,l)}</span>${sq(k,d)}</div>`;
+    const eb=i=>`<div class="eb"><div class="eh">${E("el"+i,"Embarcadas")}<span class="ed">${E("ed"+i,v["ed"+i]||dmf(ds,i))}</span>${sq("en"+i,v["en"+i]||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="ev${i}" data-ml data-ph="Voos — um por linha">${esc(ov["ev"+i]!=null?ov["ev"+i]:(v["ev"+i]||""))}</div></div>`;
     return `${at}${h}
-      <h4 class="pisoh">${E("ph","Lâminas no piso")}</h4>
-      <div class="duo"><div><b>${E("ex",n(v.exc))}</b><span>${E("exl","excedente")}</span></div><div><b>${E("bk",n(v.back))}</b><span>${E("bkl","backlog")}</span></div></div>
-      <div class="rows">
-        <div class="r2">${E("rc","📦 Receb. "+dm(1)+" ➜ "+n(v.rpos)+" pos/"+n(v.rtos)+" TOs")}</div>
-        <div class="r2">${E("em","✈︎ Embarcadas coleta "+dm(1)+" ➜ "+n(v.epos)+" pos/"+n(v.eatos)+" TOs"+(v.evoo?" "+v.evoo:""))}</div>
-        <div class="r2">${E("l4","✈︎ Embarcadas coleta "+dm(2)+" ➜ "+n(v.xpos)+" posições excedentes")}</div>
-      </div>${voos}
+      <div class="odt">${E("odt",dfmt(ds))}</div>
+      <div class="tot">${tl("lr","Total Recebidas -","trec",v.trec||"0")}${tl("le","Total Embarcadas -","temb",v.temb||"0")}${tl("lp","Total no Piso -","tpiso",v.tpiso||"0")}</div>
+      <div class="rows">${eb(1)}${eb(2)}</div>
       <div class="sep"></div>
       <h4>${E("l5","Previsão")}</h4><p>${E("pv","Acordado embarque: "+lam(v.proj)+(v.fret?" · Fretamentos: "+v.fret:""))}</p>
-      <h4>${E("l6","Observação/ocorrências")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
+      <h4>${E("l6","Observação/Ocorrências")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
   }
   function textFor(dst,o,ds,ov){
     const T=(k,d)=>ov&&ov[k]!=null?ov[k]:d;
-    if(!o||!o.lancado) return `*${dst} · Shopee*\nNenhum dado lançado.`;
-    const v=o, dm=k=>{const p=(ds||"").split("-"); if(p.length!==3)return ""; const t=new Date(+p[0],+p[1]-1,+p[2]-k); return ("0"+t.getDate()).slice(-2)+"/"+("0"+(t.getMonth()+1)).slice(-2)};
-    return [`*${dst} · Shopee* (${dfmt(ds)})`,`${T("ph","Lâminas no piso")}: ${T("ex",n(v.exc))} ${T("exl","excedente")} | ${T("bk",n(v.back))} ${T("bkl","backlog")}`,
-      T("rc","📦 Receb. "+dm(1)+" ➜ "+n(v.rpos)+" pos/"+n(v.rtos)+" TOs"),
-      T("em","✈︎ Embarcadas coleta "+dm(1)+" ➜ "+n(v.epos)+" pos/"+n(v.eatos)+" TOs"+(v.evoo?" "+v.evoo:"")),
-      T("l4","✈︎ Embarcadas coleta "+dm(2)+" ➜ "+n(v.xpos)+" posições excedentes")]
-      .concat(lines(v.voos).map(x=>"  • "+x),[`Acordado embarque: ${n(v.proj)}${v.fret?" | Fretamentos: "+v.fret:""}`,`Observação/ocorrências: ${T("ob",v.obs||"sem observações")}`]).join("\n");
+    if(!o||!o.lancado) return `*${dst}*\nNenhum dado lançado.`;
+    const v=o, blk=i=>[`${T("el"+i,"Embarcadas")} ${T("ed"+i,v["ed"+i]||dmf(ds,i))} - ${T("en"+i,v["en"+i]||"0")}`].concat(lines(T("ev"+i,v["ev"+i]||"")).map(x=>"  • "+x));
+    return [`*${T("bd",dst)}*`,T("odt",dfmt(ds)),
+      `${T("lr","Total Recebidas -")} ${T("trec",v.trec||"0")}`,
+      `${T("le","Total Embarcadas -")} ${T("temb",v.temb||"0")}`,
+      `${T("lp","Total no Piso -")} ${T("tpiso",v.tpiso||"0")}`]
+      .concat(blk(1),blk(2),[T("pv","Acordado embarque: "+n(v.proj)+(v.fret?" | Fretamentos: "+v.fret:"")),`${T("l6","Observação/Ocorrências")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
   const copy=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>alert(msg))}catch(e){prompt("Copie:",t)}};
   // ---------- Histórico: Overviews gerados ----------
@@ -529,7 +547,7 @@ body.full .side,body.full .top,body.full footer{display:none}
     if(!window.html2canvas) return Promise.resolve(null);
     const hr=new Date(e.ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     const cs=DESTS.filter(x=>getD(e)[x]&&getD(e)[x].lancado).map(x=>card(x,getD(e)[x],e.date,(e.o||{})[x],e.id)).join("");
-    const el=document.createElement("div"); el.className="cap";
+    const el=document.createElement("div"); el.className="cap snap";
     el.style.cssText="position:fixed;left:-99999px;top:0;width:920px";
     el.innerHTML=`<div class="caph">Embarque Aéreo Shopee · ${dfmt(e.date)} · ${hr}</div><div class="hg">${cs}</div>`;
     document.body.appendChild(el);
@@ -562,7 +580,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   }
 
   // editor
-  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog","n"],["exc","Excedente (lâminas no piso)","n"],["rpos","Receb. D-1: posições","n"],["rtos","Receb. D-1: TOs","n"],["epos","Embarcadas coleta D-1: posições","n"],["eatos","Embarcadas coleta D-1: TOs","n"],["evoo","Voo / data (ex.: AD2025 - 30/11)","t"],["xpos","Embarcadas coleta D-2: posições excedentes","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["obs","Observação/ocorrências","ta"]];
+  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog","n"],["trec","Total Recebidas","n"],["temb","Total Embarcadas","n"],["tpiso","Total no Piso","n"],["ed1","Embarcadas 1: data","t"],["en1","Embarcadas 1: quantidade","n"],["ed2","Embarcadas 2: data","t"],["en2","Embarcadas 2: quantidade","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["ev1","Embarcadas 1: voos (um por linha)","ta"],["ev2","Embarcadas 2: voos (um por linha)","ta"],["obs","Observação/Ocorrências","ta"]];
   const ed=$("#ed"); let E=null, eDest="PVH";
   $("#edf").innerHTML=FIELDS.map(f=>`<label>${f[1]}${f[2]==="ta"?`<textarea id="ef-${f[0]}" rows="3"></textarea>`:`<input id="ef-${f[0]}" type="text"${f[2]==="n"?' inputmode="decimal"':""}>`}</label>`).join("");
   $("#edc").innerHTML=DESTS.map(x=>`<button class="chip" data-e="${x}" aria-pressed="false">${x}</button>`).join("");
