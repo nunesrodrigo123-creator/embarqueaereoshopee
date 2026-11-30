@@ -219,6 +219,7 @@ body.full .side,body.full .top,body.full footer{display:none}
 .pm strong:empty::before{content:"—";opacity:.35}
 .pgg{grid-template-columns:1fr}.pgl{display:flex;align-items:center;gap:8px}.pgl .pgt{margin:0}#pga{padding:2px 12px;font-size:17px;line-height:1.3}
 .pgr{margin:10px 0 8px}
+#pga{margin:0;padding:1px 11px 3px;font-size:17px;line-height:1.2}.pgg{grid-auto-rows:1fr}.pg{display:flex;flex-direction:column;justify-content:center}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -569,9 +570,9 @@ body.full .side,body.full .top,body.full footer{display:none}
     fitPres();
   }
   function fitPres(){const el=!$("#v-apres").hidden?document.querySelector("#pcard .ov"):(!$("#v-prog").hidden?$("#pgg"):null); if(!el)return;
-    const mt=el.closest("#v-apres,#v-prog").querySelector(".meet"), avail=innerHeight-el.getBoundingClientRect().top-(mt.offsetHeight+34); let z=1; el.style.zoom=1;
-    for(let i=0;i<4;i++){const h=el.getBoundingClientRect().height; if(!h)break; z=Math.max(.5,Math.min(1.1,z*avail/h)); el.style.zoom=z}
-    el.style.zoom=z*.98}
+    const mt=el.closest("#v-apres,#v-prog").querySelector(".meet"), avail=innerHeight-el.getBoundingClientRect().top-(mt.offsetHeight+34); let z=1; el.style.zoom=1; if(el.id==="pgg")el.style.minHeight="";
+    for(let i=0;i<4;i++){const h=el.getBoundingClientRect().height; if(!h)break; z=Math.max(.5,Math.min(el.id==="pgg"?1.15:1.1,z*avail/h)); el.style.zoom=z}
+    el.style.zoom=z*.98; if(el.id==="pgg")el.style.minHeight=Math.max(0,avail/(z*.98))+"px"}
   addEventListener("resize",()=>requestAnimationFrame(fitPres)); $("#pcard").addEventListener("focusout",()=>setTimeout(fitPres,50));
   $("#psel").onchange=renderPres;
   all("[data-pd]").forEach(b=>b.onclick=()=>{P.dest=b.dataset.pd;saveP();renderPres()});
