@@ -246,6 +246,19 @@ body.full .side,body.full .top,body.full footer{display:none}
 .vl{margin-top:8px;min-height:96px;padding:0 6px;font-size:16px;line-height:32px;color:#fff;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);outline:none;white-space:pre-wrap;border-radius:4px}
 .ov .vl[data-o]:hover,.ov .vl[data-o]:focus{background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);box-shadow:none}
 .snap [data-ph]:empty::before{content:none}
+/* ===== Overview v4 ===== */
+.odt{display:none}
+.ic{display:inline-flex;flex:none;width:1.15em;height:1.15em}.ic svg{width:100%;height:100%;display:block}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:18px;font-weight:700;white-space:nowrap}
+.tl .tx{display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.dc{color:var(--ice);font-weight:600;font-size:.8em}
+.dc [data-o]{display:inline-block;min-width:3.4em;text-align:center;border-bottom:1px dashed rgba(255,255,255,.3);padding:0 4px}
+.eh{flex-wrap:nowrap;white-space:nowrap}.eh .sq{margin-left:0}
+.ov h4{display:flex;align-items:center;gap:8px}
+.pc .tot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pc .tl{grid-template-columns:1fr;justify-items:center;gap:8px;padding:12px 6px;background:#0b1322;border-radius:14px;font-size:15px;text-align:center}
+.pc .tl .tx{justify-content:center}.pc .tl .sq{font-size:1.6em}
+@media(max-width:560px){.tl{font-size:14px}.eh{font-size:16px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -314,8 +327,11 @@ body.full .side,body.full .top,body.full footer{display:none}
 <section class="sec">
   <h2>Overview</h2>
   <div class="grid">
+    <div class="card"><h3 contenteditable data-k="l21">Data · Total Recebidas</h3><div class="val sm" contenteditable data-ph="Automático (hoje)" data-k="dtr"></div></div>
     <div class="card"><h3 contenteditable data-k="l12">Total Recebidas</h3><div class="val" contenteditable inputmode="numeric" data-k="trec">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l22">Data · Total Embarcadas</h3><div class="val sm" contenteditable data-ph="Automático (hoje)" data-k="dte"></div></div>
     <div class="card"><h3 contenteditable data-k="l13">Total Embarcadas</h3><div class="val" contenteditable inputmode="numeric" data-k="temb">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l23">Data · Total no Piso</h3><div class="val sm" contenteditable data-ph="Automático (hoje)" data-k="dtp"></div></div>
     <div class="card"><h3 contenteditable data-k="l14">Total no Piso</h3><div class="val" contenteditable inputmode="numeric" data-k="tpiso">0</div></div>
     <div class="card"><h3 contenteditable data-k="l15">Embarcadas 1: data (ex.: 25/11)</h3><div class="val sm" contenteditable data-ph="Automático (D-1)" data-k="ed1"></div></div>
     <div class="card"><h3 contenteditable data-k="l16">Embarcadas 1: quantidade</h3><div class="val" contenteditable inputmode="numeric" data-k="en1">0</div></div>
@@ -420,8 +436,8 @@ body.full .side,body.full .top,body.full footer{display:none}
   const launched=dst=>!!get(dst,"lancado");
   const txt=el=>el.innerText.replace(/\n+$/,"");
   const n=x=>{const v=parseFloat(String(x==null?"0":x).replace(",","."));return isNaN(v)?0:v};
-  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos","trec","temb","tpiso","ed1","en1","ev1","ed2","en2","ev2"];
-  const TXT=k=>k==="fret"||k==="obs"||k==="voos"||k==="ed1"||k==="ev1"||k==="ed2"||k==="ev2";
+  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos","trec","temb","tpiso","ed1","en1","ev1","ed2","en2","ev2","dtr","dte","dtp"];
+  const TXT=k=>k==="fret"||k==="obs"||k==="voos"||k==="dtr"||k==="dte"||k==="dtp"||k==="ed1"||k==="ev1"||k==="ed2"||k==="ev2";
   const vals=dst=>{const v={};KEYS.forEach(k=>{const g=get(dst,k);v[k]=g==null?(TXT(k)?"":"0"):g});return v};
 
   function metrics(v,lan){
@@ -468,30 +484,39 @@ body.full .side,body.full .top,body.full footer{display:none}
   const dfmt=ds=>{const p=(ds||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:""};
   const cur=dst=>Object.assign({lancado:launched(dst)},vals(dst));
   const dmf=(ds,k)=>{const p=(ds||"").split("-"); if(p.length!==3)return ""; const t=new Date(+p[0],+p[1]-1,+p[2]-k); return ("0"+t.getDate()).slice(-2)+"/"+("0"+(t.getMonth()+1)).slice(-2)};
+  const _s=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#1e9be0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const IC={
+    rec:_s('<path d="M16.5 9.4 7.55 4.24"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'),
+    takeoff:_s('<path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17c.97.28 1.58 1.12 1.42 1.95-.1.55-.52 1.04-1.08 1.31l-8.25 4.1a2 2 0 0 1-1.37.15Z"/>'),
+    floor:_s('<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect x="6" y="10" width="12" height="12"/>'),
+    plane:_s('<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>'),
+    trend:_s('<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>'),
+    obs:_s('<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>')
+  };
+  const ic=k=>`<i class="ic">${IC[k]}</i>`;
   function card(dst,o,ds,ov,eid){
     ov=ov||{}; const E=(k,d)=>`<span contenteditable spellcheck="false" data-o="${k}">${esc(ov[k]!=null?ov[k]:d)}</span>`;
     const h=`<header class="hc"><span class="bd">${E("bd",dst)}</span></header>`;
     const at=`<article class="ov" data-eid="${eid||""}" data-dst="${dst}">`;
     if(!o||!o.lancado) return `${at}${h}<p class="mut" style="margin-top:14px">${E("nd","Nenhum dado lançado para "+dst)}</p></article>`;
     const v=o, sq=(k,d)=>`<b class="sq">${E(k,d)}</b>`;
-    const tl=(lk,l,k,d)=>`<div class="tl"><span class="tx">${E(lk,l)}</span>${sq(k,d)}</div>`;
-    const eb=i=>`<div class="eb"><div class="eh">${E("el"+i,"Embarcadas")}<span class="ed">${E("ed"+i,v["ed"+i]||dmf(ds,i))}</span>${sq("en"+i,v["en"+i]||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="ev${i}" data-ml data-ph="Voos — um por linha">${esc(ov["ev"+i]!=null?ov["ev"+i]:(v["ev"+i]||""))}</div></div>`;
+    const tl=(ik,dk,dv,lk,l,k,d)=>`<div class="tl"><span class="dc">${E(dk,dv)}</span><span class="tx">${ic(ik)}${E(lk,l)}</span>${sq(k,d)}</div>`;
+    const eb=i=>`<div class="eb"><div class="eh">${ic("plane")}${E("el"+i,"Embarcadas")}<span class="ed">${E("ed"+i,v["ed"+i]||dmf(ds,i))}</span>${sq("en"+i,v["en"+i]||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="ev${i}" data-ml data-ph="Voos — um por linha">${esc(ov["ev"+i]!=null?ov["ev"+i]:(v["ev"+i]||""))}</div></div>`;
     return `${at}${h}
-      <div class="odt">${E("odt",dfmt(ds))}</div>
-      <div class="tot">${tl("lr","Total Recebidas -","trec",v.trec||"0")}${tl("le","Total Embarcadas -","temb",v.temb||"0")}${tl("lp","Total no Piso -","tpiso",v.tpiso||"0")}</div>
+      <div class="tot">${tl("rec","dr",v.dtr||dmf(ds,0),"lr","Total Recebidas -","trec",v.trec||"0")}${tl("takeoff","de",v.dte||dmf(ds,0),"le","Total Embarcadas -","temb",v.temb||"0")}${tl("floor","dp",v.dtp||dmf(ds,0),"lp","Total no Piso -","tpiso",v.tpiso||"0")}</div>
       <div class="rows">${eb(1)}${eb(2)}</div>
       <div class="sep"></div>
-      <h4>${E("l5","Previsão")}</h4><p>${E("pv","Acordado embarque: "+lam(v.proj)+(v.fret?" · Fretamentos: "+v.fret:""))}</p>
-      <h4>${E("l6","Observação/Ocorrências")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
+      <h4>${ic("trend")}${E("l5","Previsão")}</h4><p>${E("pv","Acordado embarque: "+lam(v.proj)+(v.fret?" · Fretamentos: "+v.fret:""))}</p>
+      <h4>${ic("obs")}${E("l6","Observação/Ocorrências")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
   }
   function textFor(dst,o,ds,ov){
     const T=(k,d)=>ov&&ov[k]!=null?ov[k]:d;
     if(!o||!o.lancado) return `*${dst}*\nNenhum dado lançado.`;
     const v=o, blk=i=>[`${T("el"+i,"Embarcadas")} ${T("ed"+i,v["ed"+i]||dmf(ds,i))} - ${T("en"+i,v["en"+i]||"0")}`].concat(lines(T("ev"+i,v["ev"+i]||"")).map(x=>"  • "+x));
-    return [`*${T("bd",dst)}*`,T("odt",dfmt(ds)),
-      `${T("lr","Total Recebidas -")} ${T("trec",v.trec||"0")}`,
-      `${T("le","Total Embarcadas -")} ${T("temb",v.temb||"0")}`,
-      `${T("lp","Total no Piso -")} ${T("tpiso",v.tpiso||"0")}`]
+    return [`*${T("bd",dst)}*`,
+      `${T("dr",v.dtr||dmf(ds,0))} ${T("lr","Total Recebidas -")} ${T("trec",v.trec||"0")}`,
+      `${T("de",v.dte||dmf(ds,0))} ${T("le","Total Embarcadas -")} ${T("temb",v.temb||"0")}`,
+      `${T("dp",v.dtp||dmf(ds,0))} ${T("lp","Total no Piso -")} ${T("tpiso",v.tpiso||"0")}`]
       .concat(blk(1),blk(2),[T("pv","Acordado embarque: "+n(v.proj)+(v.fret?" | Fretamentos: "+v.fret:"")),`${T("l6","Observação/Ocorrências")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
   const copy=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>alert(msg))}catch(e){prompt("Copie:",t)}};
@@ -580,7 +605,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   }
 
   // editor
-  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog","n"],["trec","Total Recebidas","n"],["temb","Total Embarcadas","n"],["tpiso","Total no Piso","n"],["ed1","Embarcadas 1: data","t"],["en1","Embarcadas 1: quantidade","n"],["ed2","Embarcadas 2: data","t"],["en2","Embarcadas 2: quantidade","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["ev1","Embarcadas 1: voos (um por linha)","ta"],["ev2","Embarcadas 2: voos (um por linha)","ta"],["obs","Observação/Ocorrências","ta"]];
+  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog","n"],["dtr","Data · Total Recebidas","t"],["trec","Total Recebidas","n"],["dte","Data · Total Embarcadas","t"],["temb","Total Embarcadas","n"],["dtp","Data · Total no Piso","t"],["tpiso","Total no Piso","n"],["ed1","Embarcadas 1: data","t"],["en1","Embarcadas 1: quantidade","n"],["ed2","Embarcadas 2: data","t"],["en2","Embarcadas 2: quantidade","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["ev1","Embarcadas 1: voos (um por linha)","ta"],["ev2","Embarcadas 2: voos (um por linha)","ta"],["obs","Observação/Ocorrências","ta"]];
   const ed=$("#ed"); let E=null, eDest="PVH";
   $("#edf").innerHTML=FIELDS.map(f=>`<label>${f[1]}${f[2]==="ta"?`<textarea id="ef-${f[0]}" rows="3"></textarea>`:`<input id="ef-${f[0]}" type="text"${f[2]==="n"?' inputmode="decimal"':""}>`}</label>`).join("");
   $("#edc").innerHTML=DESTS.map(x=>`<button class="chip" data-e="${x}" aria-pressed="false">${x}</button>`).join("");
