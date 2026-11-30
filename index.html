@@ -100,6 +100,11 @@ footer{text-align:center;color:var(--ice);font-size:12px;margin-top:16px}
 .big b{font-size:88px;font-weight:600;line-height:1}.big b span{font-size:inherit;color:inherit}
 .big span{color:var(--ice);font-size:15px}
 .rows{background:#0b1322;border-radius:14px}
+.pisoh{margin:16px 0 0;font-size:18px;font-weight:700;color:var(--ice);text-align:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 18px}
+.duo>div{text-align:center}.duo b{display:block;font-size:104px;font-weight:700;line-height:1;color:#fff;white-space:nowrap}.duo b span{font-size:inherit;color:#fff;margin:0}
+.duo span{display:block;margin-top:8px;color:var(--ice);font-size:18px}
+.r2{padding:12px 14px;font-size:14px;line-height:1.35}.r2+.r2{border-top:1px solid var(--line)}
 .r{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:center;padding:12px 14px;font-size:14px}
 .r+.r{border-top:1px solid var(--line)}
 .r span{color:var(--ice)}
@@ -288,6 +293,19 @@ body.full .side,body.full .top,body.full footer{display:none}
 </section>
 
 <section class="sec">
+  <h2>Overview</h2>
+  <div class="grid">
+    <div class="card"><h3 contenteditable data-k="l12">Excedente (lâminas no piso)</h3><div class="val" contenteditable inputmode="numeric" data-k="exc">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l13">Receb. D-1: posições</h3><div class="val" contenteditable inputmode="numeric" data-k="rpos">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l14">Receb. D-1: TOs</h3><div class="val" contenteditable inputmode="numeric" data-k="rtos">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l15">Embarcadas coleta D-1: posições</h3><div class="val" contenteditable inputmode="numeric" data-k="epos">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l16">Embarcadas coleta D-1: TOs</h3><div class="val" contenteditable inputmode="numeric" data-k="eatos">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l17">Voo / data (ex.: AD2025 - 30/11)</h3><div class="val sm" contenteditable data-ph="—" data-k="evoo"></div></div>
+    <div class="card"><h3 contenteditable data-k="l18">Embarcadas coleta D-2: posições excedentes</h3><div class="val" contenteditable inputmode="numeric" data-k="xpos">0</div></div>
+  </div>
+</section>
+
+<section class="sec">
   <h2>Previsão</h2>
   <div class="grid">
     <div class="card"><h3 contenteditable data-k="l9">Projeção de embarque</h3><div class="val" contenteditable inputmode="numeric" data-k="proj">10</div></div>
@@ -381,8 +399,9 @@ body.full .side,body.full .top,body.full footer{display:none}
   const launched=dst=>!!get(dst,"lancado");
   const txt=el=>el.innerText.replace(/\n+$/,"");
   const n=x=>{const v=parseFloat(String(x==null?"0":x).replace(",","."));return isNaN(v)?0:v};
-  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos"];
-  const vals=dst=>{const v={};KEYS.forEach(k=>{const g=get(dst,k);v[k]=g==null?(k==="fret"||k==="obs"||k==="voos"?"":"0"):g});return v};
+  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos","exc","rpos","rtos","epos","eatos","evoo","xpos"];
+  const TXT=k=>k==="fret"||k==="obs"||k==="voos"||k==="evoo";
+  const vals=dst=>{const v={};KEYS.forEach(k=>{const g=get(dst,k);v[k]=g==null?(TXT(k)?"":"0"):g});return v};
 
   function metrics(v,lan){
     const disp=n(v.rem)+n(v.rec)+n(v.back), emb=n(v.emb), p=disp>0?Math.min(emb/disp,1):0;
@@ -395,7 +414,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   function load(){
     all("[data-k]").forEach(el=>{const k=el.dataset.k; let v;
       if(GL[k]) v=S[k];
-      else{v=get(S.dest,k); if(v==null) v=labDef[k]!=null?labDef[k]:(k==="fret"||k==="obs"||k==="voos"?"":"0")}
+      else{v=get(S.dest,k); if(v==null) v=labDef[k]!=null?labDef[k]:(TXT(k)?"":"0")}
       if(v!=null) el.textContent=v;});
     chips();
   }
@@ -434,32 +453,35 @@ body.full .side,body.full .top,body.full footer{display:none}
     if(!o||!o.lancado) return `${at}${h}<p class="mut" style="margin-top:14px">${E("nd","Nenhum dado lançado para "+dst)}</p></article>`;
     const v=o, m=metrics(v,true), pl=(x,a,b,k)=>n(x)>0?`<em class="pill w">${E(k,b)}</em>`:`<em class="pill o">${E(k,a)}</em>`;
     const voos=lines(v.voos).map((x,i)=>`<div class="sub">${E("vo"+i,x)}</div>`).join("");
+    const dm=k=>{const p=(ds||"").split("-"); if(p.length!==3)return ""; const t=new Date(+p[0],+p[1]-1,+p[2]-k); return ("0"+t.getDate()).slice(-2)+"/"+("0"+(t.getMonth()+1)).slice(-2)};
     return `${at}${h}
-      <div class="big"><b>${E("np",m.noPiso)}</b><span>${E("npl",m.noPiso===1?"lâmina no piso agora":"lâminas no piso agora")}</span></div>
+      <h4 class="pisoh">${E("ph","Lâminas no piso")}</h4>
+      <div class="duo"><div><b>${E("ex",n(v.exc))}</b><span>${E("exl","excedente")}</span></div><div><b>${E("bk",n(v.back))}</b><span>${E("bkl","backlog")}</span></div></div>
       <div class="rows">
-        <div class="r"><strong>${E("l1","Backlog D-2")}</strong><span>${E("v1",lam(v.back))}</span>${pl(v.back,"zerado","pendente","p1")}</div>
-        <div class="r"><strong>${E("l2","Remanescentes")}</strong><span>${E("v2",lam(v.rem))}</span>${pl(v.rem,"zerado","pendente","p2")}</div>
-        <div class="r"><strong>${E("l3","Recebido hoje")}</strong><span>${E("v3",lam(v.hrec))}</span><em class="pill b">${E("p3",n(v.hemb)+" embarcadas")}</em></div>
-      </div>
-      <div class="sep"></div>
-      <div class="line"><span>${E("l4","✈ Embarcou hoje")}</span><strong>${E("v4",lam(v.hemb))}</strong></div>${voos}
+        <div class="r2">${E("rc","📦 Receb. "+dm(1)+" ➜ "+n(v.rpos)+" pos/"+n(v.rtos)+" TOs")}</div>
+        <div class="r2">${E("em","✈︎ Embarcadas coleta "+dm(1)+" ➜ "+n(v.epos)+" pos/"+n(v.eatos)+" TOs"+(v.evoo?" "+v.evoo:""))}</div>
+        <div class="r2">${E("l4","✈︎ Embarcadas coleta "+dm(2)+" ➜ "+n(v.xpos)+" posições excedentes")}</div>
+      </div>${voos}
       <div class="sep"></div>
       <h4>${E("l5","Previsão")}</h4><p>${E("pv","Acordado embarque: "+lam(v.proj)+(v.fret?" · Fretamentos: "+v.fret:""))}</p>
-      <h4>${E("l6","Observação")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
+      <h4>${E("l6","Observação/ocorrências")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
   }
   function textFor(dst,o,ds,ov){
     const T=(k,d)=>ov&&ov[k]!=null?ov[k]:d;
     if(!o||!o.lancado) return `*${dst} · Shopee*\nNenhum dado lançado.`;
-    const v=o, m=metrics(v,true);
-    return [`*${dst} · Shopee* (${dfmt(ds)})`,`Lâminas no piso agora: ${T("np",m.noPiso)}`,`Backlog D-2: ${T("v1",n(v.back))} | Remanescentes: ${T("v2",n(v.rem))}`,`Recebido hoje: ${T("v3",n(v.hrec))} | Embarcou hoje: ${T("v4",n(v.hemb))}`]
-      .concat(lines(v.voos).map(x=>"  • "+x),[`Acordado embarque: ${n(v.proj)}${v.fret?" | Fretamentos: "+v.fret:""}`,`Obs: ${T("ob",v.obs||"sem observações")}`]).join("\n");
+    const v=o, dm=k=>{const p=(ds||"").split("-"); if(p.length!==3)return ""; const t=new Date(+p[0],+p[1]-1,+p[2]-k); return ("0"+t.getDate()).slice(-2)+"/"+("0"+(t.getMonth()+1)).slice(-2)};
+    return [`*${dst} · Shopee* (${dfmt(ds)})`,`${T("ph","Lâminas no piso")}: ${T("ex",n(v.exc))} ${T("exl","excedente")} | ${T("bk",n(v.back))} ${T("bkl","backlog")}`,
+      T("rc","📦 Receb. "+dm(1)+" ➜ "+n(v.rpos)+" pos/"+n(v.rtos)+" TOs"),
+      T("em","✈︎ Embarcadas coleta "+dm(1)+" ➜ "+n(v.epos)+" pos/"+n(v.eatos)+" TOs"+(v.evoo?" "+v.evoo:"")),
+      T("l4","✈︎ Embarcadas coleta "+dm(2)+" ➜ "+n(v.xpos)+" posições excedentes")]
+      .concat(lines(v.voos).map(x=>"  • "+x),[`Acordado embarque: ${n(v.proj)}${v.fret?" | Fretamentos: "+v.fret:""}`,`Observação/ocorrências: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
   const copy=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>alert(msg))}catch(e){prompt("Copie:",t)}};
   // ---------- Histórico: Overviews gerados ----------
   const WAI=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>`;
   const HK="azul-shopee-hist"; let H=[]; try{H=JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){}
   const saveH=()=>{try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}};
-  const blank=()=>{const v={};KEYS.forEach(k=>v[k]=(k==="fret"||k==="obs"||k==="voos")?"":"0");return v};
+  const blank=()=>{const v={};KEYS.forEach(k=>v[k]=TXT(k)?"":"0");return v};
   const getD=e=>(e&&e.d)||{};
   function renderHist(){renderHist0();if(!$("#v-hist").hidden)setTimeout(prerender,120)}
   function renderHist0(){
@@ -540,7 +562,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   }
 
   // editor
-  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog D-2","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["obs","Observação","ta"]];
+  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog","n"],["exc","Excedente (lâminas no piso)","n"],["rpos","Receb. D-1: posições","n"],["rtos","Receb. D-1: TOs","n"],["epos","Embarcadas coleta D-1: posições","n"],["eatos","Embarcadas coleta D-1: TOs","n"],["evoo","Voo / data (ex.: AD2025 - 30/11)","t"],["xpos","Embarcadas coleta D-2: posições excedentes","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["obs","Observação/ocorrências","ta"]];
   const ed=$("#ed"); let E=null, eDest="PVH";
   $("#edf").innerHTML=FIELDS.map(f=>`<label>${f[1]}${f[2]==="ta"?`<textarea id="ef-${f[0]}" rows="3"></textarea>`:`<input id="ef-${f[0]}" type="text"${f[2]==="n"?' inputmode="decimal"':""}>`}</label>`).join("");
   $("#edc").innerHTML=DESTS.map(x=>`<button class="chip" data-e="${x}" aria-pressed="false">${x}</button>`).join("");
