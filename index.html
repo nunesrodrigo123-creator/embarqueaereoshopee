@@ -203,12 +203,23 @@ body.full .side,body.full .top,body.full footer{display:none}
 .pc{max-width:760px;margin:0 auto}
 .pres{max-width:760px;margin-left:auto;margin-right:auto}.pc{max-width:none}
 .pd select{flex:none;max-width:130px;background:#0b1730;color:var(--ice);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:600 11px Montserrat,sans-serif;opacity:.7}.pd select:hover{opacity:1}
+
+.pgt{margin:18px 0 12px;font-size:16px;color:var(--ice);font-weight:600;outline:none}
+.pgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.pg{position:relative;background:rgba(255,255,255,.04);background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px}
+.pg header{display:flex;align-items:center;gap:8px;padding-right:18px}.pg header b{font-size:20px;font-weight:700}.pg header small{margin-left:auto;color:var(--ice);font-size:12px;text-align:right}
+.pg .cc{width:16px;height:16px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;flex:none}.pg .cc::-webkit-color-swatch-wrapper{padding:0}.pg .cc::-webkit-color-swatch{border:0;border-radius:50%}
+.pm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.pm span{display:block;font-size:12px;color:var(--ice)}.pm strong{display:block;font-size:26px;font-weight:700;line-height:1.2}
+.pm u{display:block;height:4px;border-radius:3px;background:var(--c);margin-top:6px;text-decoration:none}
+.pg .x{position:absolute;top:4px;right:6px;background:none;border:0;color:var(--ice);opacity:0;cursor:pointer;padding:0 5px;font-size:17px}.pg:hover .x{opacity:.7}
+.pg [contenteditable]{outline:none}.pg [contenteditable]:hover,.pg [contenteditable]:focus{background:none;box-shadow:0 1px 0 var(--sky)}
+#pga{margin-top:14px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
 <div class="shell">
-<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button></aside>
+<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button></aside>
 <div class="wrap">
 
 <header class="top">
@@ -320,6 +331,8 @@ body.full .side,body.full .top,body.full footer{display:none}
   <div class="pd" id="ptabs"><button data-pd="MAO">MAO</button><button data-pd="PVH">PVH</button><button data-pd="FOR">FOR</button><select id="psel" aria-label="Overview"></select></div>
   <div class="pc" id="pcard"></div>
 <div class="meet"><svg viewBox="0 0 46 30"><rect x="4" y="5" width="26" height="18" rx="4"/><path d="M30 12l11-5v16l-11-5"/><path d="M17 27v0M10 28h14"/></svg><span contenteditable spellcheck="false" data-p="meet">Coloque a régua do Meet aqui</span></div></div></div>
+
+<div id="v-prog" hidden><h2 class="pgt" contenteditable spellcheck="false" data-p="pgt">Por destino</h2><div class="pgg" id="pgg"></div><button class="g" id="pga">+ Adicionar destino</button></div>
 
 <div id="v-pontos" hidden><div class="nbh"><h2 contenteditable spellcheck="false" data-p="ntt">Pontos da reunião</h2></div><div class="nb" contenteditable spellcheck="false" data-p="pts" data-nb="1"></div></div>
 
@@ -564,11 +577,29 @@ body.full .side,body.full .top,body.full footer{display:none}
   const exitFull=()=>{document.body.classList.remove("full");setTimeout(fitPres,150);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}};
   $("#xf").onclick=exitFull;
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("full"); setTimeout(fitPres,150)});
-  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos"};
+  // ---------- Programação (por destino)
+  const PGK="azul-shopee-prog", PAL=["#5b7fe0","#3fbf8f","#f0a35e","#8b7fe0","#e06b8b"], mk=(n,s,c,a,b,d)=>({n,s,c,m:[{l:"Voos",v:a},{l:"Lâminas",v:b},{l:"TOs",v:d}]});
+  let G; try{G=JSON.parse(localStorage.getItem(PGK))}catch(e){}
+  if(!Array.isArray(G)||!G.length)G=[mk("MAO","16 lâm/voo · 557 TOs/voo",PAL[0],"15","240","8.351"),mk("PVH","16 lâm/voo · 869 TOs/voo",PAL[1],"5","80","4.346"),mk("FOR","12,6 lâm/voo · 778 TOs/voo",PAL[2],"5","63","3.891"),mk("BEL","16 lâm/voo",PAL[3],"3","48","0")];
+  const savG=()=>{try{localStorage.setItem(PGK,JSON.stringify(G))}catch(e){}};
+  const num=t=>parseFloat(String(t).replace(/\./g,"").replace(",","."))||0;
+  const bw=(v,i)=>8+Math.round(num(v)/Math.max(1,...G.map(g=>num(g.m[i].v)))*62)+"%";
+  const updBars=()=>document.querySelectorAll("#pgg .pg").forEach((a,gi)=>a.querySelectorAll("u").forEach((u,i)=>u.style.width=bw(G[gi].m[i].v,i)));
+  const ce=(f,v,i)=>`<span contenteditable spellcheck="false" data-f="${f}"${i!=null?` data-i="${i}"`:""}>${esc(v)}</span>`;
+  function renderProg(){
+    $("#pgg").innerHTML=G.map((g,gi)=>`<article class="pg" data-g="${gi}" style="--c:${g.c}"><button class="x" title="Remover destino">×</button><header><input type="color" class="cc" value="${g.c}" title="Cor"><b contenteditable spellcheck="false" data-f="n">${esc(g.n)}</b><small contenteditable spellcheck="false" data-f="s">${esc(g.s)}</small></header><div class="pm">${g.m.map((m,i)=>`<div>${ce("l",m.l,i)}<strong contenteditable spellcheck="false" data-f="v" data-i="${i}">${esc(m.v)}</strong><u style="width:${bw(m.v,i)}"></u></div>`).join("")}</div></article>`).join("");
+  }
+  $("#pgg").addEventListener("input",e=>{const t=e.target,a=t.closest(".pg"); if(!a)return; const g=G[+a.dataset.g], f=t.dataset.f, i=t.dataset.i;
+    if(t.classList.contains("cc")){g.c=t.value;a.style.setProperty("--c",t.value)}
+    else if(f==="n")g.n=txt(t); else if(f==="s")g.s=txt(t); else if(f==="l")g.m[i].l=txt(t); else if(f==="v"){g.m[i].v=txt(t);updBars()}
+    savG()});
+  $("#pgg").addEventListener("click",e=>{if(e.target.classList.contains("x")){const gi=+e.target.closest(".pg").dataset.g; if(confirm("Remover "+G[gi].n+"?")){G.splice(gi,1);savG();renderProg()}}});
+  $("#pga").onclick=()=>{G.push(mk("NOVO","",PAL[G.length%PAL.length],"0","0","0"));savG();renderProg()};
+  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog"};
   all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
     all(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
-    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres()},1300);
+    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres(); if(k==="prog")renderProg()},1300);
     setTimeout(()=>{ld.hidden=true},2600)});
 
 
