@@ -275,6 +275,15 @@ body.full .side,body.full .top,body.full footer{display:none}
 /* ===== Performance (Teca → HUB) ===== */
 .shell>.wrap{width:100%}
 .prf{margin-top:16px}
+.ic.fl svg{transform:scaleX(-1)}
+.prs{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;padding:9px 14px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--ice)}
+.prs .dot{width:10px;height:10px;border-radius:50%;background:#5d7399;flex:none}
+.prs.on .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(47,210,122,.2);animation:pls 2s infinite}
+.prs.conn .dot{background:var(--warn)}.prs.off .dot,.prs.perm .dot{background:var(--bad)}
+@keyframes pls{50%{box-shadow:0 0 0 7px rgba(47,210,122,0)}}
+.prs b{color:#fff;font-weight:600}.prs .sp{flex:1}
+.prs input{font:600 13px Montserrat,sans-serif;color:#fff;background:#00163a;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:170px}
+.prs button{padding:6px 14px;font-size:12px}
 .prf .ph .pt p{font-size:13px}
 .prb{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:16px 0 4px;color:var(--ice);font-size:13px}
 .prb b{color:#fff;font-weight:600}
@@ -338,7 +347,7 @@ body.full .side,body.full .top,body.full footer{display:none}
 </head>
 <body>
 <div class="shell">
-<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>PERFORMANCE</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button></aside>
+<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>Performance</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button></aside>
 <div class="wrap">
 
 <header class="top">
@@ -463,6 +472,8 @@ body.full .side,body.full .top,body.full footer{display:none}
 <div id="v-perf" hidden><div class="prf">
   <div class="ph"><div class="pl" id="plg3"></div><div class="pt"><h2 contenteditable spellcheck="false" data-p="prfh">Performance · Saída Teca e Chegada HUB</h2><p>Pontualidade por viagem e por destino: horário acordado × horário real</p></div></div>
 
+  <div class="prs" id="pf-net"><span class="dot"></span><span id="pf-nt"></span><span class="sp"></span><input id="pf-team" type="password" placeholder="Código da equipe" autocomplete="off" aria-label="Código da equipe"><button id="pf-con">Conectar</button><button class="g" id="pf-out" hidden>Trocar código</button></div>
+
   <div class="prb">
     <b>Visão:</b>
     <div class="chips" role="group" aria-label="Visão"><button class="chip" data-pm="mes" aria-pressed="true">Mês</button><button class="chip" data-pm="dia" aria-pressed="false">Dia</button></div>
@@ -514,13 +525,13 @@ body.full .side,body.full .top,body.full footer{display:none}
   <div class="edb"><button class="g" id="edx">Cancelar</button><button id="eds">Salvar alterações</button></div>
 </div></dialog>
 
-<div id="ld" hidden><div class="fp"><div class="bn" id="lga"></div><i class="tw"></i><div class="bn s" id="lgs"></div><i class="tw"></i><svg class="pln" viewBox="110 0 250 110"><path d="M215 48l35-34h18l-20 34z" fill="#9fb4d6"/><path d="M132 46l-14-30h22l22 30z" fill="#1e9be0"/><path d="M120 55q0-11 30-11h150q45 2 52 11-7 9-52 11H150q-30 0-30-11z" fill="#fff"/><path d="M318 49q16 1 24 6h-24z" fill="#1e9be0"/><rect x="135" y="55" width="190" height="4" fill="#1e9be0"/><path d="M205 62l45 36h22l-24-36z" fill="#cfe0ff"/></svg></div><p>CARREGANDO…</p></div>
+<div id="ld" hidden><div class="fp"><div class="bn" id="lga"></div><i class="tw"></i><div class="bn s" id="lgs"></div><i class="tw"></i><svg class="pln" viewBox="110 0 250 110"><path d="M248 48l-35-34h-18l20 34z" fill="#9fb4d6"/><path d="M132 46l-14-30h22l22 30z" fill="#1e9be0"/><path d="M120 55q0-11 30-11h150q45 2 52 11-7 9-52 11H150q-30 0-30-11z" fill="#fff"/><path d="M318 49q16 1 24 6h-24z" fill="#1e9be0"/><rect x="135" y="55" width="190" height="4" fill="#1e9be0"/><path d="M248 62l-45 36h-22l24-36z" fill="#cfe0ff"/></svg></div><p>CARREGANDO…</p></div>
 
 <button id="xf" title="Sair da apresentação" aria-label="Sair da apresentação">✕</button>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<footer>Azul Logística · Operação Shopee · edições ficam salvas neste navegador</footer>
+<footer>Azul Logística · Operação Shopee · Performance sincronizada online · demais abas salvas neste navegador</footer>
 </div></div>
 
 <script>
@@ -787,6 +798,8 @@ body.full .side,body.full .top,body.full footer{display:none}
   try{Object.assign(PF,JSON.parse(localStorage.getItem(PFK)||"{}"))}catch(e){}
   if(!Array.isArray(PF.t))PF.t=[];
   const savPF=()=>{try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}};
+  IC.truck=_s('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>');
+  const TRK=ic("truck"), TRKB=TRK.replace('class="ic"','class="ic fl"');
   const PDC={MAO:"#5b7fe0",FOR:"#f0a35e",PVH:"#3fbf8f"}, KS="#1e9be0", KC="#ee4d2d";
   const tmin=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||"");return m?+m[1]*60+ +m[2]:null};
   const dlt=(a,b)=>{const x=tmin(a),y=tmin(b);if(x==null||y==null)return null;let r=y-x;if(r>720)r-=1440;if(r<-720)r+=1440;return r};
@@ -799,7 +812,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   function gauge(s,label,icon){
     const R=50,Cc=2*Math.PI*R,col=tone(s.p),dash=s.p==null?0:Cc*s.p,ang=PF.meta/100*2*Math.PI-Math.PI/2,
       x1=70+(R-10)*Math.cos(ang),y1=70+(R-10)*Math.sin(ang),x2=70+(R+10)*Math.cos(ang),y2=70+(R+10)*Math.sin(ang);
-    return `<div class="prgc"><svg class="gz" viewBox="0 0 140 140" role="img" aria-label="${label}: ${pc(s.p)}"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${Cc}" transform="rotate(-90 70 70)"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><text x="70" y="${s.p==null?78:76}" text-anchor="middle" fill="#fff" style="font:800 ${s.p==null?26:30}px Montserrat,sans-serif">${pc(s.p)}</text>${s.p==null?"":`<text x="70" y="94" text-anchor="middle" fill="${col}" style="font:700 9px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em">${stat(s.p).replace("Abaixo da meta","Abaixo")}</text>`}</svg><div class="gl">${ic(icon)}${label}</div><div class="gs"><b>${s.o}</b> de <b>${s.v}</b> no horário</div><div class="ga">${s.avg>0?"Atraso médio: "+s.avg+" min":""}</div></div>`;
+    return `<div class="prgc"><svg class="gz" viewBox="0 0 140 140" role="img" aria-label="${label}: ${pc(s.p)}"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>${dash>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${Cc}" transform="rotate(-90 70 70)"/>`:""}<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><text x="70" y="${s.p==null?78:76}" text-anchor="middle" fill="#fff" style="font:800 ${s.p==null?26:30}px Montserrat,sans-serif">${pc(s.p)}</text>${s.p==null?"":`<text x="70" y="94" text-anchor="middle" fill="${col}" style="font:700 9px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em">${stat(s.p).replace("Abaixo da meta","Abaixo")}</text>`}</svg><div class="gl">${icon}${label}</div><div class="gs"><b>${s.o}</b> de <b>${s.v}</b> no horário</div><div class="ga">${s.avg>0?"Atraso médio: "+s.avg+" min":""}</div></div>`;
   }
   function barsM(dst){
     const [y,m]=PF.mes.split("-").map(Number),N=new Date(y,m,0).getDate(),W=360,H=132,pl=26,pr=4,pt=8,pb=16,pw=W-pl-pr,ph=H-pt-pb,sl=pw/N,bw=Math.max(2,sl/2-1);
@@ -817,7 +830,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   }
   const sortT=(a,b)=>a.date.localeCompare(b.date)||(tmin(a.sd)||0)-(tmin(b.sd)||0)||String(a.via).localeCompare(String(b.via));
   function renderPerf(){
-    $("#plg3").innerHTML=lg("azul")+'<i class="vr"></i>'+lg("shopee");
+    netUI(); $("#plg3").innerHTML=lg("azul")+'<i class="vr"></i>'+lg("shopee");
     all("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pm===PF.mode));
     all("[data-pdst]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pdst===PF.dest));
     $("#pf-mes").hidden=PF.mode!=="mes"; $("#pf-dia").hidden=PF.mode!=="dia";
@@ -828,12 +841,79 @@ body.full .side,body.full .top,body.full footer{display:none}
     const kp=(t,v,sm,c)=>`<div class="card"><h3>${t}</h3><div class="val" style="color:${c||"#fff"}">${v}</div><small>${sm}</small></div>`;
     $("#prk").innerHTML=kp("Saída Teca no horário",pc(S1.p),S1.o+" de "+S1.v+" viagens · "+stat(S1.p),tone(S1.p))+kp("Chegada HUB no horário",pc(S2.p),S2.o+" de "+S2.v+" viagens · "+stat(S2.p),tone(S2.p))+kp("Viagens no período",sel.length,pend?pend+" com horário real pendente":"Todas com horário real")+kp("Meta de pontualidade",PF.meta+"%","Tolerância: "+PF.tol+" min");
     $("#prg").innerHTML=ds.map(dst=>{const L=per.filter(t=>t.dest===dst).sort(sortT),a=pst(L,"sd","sr"),b=pst(L,"ad","ar");
-      return `<article class="prc" style="--c:${PDC[dst]}"><header><span class="bd">${dst}</span><small>${L.length} ${L.length===1?"viagem":"viagens"}<br>${lbl}</small></header><div class="prcb"><div class="prgg">${gauge(a,"Saída Teca","takeoff")}${gauge(b,"Chegada HUB","plane")}</div>${PF.mode==="mes"?barsM(dst):listD(L)}</div></article>`}).join("");
+      return `<article class="prc" style="--c:${PDC[dst]}"><header><span class="bd">${dst}</span><small>${L.length} ${L.length===1?"viagem":"viagens"}<br>${lbl}</small></header><div class="prcb"><div class="prgg">${gauge(a,"Saída Teca",TRK)}${gauge(b,"Chegada HUB",TRKB)}</div>${PF.mode==="mes"?barsM(dst):listD(L)}</div></article>`}).join("");
     $("#prt-h").textContent="Viagens do período · "+lbl;
     const rows=sel.slice().sort(sortT);
     const ti=(id,f,v)=>`<input type="time" data-id="${id}" data-f="${f}" value="${esc(v||"")}">`;
     $("#prt").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Destino</th><th rowspan="2">Viagem</th><th colspan="3" class="gs1">Saída Teca</th><th colspan="3" class="gs2">Chegada HUB</th><th rowspan="2"></th></tr><tr><th class="gs1">Acordada</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Acordada</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>`<tr><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.dest}</span></td><td><input type="text" data-id="${t.id}" data-f="via" value="${esc(t.via)}"></td><td>${ti(t.id,"sd",t.sd)}</td><td>${ti(t.id,"sr",t.sr)}</td><td>${spill(t.sd,t.sr)}</td><td>${ti(t.id,"ad",t.ad)}</td><td>${ti(t.id,"ar",t.ar)}</td><td>${spill(t.ad,t.ar)}</td><td><button class="x" data-del="${t.id}" title="Excluir viagem" aria-label="Excluir viagem">×</button></td></tr>`).join("")+`</tbody></table>`:'<p class="empty">Nenhuma viagem lançada neste período. Use "Lançar viagem" acima.</p>';
   }
+
+  // ---------- Online: sincronização ao vivo entre todos os usuários (Firebase Realtime Database) ----------
+  // Cole abaixo a URL do seu Realtime Database, ex.: "https://azul-shopee-default-rtdb.firebaseio.com"
+  // Enquanto estiver vazio, o painel funciona só neste navegador (modo local).
+  const FIREBASE_URL="";
+  const TK="azul-shopee-team", QK="azul-shopee-perf-q";
+  let team="",Q=[],net="local",ES=null,R={},synced=false,flushing=false,rp=false;
+  try{team=localStorage.getItem(TK)||""}catch(e){}
+  try{Q=JSON.parse(localStorage.getItem(QK)||"[]")}catch(e){} if(!Array.isArray(Q))Q=[];
+  const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(Q))}catch(e){}};
+  const cloudOn=()=>!!FIREBASE_URL&&team.length>=6;
+  const base=()=>FIREBASE_URL.replace(/\/+$/,"")+"/perf/"+encodeURIComponent(team);
+  function netUI(){
+    const bx=$("#pf-net"); if(!bx)return;
+    let st=net,tx;
+    if(!FIREBASE_URL){st="local";tx="<b>Modo local</b> · o servidor online ainda não foi configurado: os dados ficam só neste navegador."}
+    else if(!team){st="local";tx="<b>Offline</b> · informe o código da equipe para ver e compartilhar os lançamentos com todos."}
+    else if(net==="conn")tx="<b>Conectando…</b>";
+    else if(net==="on")tx="<b>Online</b> · sincronizado ao vivo com a equipe"+(Q.length?" · enviando "+Q.length+" alteraç"+(Q.length>1?"ões":"ão")+"…":"");
+    else if(net==="off")tx="<b>Sem conexão</b> · suas alterações ficam neste aparelho e serão enviadas ao reconectar"+(Q.length?" ("+Q.length+" pendente"+(Q.length>1?"s":"")+")":"");
+    else tx="<b>Sem permissão no servidor</b> · confira o código da equipe e as regras do banco.";
+    bx.className="prs "+st; $("#pf-nt").innerHTML=tx;
+    $("#pf-team").hidden=!FIREBASE_URL||!!team; $("#pf-con").hidden=!FIREBASE_URL||!!team; $("#pf-out").hidden=!FIREBASE_URL||!team;
+  }
+  function flush(){
+    if(!cloudOn()||flushing||!Q.length)return; flushing=true; const op=Q[0];
+    fetch(base()+op.p+".json",{method:op.m,headers:{"Content-Type":"application/json"},body:op.m==="DELETE"?undefined:JSON.stringify(op.b)})
+      .then(r=>{if(!r.ok){const er=new Error("http");er.s=r.status;throw er} if(Q[0]===op)Q.shift(); saveQ(); flushing=false; netUI(); flush()})
+      .catch(er=>{flushing=false; if(er&&(er.s===401||er.s===403)){net="perm"}else if(net==="on"){net="off"} netUI(); setTimeout(flush,er&&er.s?30000:6000)});
+  }
+  function cloudSend(m,p,b){ if(!cloudOn())return; Q=Q.filter(x=>x.p!==p); Q.push({m:m,p:p,b:b}); saveQ(); netUI(); flush(); }
+  function applyR(path,data,merge){
+    const p=path.split("/").filter(Boolean);
+    if(!p.length){
+      if(!synced){synced=true; const mk="azul-shopee-mig-"+team; let done=false; try{done=localStorage.getItem(mk)}catch(e){}
+        if(!done){const rt=(data&&data.trips)||{}; PF.t.forEach(t=>{if(t&&t.id&&!rt[t.id])cloudSend("PUT","/trips/"+t.id,t)}); try{localStorage.setItem(mk,"1")}catch(e){}}}
+      if(merge){R=R||{};Object.keys(data||{}).forEach(k=>{if(data[k]==null)delete R[k];else R[k]=data[k]})}else R=data||{};
+    }else{let o=R;for(let i=0;i<p.length-1;i++){if(typeof o[p[i]]!=="object"||!o[p[i]])o[p[i]]={};o=o[p[i]]}
+      const k=p[p.length-1]; if(data==null)delete o[k]; else if(merge&&typeof data==="object")o[k]=Object.assign(o[k]||{},data); else o[k]=data}
+    let t=Object.keys((R&&R.trips)||{}).map(k=>R.trips[k]).filter(x=>x&&x.id&&x.date);
+    Q.forEach(op=>{if(op.p.indexOf("/trips/")!==0)return; const id=op.p.slice(7); t=t.filter(x=>x.id!==id); if(op.m==="PUT"&&op.b)t.push(op.b)});
+    PF.t=t; if(R&&R.cfg){if(+R.cfg.meta)PF.meta=+R.cfg.meta; if(R.cfg.tol!=null)PF.tol=+R.cfg.tol}
+    savPF(); remoteRender();
+  }
+  function remoteRender(){
+    if(!$("#v-perf")||$("#v-perf").hidden)return;
+    const a=document.activeElement; if(a&&/^(INPUT|SELECT)$/.test(a.tagName)&&(a.closest("#prt")||a.id==="pf-meta"||a.id==="pf-tol")){rp=true;return}
+    renderPerf();
+  }
+  function connect(){
+    if(ES){ES.close();ES=null} synced=false; R={};
+    if(!cloudOn()){net="local";netUI();return}
+    net="conn"; netUI(); flush();
+    try{ES=new EventSource(base()+".json")}catch(e){net="off";netUI();return}
+    ES.onopen=()=>{net="on";netUI();flush()};
+    ES.onerror=()=>{net=navigator.onLine?"conn":"off";netUI()};
+    const ev=(e,mg)=>{try{const m=JSON.parse(e.data);applyR(m.path||"/",m.data,mg)}catch(x){}};
+    ES.addEventListener("put",e=>ev(e,false)); ES.addEventListener("patch",e=>ev(e,true));
+    ES.addEventListener("cancel",()=>{net="perm";netUI()}); ES.addEventListener("auth_revoked",()=>{net="perm";netUI()});
+  }
+  addEventListener("online",()=>{if(cloudOn())connect()});
+  document.addEventListener("focusout",e=>{if(rp&&e.target.closest&&e.target.closest("#v-perf"))setTimeout(()=>{const a=document.activeElement;if(rp&&!(a&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.closest("#prt"))){rp=false;renderPerf()}},80)});
+  $("#pf-con").onclick=()=>{const c=$("#pf-team").value.trim(); if(c.length<6){toast("O código da equipe precisa ter pelo menos 6 caracteres. Todos devem usar o mesmo código.");return}
+    team=c; try{localStorage.setItem(TK,c)}catch(e){} $("#pf-team").value=""; connect(); toast("Conectado. O que a equipe lançar aparece aqui ao vivo.")};
+  $("#pf-team").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pf-con").click()});
+  $("#pf-out").onclick=()=>{if(!confirm("Sair deste código da equipe? Os lançamentos continuam salvos no servidor; só deixam de aparecer neste aparelho."))return;
+    team="";Q=[];saveQ();PF.t=[];savPF();try{localStorage.removeItem(TK)}catch(e){} connect(); renderPerf()};
   (function(){
     const v=$("#v-perf");
     $("#nf-date").value=PF.dia;
@@ -841,20 +921,21 @@ body.full .side,body.full .top,body.full footer{display:none}
     all("[data-pdst]").forEach(b=>b.onclick=()=>{PF.dest=b.dataset.pdst;savPF();renderPerf()});
     $("#pf-mes").onchange=e=>{if(e.target.value){PF.mes=e.target.value;savPF();renderPerf()}};
     $("#pf-dia").onchange=e=>{if(e.target.value){PF.dia=e.target.value;$("#nf-date").value=e.target.value;savPF();renderPerf()}};
-    $("#pf-meta").onchange=e=>{PF.meta=Math.min(100,Math.max(1,n(e.target.value)||95));savPF();renderPerf()};
-    $("#pf-tol").onchange=e=>{PF.tol=Math.max(0,Math.round(n(e.target.value)));savPF();renderPerf()};
+    $("#pf-meta").onchange=e=>{PF.meta=Math.min(100,Math.max(1,n(e.target.value)||95));savPF();cloudSend("PUT","/cfg",{meta:PF.meta,tol:PF.tol});renderPerf()};
+    $("#pf-tol").onchange=e=>{PF.tol=Math.max(0,Math.round(n(e.target.value)));savPF();cloudSend("PUT","/cfg",{meta:PF.meta,tol:PF.tol});renderPerf()};
     $("#nf-add").onclick=()=>{
       const dt=$("#nf-date").value,ds=$("#nf-dest").value,sd=$("#nf-sd").value,ad=$("#nf-ad").value;
       if(!dt||!sd||!ad){toast("Informe a data, a saída acordada (Teca) e a chegada acordada (HUB).");return}
       const via=$("#nf-via").value.trim()||("V"+(PF.t.filter(t=>t.date===dt&&t.dest===ds).length+1));
-      PF.t.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,dest:ds,via:via,sd:sd,sr:$("#nf-sr").value,ad:ad,ar:$("#nf-ar").value});
+      const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,dest:ds,via:via,sd:sd,sr:$("#nf-sr").value,ad:ad,ar:$("#nf-ar").value};PF.t.push(o);cloudSend("PUT","/trips/"+o.id,o);
       PF.mes=dt.slice(0,7);if(PF.mode==="dia")PF.dia=dt;savPF();
       ["#nf-via","#nf-sd","#nf-sr","#nf-ad","#nf-ar"].forEach(q=>$(q).value="");
       renderPerf();toast("Viagem "+via+" · "+ds+" adicionada.");
     };
-    v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=PF.t.find(x=>x.id===id);if(!r)return;r[t.dataset.f]=t.dataset.f==="via"?(t.value.trim()||r.via):t.value;savPF();renderPerf()});
-    v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta viagem?")){PF.t=PF.t.filter(x=>x.id!==b.dataset.del);savPF();renderPerf()}});
+    v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=PF.t.find(x=>x.id===id);if(!r)return;r[t.dataset.f]=t.dataset.f==="via"?(t.value.trim()||r.via):t.value;savPF();cloudSend("PUT","/trips/"+r.id,r);renderPerf()});
+    v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta viagem?")){PF.t=PF.t.filter(x=>x.id!==b.dataset.del);cloudSend("DELETE","/trips/"+b.dataset.del);savPF();renderPerf()}});
   })();
+  connect();
   const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf"};
   all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres"||k==="prog")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
