@@ -229,7 +229,11 @@ body.full .side,body.full .top,body.full footer{display:none}
 #pga{position:relative;top:-1px}
 
 /* ===== Overview v3 ===== */
-.ov header.hc{justify-content:center}
+.ov header.hc{justify-content:flex-start;align-items:center;gap:18px}
+.pf{margin-left:auto;display:flex;flex-direction:column;align-items:center;line-height:1.1;gap:3px}
+.pf .pv{font-size:26px;font-weight:800;color:#fff}
+.pf .pv [data-o]{display:inline-block;min-width:2.2em;text-align:center}
+.pf .pl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ice)}
 .ov header.hc .bd{font-size:24px;padding:8px 28px;border-radius:10px;letter-spacing:.04em}
 .odt{margin:14px 0 4px;text-align:center;font-size:17px;font-weight:600;color:var(--ice)}
 .odt [data-o]{display:inline-block;min-width:6em}
@@ -502,7 +506,8 @@ body.full .side,body.full .top,body.full footer{display:none}
   const ic=k=>`<i class="ic">${IC[k]}</i>`;
   function card(dst,o,ds,ov,eid){
     ov=ov||{}; const E=(k,d)=>`<span contenteditable spellcheck="false" data-o="${k}">${esc(ov[k]!=null?ov[k]:d)}</span>`;
-    const h=`<header class="hc"><span class="bd">${E("bd",dst)}</span></header>`;
+    const pfv=x=>{if(!x||!x.lancado)return "0%";let r=0,e=0;(dst==="MAO"?[0,1,2,3]:[1,2,3]).forEach(i=>{r+=n(x["rq"+i]);e+=n(x["tq"+i])});const p=r>0?Math.min(e/r,1):metrics(x).p;return Math.round(p*100)+"%"};
+    const h=`<header class="hc"><span class="bd">${E("bd",dst)}</span><div class="pf"><span class="pv">${E("pf",pfv(o))}</span><span class="pl">${E("pfl","Performance")}</span></div></header>`;
     const at=`<article class="ov" data-eid="${eid||""}" data-dst="${dst}">`;
     if(!o||!o.lancado) return `${at}${h}<p class="mut" style="margin-top:14px">${E("nd","Nenhum dado lançado para "+dst)}</p></article>`;
     const v=o, sq=(k,d)=>`<b class="sq">${E(k,d)}</b>`;
@@ -520,7 +525,8 @@ body.full .side,body.full .top,body.full footer{display:none}
     const T=(k,d)=>ov&&ov[k]!=null?ov[k]:d;
     if(!o||!o.lancado) return `*${dst}*\nNenhum dado lançado.`;
     const v=o, tri=(lk,l,dk,qk)=>T(lk,l).replace(/\s*-\s*$/,"")+": "+(dst==="MAO"?[0,1,2,3]:[1,2,3]).map(i=>T(dk+i,v[dk+i]||dmf(ds,3-i))+" - "+T(qk+i,v[qk+i]||"0")).join(" | "), blk=i=>[`${T("el"+i,"Embarcadas")} ${T("ed"+i,v["ed"+i]||dmf(ds,i))} - ${T("en"+i,v["en"+i]||"0")}`].concat(lines(T("ev"+i,v["ev"+i]||"")).map(x=>"  • "+x));
-    return [`*${T("bd",dst)}*`,
+    const pr=(()=>{let r=0,e=0;(dst==="MAO"?[0,1,2,3]:[1,2,3]).forEach(i=>{r+=n(v["rq"+i]);e+=n(v["tq"+i])});return Math.round((r>0?Math.min(e/r,1):metrics(v).p)*100)+"%"})();
+    return [`*${T("bd",dst)}*`,`${T("pfl","Performance")}: ${T("pf",pr)}`,
       tri("lr","Total Recebidas","rd","rq"),tri("le","Total Embarcadas","td","tq"),`${T("lp","Total no Piso").replace(/\s*-\s*$/,"")}: ${T("tpiso",v.tpiso||"0")}`]
       .concat(blk(1),blk(2),[T("pv","Acordado embarque: "+n(v.proj)+(v.fret?" | Fretamentos: "+v.fret:"")),`${T("l6","Observação/Ocorrências")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
