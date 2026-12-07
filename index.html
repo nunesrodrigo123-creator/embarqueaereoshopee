@@ -271,12 +271,74 @@ body.full .side,body.full .top,body.full footer{display:none}
 .pc .eh{justify-content:center;gap:12px}
 .pc .eh .sq{margin-left:0}
 .pc .eb .vl{text-align:center}
+
+/* ===== Performance (Teca → HUB) ===== */
+.shell>.wrap{width:100%}
+.prf{margin-top:16px}
+.prf .ph .pt p{font-size:13px}
+.prb{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:16px 0 4px;color:var(--ice);font-size:13px}
+.prb b{color:#fff;font-weight:600}
+.prb input{font:700 14px Montserrat,sans-serif;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color-scheme:dark}
+.prb input[type=number]{width:72px;text-align:center}
+.prb .sp{flex:1}
+.prk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.prk .card{padding:12px 14px 14px}
+.prk .card h3{color:var(--ice);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.prk .val{font-size:clamp(30px,5vw,42px)}
+.prk small{display:block;color:var(--ice);font-size:12px;margin-top:2px}
+.prfm{margin-top:18px}
+.prfm>h2{margin:0 0 10px;font-size:18px;text-align:center}
+.prfm>h2::after{content:"";display:block;width:40px;height:3px;background:var(--sky);border-radius:2px;margin:5px auto 0}
+.prf-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 20px #0006}
+.prf-f label{display:grid;gap:4px;font-size:11px;color:var(--ice);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.prf-f input,.prf-f select{font:600 14px Montserrat,sans-serif;color:#fff;background:#00163a;border:1px solid var(--line);border-radius:8px;padding:8px 8px;color-scheme:dark;min-width:0;width:100%}
+.prf-f button{padding:10px 14px}
+.prg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:6px}
+.prcb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-top:10px;align-items:stretch}.prcb .prgg{margin-top:0}.prcb .prch{margin-top:0}
+@media(max-width:900px){.prcb{grid-template-columns:minmax(0,1fr)}}
+.prc{background:rgba(255,255,255,.04);background:color-mix(in srgb,var(--c) 10%,#0b1730);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:14px 16px 16px;box-shadow:0 8px 20px #0006}
+.prc header{display:flex;align-items:center;gap:10px}
+.prc header .bd{font-size:20px;padding:6px 18px;border-radius:10px;letter-spacing:.04em}
+.prc header small{margin-left:auto;color:var(--ice);font-size:12px;text-align:right}
+.prgg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.prgc{text-align:center;background:#0b1322;border:1px solid var(--line);border-radius:14px;padding:10px 6px 12px}
+.prgc svg.gz{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+.prgc .gl{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;margin-top:2px}
+.prgc .gs{color:var(--ice);font-size:12px;margin-top:3px}
+.prgc .gs b{color:#fff}
+.prgc .ga{color:var(--red);font-size:11px;margin-top:2px;min-height:15px}
+.prch{margin-top:12px;background:#0b1322;border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px}
+.prch h4{margin:0 0 4px;font-size:12px;color:var(--ice);font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prch h4 i{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:11px}
+.prch h4 i::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--k)}
+.prch svg{width:100%;height:auto;display:block}
+.prch text{fill:#9fb4d6;font:500 8.5px Montserrat,sans-serif}
+.prtl{display:grid;gap:6px;margin-top:2px}
+.prtr{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;font-size:12px;padding:6px 4px;border-top:1px solid var(--line)}
+.prtr:first-child{border-top:0}
+.prtr>b{background:#2a4fd6;border-radius:6px;padding:2px 8px;font-size:11px}
+.prtr span{color:var(--ice);display:flex;flex-direction:column;gap:3px}
+.prtr span em{font-style:normal;color:#fff;font-weight:600}
+.pill.r{background:rgba(255,90,79,.16);color:#ff8a80}
+.pill.n{background:rgba(255,255,255,.08);color:var(--ice)}
+.prt{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 20px #0006}
+.prt table{width:100%;border-collapse:collapse;min-width:980px;font-size:13px}
+.prt th{position:sticky;top:0;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ice);font-weight:700;padding:10px 8px;background:#00224f;border-bottom:1px solid var(--line);white-space:nowrap}
+.prt th.gs1{background:#0b3d91}.prt th.gs2{background:#7a2a18}
+.prt td{padding:7px 6px;text-align:center;border-top:1px solid var(--line);white-space:nowrap}
+.prt td input[type=time],.prt td input[type=text]{font:600 13px Montserrat,sans-serif;color:#fff;background:#00163a;border:1px solid var(--line);border-radius:7px;padding:5px 6px;color-scheme:dark;width:116px;text-align:center}
+.prt td input[type=text]{width:84px}
+.prt td .x{background:none;border:0;color:var(--ice);font-size:17px;padding:0 6px;opacity:.6}.prt td .x:hover{opacity:1;color:#ff8a80}
+.prt .empty{padding:26px}
+.prn{color:var(--ice);font-size:12px;margin:8px 2px 0;text-align:center}
+@media(max-width:560px){.prf .ph .pl{font-size:9.5px;padding:6px 10px}.prg{grid-template-columns:minmax(0,1fr)}.prgg{grid-template-columns:1fr 1fr}}
+@media print{#v-perf .prf-f,#v-perf .prb .chips,#v-perf td .x{display:none}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
 <div class="shell">
-<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button></aside>
+<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>PERFORMANCE</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button></aside>
 <div class="wrap">
 
 <header class="top">
@@ -397,6 +459,41 @@ body.full .side,body.full .top,body.full footer{display:none}
   <p class="mut" style="color:var(--ice);font-size:13px;margin:4px 0 0">Separados por data de referência. Edite ou exclua qualquer overview.</p>
   <div id="hl"></div>
 </div>
+
+<div id="v-perf" hidden><div class="prf">
+  <div class="ph"><div class="pl" id="plg3"></div><div class="pt"><h2 contenteditable spellcheck="false" data-p="prfh">Performance · Saída Teca e Chegada HUB</h2><p>Pontualidade por viagem e por destino: horário acordado × horário real</p></div></div>
+
+  <div class="prb">
+    <b>Visão:</b>
+    <div class="chips" role="group" aria-label="Visão"><button class="chip" data-pm="mes" aria-pressed="true">Mês</button><button class="chip" data-pm="dia" aria-pressed="false">Dia</button></div>
+    <input type="month" id="pf-mes" aria-label="Mês"><input type="date" id="pf-dia" aria-label="Dia" hidden>
+    <b>Destino:</b>
+    <div class="chips" role="group" aria-label="Destino"><button class="chip" data-pdst="ALL" aria-pressed="true">Todos</button><button class="chip" data-pdst="MAO" aria-pressed="false">MAO</button><button class="chip" data-pdst="FOR" aria-pressed="false">FOR</button><button class="chip" data-pdst="PVH" aria-pressed="false">PVH</button></div>
+    <span class="sp"></span>
+    <b>Meta %</b><input type="number" id="pf-meta" min="1" max="100" aria-label="Meta de pontualidade em porcentagem">
+    <b>Tolerância (min)</b><input type="number" id="pf-tol" min="0" max="120" aria-label="Tolerância em minutos">
+  </div>
+
+  <div class="prk" id="prk"></div>
+
+  <section class="prfm"><h2>Performance por destino</h2><div class="prg" id="prg"></div></section>
+
+  <section class="prfm"><h2>Lançar viagem</h2>
+    <div class="prf-f">
+      <label>Data<input type="date" id="nf-date"></label>
+      <label>Destino<select id="nf-dest"><option>MAO</option><option>FOR</option><option>PVH</option></select></label>
+      <label>Viagem<input type="text" id="nf-via" placeholder="Auto (V1, V2…)" maxlength="14"></label>
+      <label>Saída Teca · acordada<input type="time" id="nf-sd"></label>
+      <label>Saída Teca · real<input type="time" id="nf-sr"></label>
+      <label>Chegada HUB · acordada<input type="time" id="nf-ad"></label>
+      <label>Chegada HUB · real<input type="time" id="nf-ar"></label>
+      <button id="nf-add">+ Adicionar viagem</button>
+    </div>
+    <p class="prn">Informe os horários acordados; o horário real pode ser preenchido depois, direto na tabela. Viagens sem horário real ficam pendentes e não entram no cálculo.</p>
+  </section>
+
+  <section class="prfm"><h2 id="prt-h">Viagens do período</h2><div class="prt" id="prt"></div></section>
+</div></div>
 
 <div id="v-apres" hidden><div class="pres">
   <div class="ph"><div class="pl" id="plg"></div><div class="pt"><h2 contenteditable spellcheck="false" data-p="pt">Reunião de operação · Embarque Aéreo</h2></div></div>
@@ -683,11 +780,86 @@ body.full .side,body.full .top,body.full footer{display:none}
     savG()});
   $("#pgg").addEventListener("click",e=>{if(e.target.classList.contains("x")){const gi=+e.target.closest(".pg").dataset.g; if(confirm("Remover "+G[gi].n+"?")){G.splice(gi,1);savG();renderProg()}}});
   $("#pga").onclick=()=>{G.push(mk("NOVO","",PAL[G.length%PAL.length],"0","",""));savG();renderProg()};
-  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog"};
+
+  // ---------- Performance: saída Teca × chegada HUB ----------
+  const PFK="azul-shopee-perf", ymd=x=>x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2), hoje=ymd(new Date());
+  let PF={t:[],meta:95,tol:0,mode:"mes",dest:"ALL",mes:hoje.slice(0,7),dia:hoje};
+  try{Object.assign(PF,JSON.parse(localStorage.getItem(PFK)||"{}"))}catch(e){}
+  if(!Array.isArray(PF.t))PF.t=[];
+  const savPF=()=>{try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}};
+  const PDC={MAO:"#5b7fe0",FOR:"#f0a35e",PVH:"#3fbf8f"}, KS="#1e9be0", KC="#ee4d2d";
+  const tmin=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||"");return m?+m[1]*60+ +m[2]:null};
+  const dlt=(a,b)=>{const x=tmin(a),y=tmin(b);if(x==null||y==null)return null;let r=y-x;if(r>720)r-=1440;if(r<-720)r+=1440;return r};
+  const fdl=m=>m==null?"—":(m>0?"+"+m+" min":m<0?"−"+(-m)+" min":"no horário");
+  const pc=p=>p==null?"—":Math.round(p*100)+"%";
+  const inPer=t=>PF.mode==="mes"?String(t.date).slice(0,7)===PF.mes:t.date===PF.dia;
+  function pst(list,a,b){let v=0,o=0,late=0;list.forEach(t=>{const x=dlt(t[a],t[b]);if(x==null)return;v++;if(x<=PF.tol)o++;else late+=x});return {v,o,p:v?o/v:null,avg:v>o?Math.round(late/(v-o)):0}}
+  const tone=p=>p==null?"#5d7399":(p*100>=PF.meta?"#2fd27a":(p*100>=PF.meta-10?"#f2c230":"#ff5a4f"));
+  const stat=p=>p==null?"Sem dados":(p*100>=PF.meta?"Na meta":(p*100>=PF.meta-10?"Atenção":"Abaixo da meta"));
+  function gauge(s,label,icon){
+    const R=50,Cc=2*Math.PI*R,col=tone(s.p),dash=s.p==null?0:Cc*s.p,ang=PF.meta/100*2*Math.PI-Math.PI/2,
+      x1=70+(R-10)*Math.cos(ang),y1=70+(R-10)*Math.sin(ang),x2=70+(R+10)*Math.cos(ang),y2=70+(R+10)*Math.sin(ang);
+    return `<div class="prgc"><svg class="gz" viewBox="0 0 140 140" role="img" aria-label="${label}: ${pc(s.p)}"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${Cc}" transform="rotate(-90 70 70)"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><text x="70" y="${s.p==null?78:76}" text-anchor="middle" fill="#fff" style="font:800 ${s.p==null?26:30}px Montserrat,sans-serif">${pc(s.p)}</text>${s.p==null?"":`<text x="70" y="94" text-anchor="middle" fill="${col}" style="font:700 9px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em">${stat(s.p).replace("Abaixo da meta","Abaixo")}</text>`}</svg><div class="gl">${ic(icon)}${label}</div><div class="gs"><b>${s.o}</b> de <b>${s.v}</b> no horário</div><div class="ga">${s.avg>0?"Atraso médio: "+s.avg+" min":""}</div></div>`;
+  }
+  function barsM(dst){
+    const [y,m]=PF.mes.split("-").map(Number),N=new Date(y,m,0).getDate(),W=360,H=132,pl=26,pr=4,pt=8,pb=16,pw=W-pl-pr,ph=H-pt-pb,sl=pw/N,bw=Math.max(2,sl/2-1);
+    let g="";[0,50,100].forEach(v=>{const yy=pt+ph-ph*v/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.12)"/><text x="${pl-4}" y="${yy+3}" text-anchor="end">${v}%</text>`});
+    for(let d=1;d<=N;d++){const ds=PF.mes+"-"+("0"+d).slice(-2),L=PF.t.filter(t=>t.dest===dst&&t.date===ds),x0=pl+(d-1)*sl+(sl-2*bw-1)/2;
+      [["sd","sr",KS,"Saída Teca"],["ad","ar",KC,"Chegada HUB"]].forEach((c,k)=>{const s=pst(L,c[0],c[1]);if(s.p==null)return;const h=Math.max(1.5,ph*s.p);g+=`<rect x="${x0+k*(bw+1)}" y="${pt+ph-h}" width="${bw}" height="${h}" rx="1" fill="${c[2]}"><title>Dia ${("0"+d).slice(-2)} · ${c[3]}: ${pc(s.p)} (${s.o}/${s.v})</title></rect>`});
+      if(d===1||d%5===0)g+=`<text x="${pl+(d-1)*sl+sl/2}" y="${H-3}" text-anchor="middle">${d}</text>`}
+    const my=pt+ph-ph*PF.meta/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${my}" y2="${my}" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    return `<div class="prch"><h4>Evolução dia a dia <i style="--k:${KS}">Saída Teca</i><i style="--k:${KC}">Chegada HUB</i><i style="--k:#fff">Meta ${PF.meta}%</i></h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pontualidade diária ${dst}">${g}</svg></div>`;
+  }
+  const spill=(a,b)=>{const x=dlt(a,b);return x==null?'<em class="pill n">Pendente</em>':(x<=PF.tol?`<em class="pill o">${x<0?"Adiantado "+(-x)+" min":"No horário"}</em>`:`<em class="pill r">${fdl(x)}</em>`)};
+  function listD(L){
+    if(!L.length)return `<div class="prch"><h4>Viagens do dia</h4><p class="prn" style="margin:8px 0">Nenhuma viagem lançada.</p></div>`;
+    return `<div class="prch"><h4>Viagens do dia</h4><div class="prtl">`+L.map(t=>`<div class="prtr"><b>${esc(t.via)}</b><span>Saída Teca<em>${esc(t.sd||"—")} → ${esc(t.sr||"—")}</em>${spill(t.sd,t.sr)}</span><span>Chegada HUB<em>${esc(t.ad||"—")} → ${esc(t.ar||"—")}</em>${spill(t.ad,t.ar)}</span></div>`).join("")+`</div></div>`;
+  }
+  const sortT=(a,b)=>a.date.localeCompare(b.date)||(tmin(a.sd)||0)-(tmin(b.sd)||0)||String(a.via).localeCompare(String(b.via));
+  function renderPerf(){
+    $("#plg3").innerHTML=lg("azul")+'<i class="vr"></i>'+lg("shopee");
+    all("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pm===PF.mode));
+    all("[data-pdst]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pdst===PF.dest));
+    $("#pf-mes").hidden=PF.mode!=="mes"; $("#pf-dia").hidden=PF.mode!=="dia";
+    $("#pf-mes").value=PF.mes; $("#pf-dia").value=PF.dia; $("#pf-meta").value=PF.meta; $("#pf-tol").value=PF.tol;
+    const per=PF.t.filter(inPer), ds=PF.dest==="ALL"?DESTS:[PF.dest], sel=per.filter(t=>ds.indexOf(t.dest)>=0);
+    const S1=pst(sel,"sd","sr"),S2=pst(sel,"ad","ar"),pend=sel.filter(t=>dlt(t.sd,t.sr)==null||dlt(t.ad,t.ar)==null).length;
+    const lbl=PF.mode==="mes"?new Date(PF.mes+"-01T12:00:00").toLocaleDateString("pt-BR",{month:"long",year:"numeric"}):new Date(PF.dia+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const kp=(t,v,sm,c)=>`<div class="card"><h3>${t}</h3><div class="val" style="color:${c||"#fff"}">${v}</div><small>${sm}</small></div>`;
+    $("#prk").innerHTML=kp("Saída Teca no horário",pc(S1.p),S1.o+" de "+S1.v+" viagens · "+stat(S1.p),tone(S1.p))+kp("Chegada HUB no horário",pc(S2.p),S2.o+" de "+S2.v+" viagens · "+stat(S2.p),tone(S2.p))+kp("Viagens no período",sel.length,pend?pend+" com horário real pendente":"Todas com horário real")+kp("Meta de pontualidade",PF.meta+"%","Tolerância: "+PF.tol+" min");
+    $("#prg").innerHTML=ds.map(dst=>{const L=per.filter(t=>t.dest===dst).sort(sortT),a=pst(L,"sd","sr"),b=pst(L,"ad","ar");
+      return `<article class="prc" style="--c:${PDC[dst]}"><header><span class="bd">${dst}</span><small>${L.length} ${L.length===1?"viagem":"viagens"}<br>${lbl}</small></header><div class="prcb"><div class="prgg">${gauge(a,"Saída Teca","takeoff")}${gauge(b,"Chegada HUB","plane")}</div>${PF.mode==="mes"?barsM(dst):listD(L)}</div></article>`}).join("");
+    $("#prt-h").textContent="Viagens do período · "+lbl;
+    const rows=sel.slice().sort(sortT);
+    const ti=(id,f,v)=>`<input type="time" data-id="${id}" data-f="${f}" value="${esc(v||"")}">`;
+    $("#prt").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Destino</th><th rowspan="2">Viagem</th><th colspan="3" class="gs1">Saída Teca</th><th colspan="3" class="gs2">Chegada HUB</th><th rowspan="2"></th></tr><tr><th class="gs1">Acordada</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Acordada</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>`<tr><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.dest}</span></td><td><input type="text" data-id="${t.id}" data-f="via" value="${esc(t.via)}"></td><td>${ti(t.id,"sd",t.sd)}</td><td>${ti(t.id,"sr",t.sr)}</td><td>${spill(t.sd,t.sr)}</td><td>${ti(t.id,"ad",t.ad)}</td><td>${ti(t.id,"ar",t.ar)}</td><td>${spill(t.ad,t.ar)}</td><td><button class="x" data-del="${t.id}" title="Excluir viagem" aria-label="Excluir viagem">×</button></td></tr>`).join("")+`</tbody></table>`:'<p class="empty">Nenhuma viagem lançada neste período. Use "Lançar viagem" acima.</p>';
+  }
+  (function(){
+    const v=$("#v-perf");
+    $("#nf-date").value=PF.dia;
+    all("[data-pm]").forEach(b=>b.onclick=()=>{PF.mode=b.dataset.pm;savPF();renderPerf()});
+    all("[data-pdst]").forEach(b=>b.onclick=()=>{PF.dest=b.dataset.pdst;savPF();renderPerf()});
+    $("#pf-mes").onchange=e=>{if(e.target.value){PF.mes=e.target.value;savPF();renderPerf()}};
+    $("#pf-dia").onchange=e=>{if(e.target.value){PF.dia=e.target.value;$("#nf-date").value=e.target.value;savPF();renderPerf()}};
+    $("#pf-meta").onchange=e=>{PF.meta=Math.min(100,Math.max(1,n(e.target.value)||95));savPF();renderPerf()};
+    $("#pf-tol").onchange=e=>{PF.tol=Math.max(0,Math.round(n(e.target.value)));savPF();renderPerf()};
+    $("#nf-add").onclick=()=>{
+      const dt=$("#nf-date").value,ds=$("#nf-dest").value,sd=$("#nf-sd").value,ad=$("#nf-ad").value;
+      if(!dt||!sd||!ad){toast("Informe a data, a saída acordada (Teca) e a chegada acordada (HUB).");return}
+      const via=$("#nf-via").value.trim()||("V"+(PF.t.filter(t=>t.date===dt&&t.dest===ds).length+1));
+      PF.t.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,dest:ds,via:via,sd:sd,sr:$("#nf-sr").value,ad:ad,ar:$("#nf-ar").value});
+      PF.mes=dt.slice(0,7);if(PF.mode==="dia")PF.dia=dt;savPF();
+      ["#nf-via","#nf-sd","#nf-sr","#nf-ad","#nf-ar"].forEach(q=>$(q).value="");
+      renderPerf();toast("Viagem "+via+" · "+ds+" adicionada.");
+    };
+    v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=PF.t.find(x=>x.id===id);if(!r)return;r[t.dataset.f]=t.dataset.f==="via"?(t.value.trim()||r.via):t.value;savPF();renderPerf()});
+    v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta viagem?")){PF.t=PF.t.filter(x=>x.id!==b.dataset.del);savPF();renderPerf()}});
+  })();
+  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf"};
   all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres"||k==="prog")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
     all(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
-    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"||k==="prog"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres(); if(k==="prog")renderProg()},1300);
+    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"||k==="prog"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres(); if(k==="prog")renderProg(); if(k==="perf")renderPerf()},1300);
     setTimeout(()=>{ld.hidden=true},2600)});
 
 
