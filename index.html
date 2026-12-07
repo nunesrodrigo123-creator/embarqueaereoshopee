@@ -229,14 +229,8 @@ body.full .side,body.full .top,body.full footer{display:none}
 #pga{position:relative;top:-1px}
 
 /* ===== Overview v3 ===== */
-.ov header.hc{justify-content:space-between;align-items:center;gap:14px}
-.ov header.hc .bd,.ov header.hc .pf{box-sizing:border-box;width:132px;height:86px;padding:6px 10px;border-radius:12px;background:#2a4fd6;color:#fff;font:700 26px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1;border:0;box-shadow:none}
-.pf{flex:none;gap:6px}
-.pf b{display:block;font:inherit;color:inherit;letter-spacing:inherit}
-.pf b [data-o],.pf small [data-o]{display:inline-block;min-width:1.2em}
-.pf small{display:block;margin:0;font:700 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.9}
-.pf i{display:none}
-@media(max-width:420px){.ov header.hc .bd,.ov header.hc .pf{width:104px;height:74px;font-size:22px}}
+.ov header.hc{justify-content:center}
+.ov header.hc .bd{font-size:24px;padding:8px 28px;border-radius:10px;letter-spacing:.04em}
 .odt{margin:14px 0 4px;text-align:center;font-size:17px;font-weight:600;color:var(--ice)}
 .odt [data-o]{display:inline-block;min-width:6em}
 .tot{margin:6px 0 16px}
@@ -512,12 +506,10 @@ body.full .side,body.full .top,body.full footer{display:none}
     const at=`<article class="ov" data-eid="${eid||""}" data-dst="${dst}">`;
     if(!o||!o.lancado) return `${at}${h}<p class="mut" style="margin-top:14px">${E("nd","Nenhum dado lançado para "+dst)}</p></article>`;
     const v=o, sq=(k,d)=>`<b class="sq">${E(k,d)}</b>`;
-    const pr=metrics(v,true).pr, pcl="";
-    const hp=`<header class="hc"><span class="bd">${E("bd",dst)}</span><div class="pf${pcl}"><b>${E("pf",pr+"%")}</b><i></i><small>${E("pl","Performance")}</small></div></header>`;
     const box=(ik,lk,l,dk,qk)=>`<div class="tbx"><div class="tt">${ic(ik)}${E(lk,l)}</div><div class="trow">${(dst==="MAO"?[0,1,2,3]:[1,2,3]).map(i=>`<div class="tc"><b class="sq">${E(qk+i,v[qk+i]||"0")}</b><span class="dc">${E(dk+i,v[dk+i]||dmf(ds,3-i))}</span></div>`).join("")}</div></div>`;
     const pbox=`<div class="tbx"><div class="tt">${ic("floor")}${E("lp","Total no Piso")}</div><div class="trow"><div class="tc">${sq("tpiso",v.tpiso||"0")}</div></div></div>`;
     const eb=i=>`<div class="eb"><div class="eh">${ic("plane")}${E("el"+i,"Embarcadas")}<span class="ed">${E("ed"+i,v["ed"+i]||dmf(ds,i))}</span>${sq("en"+i,v["en"+i]||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="ev${i}" data-ml data-ph="Voos — um por linha">${esc(ov["ev"+i]!=null?ov["ev"+i]:(v["ev"+i]||""))}</div></div>`;
-    return `${at}${hp}
+    return `${at}${h}
       <div class="tot">${box("rec","lr","Total Recebidas","rd","rq")}${box("takeoff","le","Total Embarcadas","td","tq")}${pbox}</div>
       <div class="rows">${eb(1)}${eb(2)}</div>
       <div class="sep"></div>
@@ -528,7 +520,7 @@ body.full .side,body.full .top,body.full footer{display:none}
     const T=(k,d)=>ov&&ov[k]!=null?ov[k]:d;
     if(!o||!o.lancado) return `*${dst}*\nNenhum dado lançado.`;
     const v=o, tri=(lk,l,dk,qk)=>T(lk,l).replace(/\s*-\s*$/,"")+": "+(dst==="MAO"?[0,1,2,3]:[1,2,3]).map(i=>T(dk+i,v[dk+i]||dmf(ds,3-i))+" - "+T(qk+i,v[qk+i]||"0")).join(" | "), blk=i=>[`${T("el"+i,"Embarcadas")} ${T("ed"+i,v["ed"+i]||dmf(ds,i))} - ${T("en"+i,v["en"+i]||"0")}`].concat(lines(T("ev"+i,v["ev"+i]||"")).map(x=>"  • "+x));
-    return [`*${T("bd",dst)}* · ${T("pl","Performance")}: ${T("pf",metrics(v,true).pr+"%")}`,
+    return [`*${T("bd",dst)}*`,
       tri("lr","Total Recebidas","rd","rq"),tri("le","Total Embarcadas","td","tq"),`${T("lp","Total no Piso").replace(/\s*-\s*$/,"")}: ${T("tpiso",v.tpiso||"0")}`]
       .concat(blk(1),blk(2),[T("pv","Acordado embarque: "+n(v.proj)+(v.fret?" | Fretamentos: "+v.fret:"")),`${T("l6","Observação/Ocorrências")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
