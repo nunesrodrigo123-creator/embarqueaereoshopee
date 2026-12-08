@@ -851,7 +851,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   // ---------- Online: sincronização ao vivo entre todos os usuários (Firebase Realtime Database) ----------
   // Cole abaixo a URL do seu Realtime Database, ex.: "https://azul-shopee-default-rtdb.firebaseio.com"
   // Enquanto estiver vazio, o painel funciona só neste navegador (modo local).
-  const FIREBASE_URL="https://embarqueaereoshopee-default-rtdb.firebaseio.com/:null";
+  const FIREBASE_URL="https://embarqueaereoshopee-default-rtdb.firebaseio.com";
   const TK="azul-shopee-team", QK="azul-shopee-perf-q";
   let team="",Q=[],net="local",ES=null,R={},synced=false,flushing=false,rp=false;
   try{team=localStorage.getItem(TK)||""}catch(e){}
