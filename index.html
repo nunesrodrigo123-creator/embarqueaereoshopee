@@ -1061,7 +1061,7 @@ html.lk body{overflow:hidden}
     bx.className="prs "+st; $("#pf-nt").innerHTML=tx;
     $("#pf-url").hidden=!!fbUrl(); $("#pf-urlgo").hidden=!!fbUrl();
   }
-  function flush(){
+ function flush(){
     if(!cloudOn()||flushing||!Q.length)return; flushing=true; const op=Q[0];
     fetch(base()+op.p+".json",{method:op.m,headers:{"Content-Type":"application/json"},body:op.m==="DELETE"?undefined:JSON.stringify(op.b)})
       .then(r=>{if(!r.ok){const er=new Error("http");er.s=r.status;throw er}
@@ -1099,16 +1099,58 @@ html.lk body{overflow:hidden}
     if(!cloudReady&&!p.length&&!merge)seed();
     if(cloudReady)refreshUI(applyAll());
   }
-  function connect(){
+ async function connect(){
     if(ES){ES.close();ES=null}
-    if(!cloudOn()){net="local";netUI();return}
-    net="conn"; netUI(); flush();
-    try{ES=new EventSource(base()+".json")}catch(e){net="off";netUI();return}
-    ES.onopen=()=>{net="on";netUI();flush()};
-    ES.onerror=()=>{net=navigator.onLine?"conn":"off";netUI()};
-    const ev=(e,mg)=>{try{const m=JSON.parse(e.data);applyR(m.path||"/",m.data,mg)}catch(x){}};
-    ES.addEventListener("put",e=>ev(e,false)); ES.addEventListener("patch",e=>ev(e,true));
-    ES.addEventListener("cancel",()=>{net="perm";netUI()}); ES.addEventListener("auth_revoked",()=>{net="perm";netUI()});
+
+    const user = firebase.auth().currentUser;
+
+    if(!cloudOn() || !user){
+      net="local";
+      netUI();
+      return;
+    }
+
+    net="conn";
+    netUI();
+
+    try{
+      const token = await user.getIdToken();
+
+      if(firebase.auth().currentUser !== user) return;
+
+      flush();
+
+      ES = new EventSource(
+        base()+".json?auth="+encodeURIComponent(token)
+      );
+
+      ES.onopen=()=>{
+        net="on";
+        netUI();
+        flush();
+      };
+
+      ES.onerror=()=>{
+        net=navigator.onLine?"conn":"off";
+        netUI();
+      };
+
+      const ev=(e,mg)=>{
+        try{
+          const m=JSON.parse(e.data);
+          applyR(m.path||"/",m.data,mg);
+        }catch(x){}
+      };
+
+      ES.addEventListener("put",e=>ev(e,false));
+      ES.addEventListener("patch",e=>ev(e,true));
+      ES.addEventListener("cancel",()=>{net="perm";netUI()});
+      ES.addEventListener("auth_revoked",()=>{net="perm";netUI()});
+
+    }catch(e){
+      net="perm";
+      netUI();
+    }
   }
   addEventListener("online",()=>{if(cloudOn())connect()});
   document.addEventListener("focusout",()=>{if(rp)setTimeout(()=>{if(rp&&!busyIn("body"))refreshUI()},120)});
