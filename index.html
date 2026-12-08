@@ -740,7 +740,7 @@ html.lk body{overflow:hidden}
     const box=(ik,lk,l,dk,qk)=>`<div class="tbx"><div class="tt">${ic(ik)}${E(lk,l)}</div><div class="trow">${(dst==="MAO"?[0,1,2,3]:[1,2,3]).map(i=>`<div class="tc"><b class="sq">${E(qk+i,v[qk+i]||"0")}</b><span class="dc">${E(dk+i,v[dk+i]||dmf(ds,3-i))}</span></div>`).join("")}</div></div>`;
     const pbox=`<div class="tbx"><div class="tt">${ic("floor")}${E("lp","Total no Piso")}</div><div class="trow"><div class="tc">${sq("tpiso",v.tpiso||"0")}</div></div></div>`;
     const eb=i=>`<div class="eb"><div class="eh">${ic("plane")}${E("el"+i,"Embarcadas")}<span class="ed">${E("ed"+i,v["ed"+i]||dmf(ds,i))}</span>${sq("en"+i,v["en"+i]||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="ev${i}" data-ml data-ph="Voos — um por linha">${esc(ov["ev"+i]!=null?ov["ev"+i]:(v["ev"+i]||""))}</div></div>`;
-    const pv=`<div class="eb"><div class="eh">${ic("trend")}${E("l5","Previsão")}<span class="ed">${E("pd",v.pd||dmf(ds,-1))}</span>${sq("pn",v.pn||v.proj||"0")}</div><div class="vl">${E("pv",v.fret?"Fretamentos: "+v.fret:"")}</div></div>`;
+    const pv=`<div class="eb"><div class="eh">${ic("trend")}${E("l5","Previsão")}<span class="ed">${E("pd",v.pd||dmf(ds,-1))}</span>${sq("pn",v.pn||v.proj||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="pv" data-ml data-ph="Fretamentos — um por linha">${esc(ov.pv!=null?ov.pv:(v.fret?"Fretamentos: "+v.fret:""))}</div></div>`;
     return `${at}${h}
       <div class="tot">${box("rec","lr","Total Recebidas","rd","rq")}${box("takeoff","le","Total Embarcadas","td","tq")}${pbox}</div>
       <div class="rows">${pv}${eb(2)}</div>
