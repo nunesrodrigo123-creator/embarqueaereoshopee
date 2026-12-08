@@ -1061,12 +1061,62 @@ html.lk body{overflow:hidden}
     bx.className="prs "+st; $("#pf-nt").innerHTML=tx;
     $("#pf-url").hidden=!!fbUrl(); $("#pf-urlgo").hidden=!!fbUrl();
   }
- function flush(){
-    if(!cloudOn()||flushing||!Q.length)return; flushing=true; const op=Q[0];
-    fetch(base()+op.p+".json",{method:op.m,headers:{"Content-Type":"application/json"},body:op.m==="DELETE"?undefined:JSON.stringify(op.b)})
-      .then(r=>{if(!r.ok){const er=new Error("http");er.s=r.status;throw er}
-        if(Q[0]===op){Q.shift();setIn(R,op.p.split("/").filter(Boolean),op.m==="DELETE"?undefined:op.b)} saveQ(); flushing=false; netUI(); flush()})
-      .catch(er=>{flushing=false; if(er&&(er.s===401||er.s===403)){net="perm"}else if(net==="on"){net="off"} netUI(); setTimeout(flush,er&&er.s?30000:6000)});
+ async function flush(){
+    if(!cloudOn() || flushing || !Q.length) return;
+
+    const user = firebase.auth().currentUser;
+    if(!user) return;
+
+    flushing = true;
+    const op = Q[0];
+
+    try{
+      const token = await user.getIdToken();
+
+      const response = await fetch(
+        base()+op.p+".json?auth="+encodeURIComponent(token),
+        {
+          method: op.m,
+          headers: {"Content-Type":"application/json"},
+          body: op.m==="DELETE" ? undefined : JSON.stringify(op.b)
+        }
+      );
+
+      if(!response.ok){
+        const er = new Error("http");
+        er.s = response.status;
+        throw er;
+      }
+
+      if(Q[0]===op){
+        Q.shift();
+        setIn(
+          R,
+          op.p.split("/").filter(Boolean),
+          op.m==="DELETE" ? undefined : op.b
+        );
+      }
+
+      saveQ();
+      net="on";
+
+    }catch(er){
+      if(er && (er.s===401 || er.s===403)){
+        net="perm";
+      }else{
+        net="off";
+      }
+
+      setTimeout(flush, er && er.s ? 30000 : 6000);
+
+    }finally{
+      flushing=false;
+      netUI();
+
+      if(net==="on" && Q.length){
+        flush();
+      }
+    }
   }
   function enq(m,p,b){Q=Q.filter(x=>x.p!==p); Q.push({m:m,p:p,b:b}); saveQ(); netUI(); clearTimeout(fT); fT=setTimeout(flush,250)}
   function cloudSync(){
