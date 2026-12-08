@@ -488,7 +488,7 @@ html.lk body{overflow:hidden}
 </header>
 
 
-<div class="prs" id="pf-net"><span class="dot"></span><span id="pf-nt"></span><span class="sp"></span><input id="pf-url" type="url" placeholder="URL do Firebase" autocomplete="off" aria-label="URL do Firebase" hidden><button id="pf-urlgo" hidden>Ativar online</button></div>
+<div class="prs" id="pf-net"><span class="dot"></span><span id="pf-nt"></span><span class="sp"></span><input id="pf-url" type="url" placeholder="URL do Firebase (https://…firebaseio.com)" autocomplete="off" aria-label="URL do Firebase" hidden><button id="pf-urlgo" hidden>Ativar online</button></div>
 
 <div id="v-painel">
 
@@ -740,11 +740,11 @@ html.lk body{overflow:hidden}
     const box=(ik,lk,l,dk,qk)=>`<div class="tbx"><div class="tt">${ic(ik)}${E(lk,l)}</div><div class="trow">${(dst==="MAO"?[0,1,2,3]:[1,2,3]).map(i=>`<div class="tc"><b class="sq">${E(qk+i,v[qk+i]||"0")}</b><span class="dc">${E(dk+i,v[dk+i]||dmf(ds,3-i))}</span></div>`).join("")}</div></div>`;
     const pbox=`<div class="tbx"><div class="tt">${ic("floor")}${E("lp","Total no Piso")}</div><div class="trow"><div class="tc">${sq("tpiso",v.tpiso||"0")}</div></div></div>`;
     const eb=i=>`<div class="eb"><div class="eh">${ic("plane")}${E("el"+i,"Embarcadas")}<span class="ed">${E("ed"+i,v["ed"+i]||dmf(ds,i))}</span>${sq("en"+i,v["en"+i]||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="ev${i}" data-ml data-ph="Voos — um por linha">${esc(ov["ev"+i]!=null?ov["ev"+i]:(v["ev"+i]||""))}</div></div>`;
+    const pv=`<div class="eb"><div class="eh">${ic("trend")}${E("l5","Previsão")}</div><div class="vl">${E("pv","Acordado embarque: "+lam(v.proj)+(v.fret?" · Fretamentos: "+v.fret:""))}</div></div>`;
     return `${at}${h}
       <div class="tot">${box("rec","lr","Total Recebidas","rd","rq")}${box("takeoff","le","Total Embarcadas","td","tq")}${pbox}</div>
-      <div class="rows">${eb(1)}${eb(2)}</div>
+      <div class="rows">${pv}${eb(2)}</div>
       <div class="sep"></div>
-      <h4>${ic("trend")}${E("l5","Previsão")}</h4><p>${E("pv","Acordado embarque: "+lam(v.proj)+(v.fret?" · Fretamentos: "+v.fret:""))}</p>
       <h4>${ic("obs")}${E("l6","Observação/Ocorrências")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
   }
   function textFor(dst,o,ds,ov){
@@ -754,7 +754,7 @@ html.lk body{overflow:hidden}
     const pr=(()=>{let r=0,e=0;(dst==="MAO"?[0,1,2,3]:[1,2,3]).forEach(i=>{r+=n(v["rq"+i]);e+=n(v["tq"+i])});return Math.round((r>0?Math.min(e/r,1):metrics(v).p)*100)+"%"})();
     return [`*${T("bd",dst)}*`,`${T("pfl","Performance")}: ${T("pf",pr)}`,
       tri("lr","Total Recebidas","rd","rq"),tri("le","Total Embarcadas","td","tq"),`${T("lp","Total no Piso").replace(/\s*-\s*$/,"")}: ${T("tpiso",v.tpiso||"0")}`]
-      .concat(blk(1),blk(2),[T("pv","Acordado embarque: "+n(v.proj)+(v.fret?" | Fretamentos: "+v.fret:"")),`${T("l6","Observação/Ocorrências")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
+      .concat([`${T("l5","Previsão")}: ${T("pv","Acordado embarque: "+n(v.proj)+(v.fret?" | Fretamentos: "+v.fret:""))}`],blk(2),[`${T("l6","Observação/Ocorrências")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
   const copy=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>alert(msg))}catch(e){prompt("Copie:",t)}};
   // ---------- Histórico: Overviews gerados ----------
@@ -969,7 +969,7 @@ html.lk body{overflow:hidden}
   // ---------- Online: tudo que alguém altera aparece para os outros (Firebase Realtime Database) ----------
   // Cole abaixo a URL do seu Realtime Database, ex.: "https://azul-shopee-default-rtdb.firebaseio.com"
   // Enquanto estiver vazio, o painel funciona só neste navegador (modo local).
-  const FIREBASE_URL="https://embarqueaereoshopee-default-rtdb.firebaseio.com/";
+  const FIREBASE_URL="";
   const fbUrl=()=>{let u=FIREBASE_URL;if(!u){try{u=localStorage.getItem("azul-shopee-fburl")||""}catch(e){}}return String(u).trim().replace(/\/+$/,"")};
   const TK="azul-shopee-team", QK="azul-shopee-perf-q";
   var cloudReady=false, applying=false;
