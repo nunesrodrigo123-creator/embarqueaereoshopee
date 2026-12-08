@@ -1,33 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
-<script>
-
-const firebaseConfig = {
-
-  apiKey: "AIzaSyBZ19IKJsC5xjQezqW-MgxkpWhQ_1Khib0",
-
-  authDomain: "embarqueaereoshopee-379ef.firebaseapp.com",
-
-  databaseURL: "https://embarqueaereoshopee-379ef-default-rtdb.firebaseio.com",
-
-  projectId: "embarqueaereoshopee-379ef",
-
-  storageBucket: "embarqueaereoshopee-379ef.storage.app",
-
-  messagingSenderId: "678036728616",
-
-  appId: "1:678036728616:web:bde016d591885ab3a6be1d"
-
-};
-
-firebase.initializeApp(firebaseConfig);
-
-</script>
-  <head>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Embarque Aéreo Shopee · Azul Logística</title>
@@ -361,7 +334,7 @@ body.full .prs{display:none}
 .pill.r{background:rgba(255,90,79,.16);color:#ff8a80}
 .pill.n{background:rgba(255,255,255,.08);color:var(--ice)}
 .prt{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 20px #0006}
-.prt table{width:100%;border-collapse:collapse;min-width:980px;font-size:13px}
+.prt table{width:100%;border-collapse:collapse;min-width:1300px;font-size:13px}
 .prt th{position:sticky;top:0;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ice);font-weight:700;padding:10px 8px;background:#00224f;border-bottom:1px solid var(--line);white-space:nowrap}
 .prt th.gs1{background:#0b3d91}.prt th.gs2{background:#7a2a18}
 .prt td{padding:7px 6px;text-align:center;border-top:1px solid var(--line);white-space:nowrap}
@@ -372,6 +345,21 @@ body.full .prs{display:none}
 .prn{color:var(--ice);font-size:12px;margin:8px 2px 0;text-align:center}
 @media(max-width:560px){.prf .ph .pl{font-size:9.5px;padding:6px 10px}.prg{grid-template-columns:minmax(0,1fr)}.prgg{grid-template-columns:1fr 1fr}}
 @media print{#v-perf .prf-f,#v-perf .prb .chips,#v-perf td .x{display:none}}
+/* ===== Performance Janela Madrugada ===== */
+.side .tab b{line-height:1.25;text-align:left}
+.prt.jn table{min-width:1340px}
+.prt.jn th.gs0{background:#00224f}
+.prt.jn td input[type=text]{width:104px}
+.prt.jn td input[type=number]{font:600 13px Montserrat,sans-serif;color:#fff;background:#00163a;border:1px solid var(--line);border-radius:7px;padding:5px 6px;width:84px;text-align:center}
+.prt.jn td input.ob{width:220px;text-align:left}
+.prt.jn tr.late td{background:rgba(255,90,79,.07)}
+.prt.jn tr.nx td{opacity:.7}
+.prtr .ob{grid-column:1/-1;text-align:left;margin:0}
+.prt td input.lt{width:150px}
+.prt td input.ob{width:230px;text-align:left}
+.prt td input.need{border-color:#f2c230;box-shadow:0 0 0 2px rgba(242,194,48,.18)}
+@media print{#v-jan .prf-f,#v-jan .prb .chips,#v-jan td .x{display:none}}
+
 
 /* ===== Tela de login ===== */
 @media(max-width:520px){.lgn-logos{font-size:10px;padding:8px 12px;max-width:100%}}
@@ -490,7 +478,7 @@ html.lk body{overflow:hidden}
 </div></div>
 <script>(function(){var ok=false;try{ok=(localStorage.getItem("azul-shopee-auth")==="1"&&!!localStorage.getItem("azul-shopee-team"))||(sessionStorage.getItem("azul-shopee-auth")==="1"&&!!sessionStorage.getItem("azul-shopee-team"))}catch(e){}if(!ok)document.documentElement.classList.add("lk")})();</script>
 <div class="shell">
-<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>Performance</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button><button class="sbo" id="lgout" title="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><b>Sair</b></button></aside>
+<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>Performance Viagens</b></button><button class="tab" data-tab="jan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><path d="M16 4v3M14.5 5.5h3"/></svg><b>Performance Janela Madrugada</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button><button class="sbo" id="lgout" title="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><b>Sair</b></button></aside>
 <div class="wrap">
 
 <header class="top">
@@ -639,16 +627,58 @@ html.lk body{overflow:hidden}
       <label>Data<input type="date" id="nf-date"></label>
       <label>Destino<select id="nf-dest"><option>MAO</option><option>FOR</option><option>PVH</option></select></label>
       <label>Viagem<input type="text" id="nf-via" placeholder="Auto (V1, V2…)" maxlength="14"></label>
+      <label>Nº da LT<input type="text" id="nf-lt" placeholder="LT9QC602…" maxlength="24"></label>
       <label>Saída Teca · acordada<input type="time" id="nf-sd"></label>
       <label>Saída Teca · real<input type="time" id="nf-sr"></label>
       <label>Chegada HUB · acordada<input type="time" id="nf-ad"></label>
       <label>Chegada HUB · real<input type="time" id="nf-ar"></label>
+      <label>Obs. do atraso<input type="text" id="nf-obs" placeholder="Motivo do atraso" maxlength="140"></label>
       <button id="nf-add">+ Adicionar viagem</button>
     </div>
     <p class="prn">Informe os horários acordados; o horário real pode ser preenchido depois, direto na tabela. Viagens sem horário real ficam pendentes e não entram no cálculo.</p>
   </section>
 
   <section class="prfm"><h2 id="prt-h">Viagens do período</h2><div class="prt" id="prt"></div></section>
+</div></div>
+
+<div id="v-jan" hidden><div class="prf">
+  <div class="ph"><div class="pl" id="plg4"></div><div class="pt"><h2>Performance · Janela de Entrega da Madrugada</h2><p>Saída do TECA e chegada no cliente: horário acordado × horário real</p></div></div>
+
+  <div class="prb">
+    <b>Visão:</b>
+    <div class="chips" role="group" aria-label="Visão"><button class="chip" data-jm="mes" aria-pressed="true">Mês</button><button class="chip" data-jm="dia" aria-pressed="false">Dia</button></div>
+    <input type="month" id="jn-mes" aria-label="Mês"><input type="date" id="jn-dia" aria-label="Dia" hidden>
+    <b>Base:</b>
+    <div class="chips" role="group" aria-label="Base"><button class="chip" data-jb="ALL" aria-pressed="true">Todas</button><button class="chip" data-jb="MAO" aria-pressed="false">MAO</button><button class="chip" data-jb="FOR" aria-pressed="false">FOR</button><button class="chip" data-jb="PVH" aria-pressed="false">PVH</button></div>
+    <span class="sp"></span>
+    <b>Meta %</b><input type="number" id="jn-meta" min="1" max="100" aria-label="Meta de pontualidade em porcentagem">
+    <b>Tolerância (min)</b><input type="number" id="jn-tol" min="0" max="120" aria-label="Tolerância em minutos">
+  </div>
+
+  <div class="prk" id="jn-k"></div>
+
+  <section class="prfm"><h2>Performance por base</h2><div class="prg" id="jn-g"></div></section>
+
+  <section class="prfm"><h2>Lançar janela</h2>
+    <div class="prf-f">
+      <label>Data<input type="date" id="jf-date"></label>
+      <label>Base<select id="jf-base"><option>MAO</option><option>FOR</option><option>PVH</option></select></label>
+      <label>HUB<input type="text" id="jf-hub" list="jf-hubs" placeholder="Ex.: MAO, LCE-05" maxlength="14"></label>
+      <datalist id="jf-hubs"><option value="MAO"><option value="PVH"><option value="LCE-05"><option value="LCE-06"></datalist>
+      <label>Operação<select id="jf-op"><option value="">Operou</option><option value="x">Não operou (X)</option></select></label>
+      <label>Janela TECA · acordado<input type="time" id="jf-jt"></label>
+      <label>Saída do TECA · real<input type="time" id="jf-st"></label>
+      <label>Horário janela · acordado<input type="time" id="jf-jh"></label>
+      <label>Chegada no cliente · real<input type="time" id="jf-cc"></label>
+      <label>LT<input type="text" id="jf-lt" placeholder="LT9QC602…" maxlength="24"></label>
+      <label>QTD TOs<input type="number" id="jf-qtd" min="0" placeholder="0"></label>
+      <label>Observação<input type="text" id="jf-obs" placeholder="Ex.: LT não ajustada" maxlength="120"></label>
+      <button id="jf-add">+ Adicionar janela</button>
+    </div>
+    <p class="prn">Informe os horários acordados; os horários reais podem ser preenchidos depois, direto na tabela. Janelas sem horário real ficam pendentes e linhas marcadas como "Não operou" não entram no cálculo.</p>
+  </section>
+
+  <section class="prfm"><h2 id="jn-th">Janelas do período</h2><div class="prt jn" id="jn-t"></div></section>
 </div></div>
 
 <div id="v-apres" hidden><div class="pres">
@@ -952,12 +982,12 @@ html.lk body{overflow:hidden}
   const pc=p=>p==null?"—":Math.round(p*100)+"%";
   const inPer=t=>PF.mode==="mes"?String(t.date).slice(0,7)===PF.mes:t.date===PF.dia;
   function pst(list,a,b){let v=0,o=0,late=0;list.forEach(t=>{const x=dlt(t[a],t[b]);if(x==null)return;v++;if(x<=PF.tol)o++;else late+=x});return {v,o,p:v?o/v:null,avg:v>o?Math.round(late/(v-o)):0}}
-  const tone=p=>p==null?"#5d7399":(p*100>=PF.meta?"#2fd27a":(p*100>=PF.meta-10?"#f2c230":"#ff5a4f"));
-  const stat=p=>p==null?"Sem dados":(p*100>=PF.meta?"Na meta":(p*100>=PF.meta-10?"Atenção":"Abaixo da meta"));
-  function gauge(s,label,icon){
-    const R=50,Cc=2*Math.PI*R,col=tone(s.p),dash=s.p==null?0:Cc*s.p,ang=PF.meta/100*2*Math.PI-Math.PI/2,
+  const tone=(p,M)=>{M=M||PF.meta;return p==null?"#5d7399":(p*100>=M?"#2fd27a":(p*100>=M-10?"#f2c230":"#ff5a4f"))};
+  const stat=(p,M)=>{M=M||PF.meta;return p==null?"Sem dados":(p*100>=M?"Na meta":(p*100>=M-10?"Atenção":"Abaixo da meta"))};
+  function gauge(s,label,icon,M){M=M||PF.meta;
+    const R=50,Cc=2*Math.PI*R,col=tone(s.p,M),dash=s.p==null?0:Cc*s.p,ang=M/100*2*Math.PI-Math.PI/2,
       x1=70+(R-10)*Math.cos(ang),y1=70+(R-10)*Math.sin(ang),x2=70+(R+10)*Math.cos(ang),y2=70+(R+10)*Math.sin(ang);
-    return `<div class="prgc"><svg class="gz" viewBox="0 0 140 140" role="img" aria-label="${label}: ${pc(s.p)}"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>${dash>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${Cc}" transform="rotate(-90 70 70)"/>`:""}<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><text x="70" y="${s.p==null?78:76}" text-anchor="middle" fill="#fff" style="font:800 ${s.p==null?26:30}px Montserrat,sans-serif">${pc(s.p)}</text>${s.p==null?"":`<text x="70" y="94" text-anchor="middle" fill="${col}" style="font:700 9px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em">${stat(s.p).replace("Abaixo da meta","Abaixo")}</text>`}</svg><div class="gl">${icon}${label}</div><div class="gs"><b>${s.o}</b> de <b>${s.v}</b> no horário</div><div class="ga">${s.avg>0?"Atraso médio: "+s.avg+" min":""}</div></div>`;
+    return `<div class="prgc"><svg class="gz" viewBox="0 0 140 140" role="img" aria-label="${label}: ${pc(s.p)}"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>${dash>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${Cc}" transform="rotate(-90 70 70)"/>`:""}<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><text x="70" y="${s.p==null?78:76}" text-anchor="middle" fill="#fff" style="font:800 ${s.p==null?26:30}px Montserrat,sans-serif">${pc(s.p)}</text>${s.p==null?"":`<text x="70" y="94" text-anchor="middle" fill="${col}" style="font:700 9px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em">${stat(s.p,M).replace("Abaixo da meta","Abaixo")}</text>`}</svg><div class="gl">${icon}${label}</div><div class="gs"><b>${s.o}</b> de <b>${s.v}</b> no horário</div><div class="ga">${s.avg>0?"Atraso médio: "+s.avg+" min":""}</div></div>`;
   }
   function barsM(dst){
     const [y,m]=PF.mes.split("-").map(Number),N=new Date(y,m,0).getDate(),W=360,H=132,pl=26,pr=4,pt=8,pb=16,pw=W-pl-pr,ph=H-pt-pb,sl=pw/N,bw=Math.max(2,sl/2-1);
@@ -971,7 +1001,7 @@ html.lk body{overflow:hidden}
   const spill=(a,b)=>{const x=dlt(a,b);return x==null?'<em class="pill n">Pendente</em>':(x<=PF.tol?`<em class="pill o">${x<0?"Adiantado "+(-x)+" min":"No horário"}</em>`:`<em class="pill r">${fdl(x)}</em>`)};
   function listD(L){
     if(!L.length)return `<div class="prch"><h4>Viagens do dia</h4><p class="prn" style="margin:8px 0">Nenhuma viagem lançada.</p></div>`;
-    return `<div class="prch"><h4>Viagens do dia</h4><div class="prtl">`+L.map(t=>`<div class="prtr"><b>${esc(t.via)}</b><span>Saída Teca<em>${esc(t.sd||"—")} → ${esc(t.sr||"—")}</em>${spill(t.sd,t.sr)}</span><span>Chegada HUB<em>${esc(t.ad||"—")} → ${esc(t.ar||"—")}</em>${spill(t.ad,t.ar)}</span></div>`).join("")+`</div></div>`;
+    return `<div class="prch"><h4>Viagens do dia</h4><div class="prtl">`+L.map(t=>`<div class="prtr"><b>${esc(t.via)}</b><span>Saída Teca<em>${esc(t.sd||"—")} → ${esc(t.sr||"—")}</em>${spill(t.sd,t.sr)}</span><span>Chegada HUB<em>${esc(t.ad||"—")} → ${esc(t.ar||"—")}</em>${spill(t.ad,t.ar)}</span>${(t.lt||t.obs)?`<small class="prn ob">${[t.lt?esc(t.lt):"",t.obs?esc(t.obs):""].filter(Boolean).join(" · ")}</small>`:""}</div>`).join("")+`</div></div>`;
   }
   const sortT=(a,b)=>a.date.localeCompare(b.date)||(tmin(a.sd)||0)-(tmin(b.sd)||0)||String(a.via).localeCompare(String(b.via));
   function renderPerf(){
@@ -990,13 +1020,67 @@ html.lk body{overflow:hidden}
     $("#prt-h").textContent="Viagens do período · "+lbl;
     const rows=sel.slice().sort(sortT);
     const ti=(id,f,v)=>`<input type="time" data-id="${id}" data-f="${f}" value="${esc(v||"")}">`;
-    $("#prt").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Destino</th><th rowspan="2">Viagem</th><th colspan="3" class="gs1">Saída Teca</th><th colspan="3" class="gs2">Chegada HUB</th><th rowspan="2"></th></tr><tr><th class="gs1">Acordada</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Acordada</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>`<tr><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.dest}</span></td><td><input type="text" data-id="${t.id}" data-f="via" value="${esc(t.via)}"></td><td>${ti(t.id,"sd",t.sd)}</td><td>${ti(t.id,"sr",t.sr)}</td><td>${spill(t.sd,t.sr)}</td><td>${ti(t.id,"ad",t.ad)}</td><td>${ti(t.id,"ar",t.ar)}</td><td>${spill(t.ad,t.ar)}</td><td><button class="x" data-del="${t.id}" title="Excluir viagem" aria-label="Excluir viagem">×</button></td></tr>`).join("")+`</tbody></table>`:'<p class="empty">Nenhuma viagem lançada neste período. Use "Lançar viagem" acima.</p>';
+    $("#prt").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Destino</th><th rowspan="2">Viagem</th><th colspan="3" class="gs1">Saída Teca</th><th colspan="3" class="gs2">Chegada HUB</th><th rowspan="2">Nº da LT</th><th rowspan="2">Obs. do atraso</th><th rowspan="2"></th></tr><tr><th class="gs1">Acordada</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Acordada</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>{const late=dlt(t.sd,t.sr)>PF.tol||dlt(t.ad,t.ar)>PF.tol;return `<tr><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.dest}</span></td><td><input type="text" data-id="${t.id}" data-f="via" value="${esc(t.via)}"></td><td>${ti(t.id,"sd",t.sd)}</td><td>${ti(t.id,"sr",t.sr)}</td><td>${spill(t.sd,t.sr)}</td><td>${ti(t.id,"ad",t.ad)}</td><td>${ti(t.id,"ar",t.ar)}</td><td>${spill(t.ad,t.ar)}</td><td><input type="text" class="lt" data-id="${t.id}" data-f="lt" value="${esc(t.lt||"")}" placeholder="LT"></td><td><input type="text" class="ob${late&&!t.obs?" need":""}" data-id="${t.id}" data-f="obs" value="${esc(t.obs||"")}" placeholder="${late?"Motivo do atraso":"—"}"></td><td><button class="x" data-del="${t.id}" title="Excluir viagem" aria-label="Excluir viagem">×</button></td></tr>`}).join("")+`</tbody></table>`:'<p class="empty">Nenhuma viagem lançada neste período. Use "Lançar viagem" acima.</p>';
+  }
+
+  // ---------- Performance: Janela de entrega da madrugada ----------
+  const JMK="azul-shopee-jan";
+  let JM={r:[],meta:95,tol:0,mode:"mes",base:"ALL",mes:hoje.slice(0,7),dia:hoje};
+  try{Object.assign(JM,JSON.parse(localStorage.getItem(JMK)||"{}"))}catch(e){}
+  if(!Array.isArray(JM.r))JM.r=[];
+  const savJM=()=>{try{localStorage.setItem(JMK,JSON.stringify(JM))}catch(e){}cloudSync()};
+  IC.pin=_s('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
+  const PIN=ic("pin");
+  const inJ=t=>JM.mode==="mes"?String(t.date).slice(0,7)===JM.mes:t.date===JM.dia;
+  function pstJ(list,a,b){let v=0,o=0,late=0,tv=0,to=0;list.forEach(t=>{if(t.x)return;const x=dlt(t[a],t[b]);if(x==null)return;const q=+t.qtd||0;v++;tv+=q;if(x<=JM.tol){o++;to+=q}else late+=x});return {v,o,p:v?o/v:null,avg:v>o?Math.round(late/(v-o)):0,tv,to,pt:tv?to/tv:null}}
+  const sortJ=(a,b)=>String(a.date).localeCompare(String(b.date))||DESTS.indexOf(a.base)-DESTS.indexOf(b.base)||(tmin(a.jh)||0)-(tmin(b.jh)||0)||String(a.hub).localeCompare(String(b.hub));
+  const nf=v=>(+v||0).toLocaleString("pt-BR");
+  function barsJ(b){
+    const [y,m]=JM.mes.split("-").map(Number),N=new Date(y,m,0).getDate(),W=360,H=132,pl=26,pr=4,pt=8,pb=16,pw=W-pl-pr,ph=H-pt-pb,sl=pw/N,bw=Math.max(2,sl/2-1);
+    let g="";[0,50,100].forEach(v=>{const yy=pt+ph-ph*v/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.12)"/><text x="${pl-4}" y="${yy+3}" text-anchor="end">${v}%</text>`});
+    for(let d=1;d<=N;d++){const ds=JM.mes+"-"+("0"+d).slice(-2),L=JM.r.filter(t=>t.base===b&&t.date===ds&&!t.x),x0=pl+(d-1)*sl+(sl-2*bw-1)/2;
+      [["jt","st",KS,"Saída do TECA"],["jh","cc",KC,"Chegada no cliente"]].forEach((c,k)=>{const s=pstJ(L,c[0],c[1]);if(s.p==null)return;const h=Math.max(1.5,ph*s.p);g+=`<rect x="${x0+k*(bw+1)}" y="${pt+ph-h}" width="${bw}" height="${h}" rx="1" fill="${c[2]}"><title>Dia ${("0"+d).slice(-2)} · ${c[3]}: ${pc(s.p)} (${s.o}/${s.v})</title></rect>`});
+      if(d===1||d%5===0)g+=`<text x="${pl+(d-1)*sl+sl/2}" y="${H-3}" text-anchor="middle">${d}</text>`}
+    const my=pt+ph-ph*JM.meta/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${my}" y2="${my}" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    return `<div class="prch"><h4>Evolução dia a dia <i style="--k:${KS}">Saída do TECA</i><i style="--k:${KC}">Chegada no cliente</i><i style="--k:#fff">Meta ${JM.meta}%</i></h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pontualidade diária ${b}">${g}</svg></div>`;
+  }
+  const jpill=(a,b,t)=>{const x=dlt(a,b);return x==null?'<em class="pill n">Pendente</em>':(x<=JM.tol?`<em class="pill o">${x<0?"Adiantado "+(-x)+" min":"No horário"}</em>`:`<em class="pill r">${fdl(x)}</em>`)};
+  function listJ(L){
+    if(!L.length)return `<div class="prch"><h4>Janelas do dia</h4><p class="prn" style="margin:8px 0">Nenhuma janela lançada.</p></div>`;
+    return `<div class="prch"><h4>Janelas do dia</h4><div class="prtl">`+L.map(t=>{
+      const inf=[t.lt?esc(t.lt):"",t.qtd?nf(t.qtd)+" TOs":"",t.obs?esc(t.obs):""].filter(Boolean).join(" · ");
+      if(t.x)return `<div class="prtr"><b>${esc(t.hub||t.base)}</b><span style="grid-column:2/-1"><em>Não operou (X)</em></span>${inf?`<small class="prn ob">${inf}</small>`:""}</div>`;
+      return `<div class="prtr"><b>${esc(t.hub||t.base)}</b><span>Saída do TECA<em>${esc(t.jt||"—")} → ${esc(t.st||"—")}</em>${jpill(t.jt,t.st)}</span><span>Chegada no cliente<em>${esc(t.jh||"—")} → ${esc(t.cc||"—")}</em>${jpill(t.jh,t.cc)}</span>${inf?`<small class="prn ob">${inf}</small>`:""}</div>`}).join("")+`</div></div>`;
+  }
+  function renderJan(){
+    $("#plg4").innerHTML=lg("azul")+'<i class="vr"></i>'+lg("shopee");
+    all("[data-jm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.jm===JM.mode));
+    all("[data-jb]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.jb===JM.base));
+    $("#jn-mes").hidden=JM.mode!=="mes"; $("#jn-dia").hidden=JM.mode!=="dia";
+    $("#jn-mes").value=JM.mes; $("#jn-dia").value=JM.dia; $("#jn-meta").value=JM.meta; $("#jn-tol").value=JM.tol;
+    const per=JM.r.filter(inJ), bs=JM.base==="ALL"?DESTS:[JM.base], sel=per.filter(t=>bs.indexOf(t.base)>=0), op=sel.filter(t=>!t.x), nx=sel.length-op.length;
+    const S1=pstJ(op,"jt","st"),S2=pstJ(op,"jh","cc"),pend=op.filter(t=>dlt(t.jt,t.st)==null||dlt(t.jh,t.cc)==null).length;
+    const lbl=JM.mode==="mes"?new Date(JM.mes+"-01T12:00:00").toLocaleDateString("pt-BR",{month:"long",year:"numeric"}):new Date(JM.dia+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const kp=(t,v,sm,c)=>`<div class="card"><h3>${t}</h3><div class="val" style="color:${c||"#fff"}">${v}</div><small>${sm}</small></div>`;
+    const sub=[nx?nx+" sem operação":"",pend?pend+" com horário real pendente":(op.length?"Todas com horário real":"")].filter(Boolean).join(" · ")||"Nenhuma janela lançada";
+    $("#jn-k").innerHTML=kp("Saída do TECA no horário",pc(S1.p),S1.o+" de "+S1.v+" viagens · "+stat(S1.p,JM.meta),tone(S1.p,JM.meta))
+      +kp("Chegada no cliente na janela",pc(S2.p),S2.o+" de "+S2.v+" viagens · "+stat(S2.p,JM.meta),tone(S2.p,JM.meta))
+      +kp("TOs entregues na janela",pc(S2.pt),S2.tv?nf(S2.to)+" de "+nf(S2.tv)+" TOs":"Informe a QTD de TOs",tone(S2.pt,JM.meta))
+      +kp("Janelas no período",sel.length,sub);
+    $("#jn-g").innerHTML=bs.map(b=>{const L=per.filter(t=>t.base===b).sort(sortJ),O=L.filter(t=>!t.x),a=pstJ(O,"jt","st"),c=pstJ(O,"jh","cc");
+      return `<article class="prc" style="--c:${PDC[b]}"><header><span class="bd">${b}</span><small>${L.length} ${L.length===1?"janela":"janelas"}<br>${lbl}</small></header><div class="prcb"><div class="prgg">${gauge(a,"Saída do TECA",TRK,JM.meta)}${gauge(c,"Chegada no cliente",PIN,JM.meta)}</div>${JM.mode==="mes"?barsJ(b):listJ(L)}</div></article>`}).join("");
+    $("#jn-th").textContent="Janelas do período · "+lbl;
+    const rows=sel.slice().sort(sortJ);
+    const ti=(id,f,v)=>`<input type="time" data-id="${id}" data-f="${f}" value="${esc(v||"")}">`, tx=(id,f,v,c)=>`<input type="text"${c?` class="${c}"`:""} data-id="${id}" data-f="${f}" value="${esc(v||"")}">`;
+    $("#jn-t").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Base</th><th rowspan="2">HUB</th><th colspan="3" class="gs1">Saída do TECA</th><th colspan="3" class="gs2">Chegada no cliente</th><th rowspan="2" class="gs0">LT</th><th rowspan="2" class="gs0">QTD TOs</th><th rowspan="2" class="gs0">Observação</th><th rowspan="2"></th></tr><tr><th class="gs1">Janela TECA</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Horário janela</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>{
+      const late=!t.x&&(dlt(t.jt,t.st)>JM.tol||dlt(t.jh,t.cc)>JM.tol), mid=t.x?'<td colspan="6"><em class="pill n">Não operou (X)</em></td>':`<td>${ti(t.id,"jt",t.jt)}</td><td>${ti(t.id,"st",t.st)}</td><td>${jpill(t.jt,t.st)}</td><td>${ti(t.id,"jh",t.jh)}</td><td>${ti(t.id,"cc",t.cc)}</td><td>${jpill(t.jh,t.cc)}</td>`;
+      return `<tr class="${t.x?"nx":late?"late":""}"><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.base}</span></td><td>${tx(t.id,"hub",t.hub)}</td>${mid}<td>${tx(t.id,"lt",t.lt)}</td><td><input type="number" min="0" data-id="${t.id}" data-f="qtd" value="${+t.qtd||0}"></td><td>${tx(t.id,"obs",t.obs,"ob"+(late&&!t.obs?" need":""))}</td><td><button class="x" data-del="${t.id}" title="Excluir janela" aria-label="Excluir">×</button></td></tr>`}).join("")+`</tbody></table>`:'<p class="empty">Nenhuma janela lançada neste período. Use "Lançar janela" acima.</p>';
   }
 
   // ---------- Online: tudo que alguém altera aparece para os outros (Firebase Realtime Database) ----------
   // Cole abaixo a URL do seu Realtime Database, ex.: "https://azul-shopee-default-rtdb.firebaseio.com"
   // Enquanto estiver vazio, o painel funciona só neste navegador (modo local).
-  const FIREBASE_URL="https://embarqueaereoshopee-379ef-default-rtdb.firebaseio.com";
+  const FIREBASE_URL="";
   const fbUrl=()=>{let u=FIREBASE_URL;if(!u){try{u=localStorage.getItem("azul-shopee-fburl")||""}catch(e){}}return String(u).trim().replace(/\/+$/,"")};
   const TK="azul-shopee-team", QK="azul-shopee-perf-q";
   var cloudReady=false, applying=false;
@@ -1029,12 +1113,12 @@ html.lk body{overflow:hidden}
     G.forEach(g=>{if(!g.id)g.id="d-"+String(g.n||"x").toLowerCase().replace(/[^a-z0-9]+/g,"-")});
     const ap={}; Object.keys(P).forEach(k=>{if(k!=="dest"&&k!=="n"&&typeof P[k]==="string")ap[k]=P[k]});
     const pr={}; G.forEach((g,i)=>{pr[g.id]=Object.assign({},g,{o:i})});
-    return norm({painel:{d:S.d,data:S.data,titulo:S.titulo,sub:S.sub,logoazul:S.logoazul,logoshopee:S.logoshopee},hist:keyBy(H,"id"),apres:ap,prog:pr,trips:keyBy(PF.t,"id"),cfg:{meta:PF.meta,tol:PF.tol}})||{};
+    return norm({painel:{d:S.d,data:S.data,titulo:S.titulo,sub:S.sub,logoazul:S.logoazul,logoshopee:S.logoshopee},hist:keyBy(H,"id"),apres:ap,prog:pr,trips:keyBy(PF.t,"id"),cfg:{meta:PF.meta,tol:PF.tol},jan:keyBy(JM.r,"id"),jcfg:{meta:JM.meta,tol:JM.tol}})||{};
   }
   function treeNow(){const t=norm(R)||{}; Q.forEach(op=>setIn(t,op.p.split("/").filter(Boolean),op.m==="DELETE"?undefined:norm(op.b))); return t}
   function fixG(g){const x=Object.assign({},g);delete x.o;const m=toArr(x.m),DM=["Voos","Lâminas","TOs"];
     x.m=[0,1,2].map(i=>({l:(m[i]&&m[i].l)||DM[i],v:(m[i]&&m[i].v)||""}));x.n=x.n||"";x.s=x.s||"";x.c=x.c||"#5b7fe0";return x}
-  const NS=["painel","hist","apres","prog","trips","cfg"];
+  const NS=["painel","hist","apres","prog","trips","cfg","jan","jcfg"];
   function applyAll(){
     const before=ser(), t=treeNow(); applying=true;
     try{
@@ -1045,7 +1129,9 @@ html.lk body{overflow:hidden}
       G=Object.keys(t.prog||{}).map(k=>t.prog[k]).sort((a,b)=>(+a.o||0)-(+b.o||0)).map(fixG);
       PF.t=Object.keys(t.trips||{}).map(k=>t.trips[k]).filter(x=>x&&x.id&&x.date);
       if(t.cfg){if(+t.cfg.meta)PF.meta=+t.cfg.meta; if(t.cfg.tol!==undefined)PF.tol=+t.cfg.tol}
-      save();saveH();saveP();savG();savPF();
+      JM.r=Object.keys(t.jan||{}).map(k=>t.jan[k]).filter(x=>x&&x.id&&x.date);
+      if(t.jcfg){if(+t.jcfg.meta)JM.meta=+t.jcfg.meta; if(t.jcfg.tol!==undefined)JM.tol=+t.jcfg.tol}
+      save();saveH();saveP();savG();savPF();savJM();
     }finally{applying=false}
     T=ser(); const ch={}; NS.forEach(ns=>{const o=[];diff(before[ns],T[ns],"",o);if(o.length)ch[ns]=1}); return ch;
   }
@@ -1061,62 +1147,12 @@ html.lk body{overflow:hidden}
     bx.className="prs "+st; $("#pf-nt").innerHTML=tx;
     $("#pf-url").hidden=!!fbUrl(); $("#pf-urlgo").hidden=!!fbUrl();
   }
- async function flush(){
-    if(!cloudOn() || flushing || !Q.length) return;
-
-    const user = firebase.auth().currentUser;
-    if(!user) return;
-
-    flushing = true;
-    const op = Q[0];
-
-    try{
-      const token = await user.getIdToken();
-
-      const response = await fetch(
-        base()+op.p+".json?auth="+encodeURIComponent(token),
-        {
-          method: op.m,
-          headers: {"Content-Type":"application/json"},
-          body: op.m==="DELETE" ? undefined : JSON.stringify(op.b)
-        }
-      );
-
-      if(!response.ok){
-        const er = new Error("http");
-        er.s = response.status;
-        throw er;
-      }
-
-      if(Q[0]===op){
-        Q.shift();
-        setIn(
-          R,
-          op.p.split("/").filter(Boolean),
-          op.m==="DELETE" ? undefined : op.b
-        );
-      }
-
-      saveQ();
-      net="on";
-
-    }catch(er){
-      if(er && (er.s===401 || er.s===403)){
-        net="perm";
-      }else{
-        net="off";
-      }
-
-      setTimeout(flush, er && er.s ? 30000 : 6000);
-
-    }finally{
-      flushing=false;
-      netUI();
-
-      if(net==="on" && Q.length){
-        flush();
-      }
-    }
+  function flush(){
+    if(!cloudOn()||flushing||!Q.length)return; flushing=true; const op=Q[0];
+    fetch(base()+op.p+".json",{method:op.m,headers:{"Content-Type":"application/json"},body:op.m==="DELETE"?undefined:JSON.stringify(op.b)})
+      .then(r=>{if(!r.ok){const er=new Error("http");er.s=r.status;throw er}
+        if(Q[0]===op){Q.shift();setIn(R,op.p.split("/").filter(Boolean),op.m==="DELETE"?undefined:op.b)} saveQ(); flushing=false; netUI(); flush()})
+      .catch(er=>{flushing=false; if(er&&(er.s===401||er.s===403)){net="perm"}else if(net==="on"){net="off"} netUI(); setTimeout(flush,er&&er.s?30000:6000)});
   }
   function enq(m,p,b){Q=Q.filter(x=>x.p!==p); Q.push({m:m,p:p,b:b}); saveQ(); netUI(); clearTimeout(fT); fT=setTimeout(flush,250)}
   function cloudSync(){
@@ -1127,19 +1163,22 @@ html.lk body{overflow:hidden}
   // primeira conexão: o que a nuvem ainda não tem é enviado a partir deste navegador
   function seed(){
     const t=norm(R)||{}, L=ser(), mk="azul-shopee-mig-"+team; let done=false; try{done=localStorage.getItem(mk)}catch(e){}
-    ["painel","apres","prog","cfg"].forEach(ns=>{if(!t[ns]&&L[ns])enq("PUT","/"+ns,L[ns])});
+    ["painel","apres","prog","cfg","jcfg"].forEach(ns=>{if(!t[ns]&&L[ns])enq("PUT","/"+ns,L[ns])});
     if(!done){["hist","trips"].forEach(ns=>{const rt=t[ns]||{};Object.keys(L[ns]||{}).forEach(id=>{if(!rt[id])enq("PUT","/"+ns+"/"+id,L[ns][id])})});try{localStorage.setItem(mk,"1")}catch(e){}}
+    let dj=false;const mj="azul-shopee-migj-"+team;try{dj=localStorage.getItem(mj)}catch(e){}
+    if(!dj){const rj=t.jan||{};Object.keys(L.jan||{}).forEach(id=>{if(!rj[id])enq("PUT","/jan/"+id,L.jan[id])});try{localStorage.setItem(mj,"1")}catch(e){}}
     cloudReady=true;
   }
   const busyIn=sel=>{const a=document.activeElement;return !!(a&&a!==document.body&&(a.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))&&a.closest&&a.closest(sel))};
   function refreshUI(ch){
-    ch=ch||{painel:1,hist:1,apres:1,prog:1,trips:1,cfg:1}; rp=false;
+    ch=ch||{painel:1,hist:1,apres:1,prog:1,trips:1,cfg:1,jan:1,jcfg:1}; rp=false;
     if(ch.painel){try{load(); if(document.activeElement!==d)d.value=S.data||DEFAULTS.data; all("[data-logo]").forEach(i=>{const u=S["logo"+i.dataset.logo]; if(u)put(i,u)})}catch(e){}}
     if(ch.hist){$("#hn").textContent=H.length; if(busyIn("#hl"))rp=true; else renderHist()}
     if(ch.apres){all("[data-p]").forEach(el=>{const k=el.dataset.p; if(el===document.activeElement)return; if(typeof P[k]==="string"&&P[k]!==txt(el))el.textContent=P[k]})}
     if(!$("#v-apres").hidden&&(ch.hist||ch.apres)){if(busyIn("#v-apres"))rp=true; else renderPres()}
     if(!$("#v-prog").hidden&&ch.prog){if(busyIn("#v-prog"))rp=true; else renderProg()}
     if(!$("#v-perf").hidden&&(ch.trips||ch.cfg)){if(busyIn("#prt")||busyIn("#pf-meta")||busyIn("#pf-tol"))rp=true; else renderPerf()}
+    if(!$("#v-jan").hidden&&(ch.jan||ch.jcfg)){if(busyIn("#jn-t")||busyIn("#jn-meta")||busyIn("#jn-tol"))rp=true; else renderJan()}
   }
   function applyR(path,data,merge){
     const p=path.split("/").filter(Boolean);
@@ -1149,58 +1188,16 @@ html.lk body{overflow:hidden}
     if(!cloudReady&&!p.length&&!merge)seed();
     if(cloudReady)refreshUI(applyAll());
   }
- async function connect(){
+  function connect(){
     if(ES){ES.close();ES=null}
-
-    const user = firebase.auth().currentUser;
-
-    if(!cloudOn() || !user){
-      net="local";
-      netUI();
-      return;
-    }
-
-    net="conn";
-    netUI();
-
-    try{
-      const token = await user.getIdToken();
-
-      if(firebase.auth().currentUser !== user) return;
-
-      flush();
-
-      ES = new EventSource(
-        base()+".json?auth="+encodeURIComponent(token)
-      );
-
-      ES.onopen=()=>{
-        net="on";
-        netUI();
-        flush();
-      };
-
-      ES.onerror=()=>{
-        net=navigator.onLine?"conn":"off";
-        netUI();
-      };
-
-      const ev=(e,mg)=>{
-        try{
-          const m=JSON.parse(e.data);
-          applyR(m.path||"/",m.data,mg);
-        }catch(x){}
-      };
-
-      ES.addEventListener("put",e=>ev(e,false));
-      ES.addEventListener("patch",e=>ev(e,true));
-      ES.addEventListener("cancel",()=>{net="perm";netUI()});
-      ES.addEventListener("auth_revoked",()=>{net="perm";netUI()});
-
-    }catch(e){
-      net="perm";
-      netUI();
-    }
+    if(!cloudOn()){net="local";netUI();return}
+    net="conn"; netUI(); flush();
+    try{ES=new EventSource(base()+".json")}catch(e){net="off";netUI();return}
+    ES.onopen=()=>{net="on";netUI();flush()};
+    ES.onerror=()=>{net=navigator.onLine?"conn":"off";netUI()};
+    const ev=(e,mg)=>{try{const m=JSON.parse(e.data);applyR(m.path||"/",m.data,mg)}catch(x){}};
+    ES.addEventListener("put",e=>ev(e,false)); ES.addEventListener("patch",e=>ev(e,true));
+    ES.addEventListener("cancel",()=>{net="perm";netUI()}); ES.addEventListener("auth_revoked",()=>{net="perm";netUI()});
   }
   addEventListener("online",()=>{if(cloudOn())connect()});
   document.addEventListener("focusout",()=>{if(rp)setTimeout(()=>{if(rp&&!busyIn("body"))refreshUI()},120)});
@@ -1222,20 +1219,44 @@ html.lk body{overflow:hidden}
       const dt=$("#nf-date").value,ds=$("#nf-dest").value,sd=$("#nf-sd").value,ad=$("#nf-ad").value;
       if(!dt||!sd||!ad){toast("Informe a data, a saída acordada (Teca) e a chegada acordada (HUB).");return}
       const via=$("#nf-via").value.trim()||("V"+(PF.t.filter(t=>t.date===dt&&t.dest===ds).length+1));
-      const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,dest:ds,via:via,sd:sd,sr:$("#nf-sr").value,ad:ad,ar:$("#nf-ar").value};PF.t.push(o);
+      const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,dest:ds,via:via,sd:sd,sr:$("#nf-sr").value,ad:ad,ar:$("#nf-ar").value,lt:$("#nf-lt").value.trim(),obs:$("#nf-obs").value.trim()};PF.t.push(o);
       PF.mes=dt.slice(0,7);if(PF.mode==="dia")PF.dia=dt;savPF();
-      ["#nf-via","#nf-sd","#nf-sr","#nf-ad","#nf-ar"].forEach(q=>$(q).value="");
+      ["#nf-via","#nf-lt","#nf-obs","#nf-sd","#nf-sr","#nf-ad","#nf-ar"].forEach(q=>$(q).value="");
       renderPerf();toast("Viagem "+via+" · "+ds+" adicionada.");
     };
     v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=PF.t.find(x=>x.id===id);if(!r)return;r[t.dataset.f]=t.dataset.f==="via"?(t.value.trim()||r.via):t.value;savPF();renderPerf()});
     v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta viagem?")){PF.t=PF.t.filter(x=>x.id!==b.dataset.del);savPF();renderPerf()}});
   })();
+  (function(){
+    const v=$("#v-jan");
+    $("#jf-date").value=JM.dia;
+    all("[data-jm]").forEach(b=>b.onclick=()=>{JM.mode=b.dataset.jm;savJM();renderJan()});
+    all("[data-jb]").forEach(b=>b.onclick=()=>{JM.base=b.dataset.jb;savJM();renderJan()});
+    $("#jn-mes").onchange=e=>{if(e.target.value){JM.mes=e.target.value;savJM();renderJan()}};
+    $("#jn-dia").onchange=e=>{if(e.target.value){JM.dia=e.target.value;$("#jf-date").value=e.target.value;savJM();renderJan()}};
+    $("#jn-meta").onchange=e=>{JM.meta=Math.min(100,Math.max(1,n(e.target.value)||95));savJM();renderJan()};
+    $("#jn-tol").onchange=e=>{JM.tol=Math.max(0,Math.round(n(e.target.value)));savJM();renderJan()};
+    $("#jf-op").onchange=e=>{const x=e.target.value==="x";["#jf-jt","#jf-st","#jf-jh","#jf-cc"].forEach(q=>{$(q).disabled=x;if(x)$(q).value=""})};
+    $("#jf-add").onclick=()=>{
+      const dt=$("#jf-date").value,b=$("#jf-base").value,x=$("#jf-op").value==="x",jt=$("#jf-jt").value,jh=$("#jf-jh").value;
+      if(!dt){toast("Informe a data.");return}
+      if(!x&&(!jt||!jh)){toast("Informe a janela TECA e o horário da janela (acordados).");return}
+      const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,base:b,hub:$("#jf-hub").value.trim()||b,lt:$("#jf-lt").value.trim(),qtd:Math.max(0,Math.round(n($("#jf-qtd").value))),obs:$("#jf-obs").value.trim(),jt:x?"":jt,st:x?"":$("#jf-st").value,jh:x?"":jh,cc:x?"":$("#jf-cc").value};
+      if(x)o.x=1;
+      JM.r.push(o);JM.mes=dt.slice(0,7);if(JM.mode==="dia")JM.dia=dt;savJM();
+      ["#jf-hub","#jf-lt","#jf-qtd","#jf-obs","#jf-jt","#jf-st","#jf-jh","#jf-cc"].forEach(q=>$(q).value="");
+      renderJan();toast("Janela "+b+" adicionada.");
+    };
+    v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=JM.r.find(q=>q.id===id);if(!r)return;const f=t.dataset.f;
+      r[f]=f==="qtd"?Math.max(0,Math.round(n(t.value))):(f==="hub"?(t.value.trim()||r.base):(["lt","obs"].indexOf(f)>=0?t.value.trim():t.value));savJM();renderJan()});
+    v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta janela?")){JM.r=JM.r.filter(q=>q.id!==b.dataset.del);savJM();renderJan()}});
+  })();
   connect();
-  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf"};
+  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf",jan:"#v-jan"};
   all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres"||k==="prog")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
     all(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
-    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"||k==="prog"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres(); if(k==="prog")renderProg(); if(k==="perf")renderPerf()},1300);
+    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"||k==="prog"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres(); if(k==="prog")renderProg(); if(k==="perf")renderPerf(); if(k==="jan")renderJan()},1300);
     setTimeout(()=>{ld.hidden=true},2600)});
 
 
@@ -1247,110 +1268,39 @@ html.lk body{overflow:hidden}
 </script>
 
 <script>
-// ---------- Login com Firebase ----------
+// ---------- Login (barreira visual no navegador) ----------
 (function(){
-  var AK="azul-shopee-auth";
-  var html=document.documentElement;
-  var $=function(s){return document.querySelector(s)};
-  var go=$("#lgn-go");
-  var u=$("#lgn-u");
-  var p=$("#lgn-p");
-  var err=$("#lgn-err");
-
-  function fail(msg){
-    err.textContent=msg;
-    err.style.display="block";
-    go.disabled=false;
-    go.firstChild.textContent="Entrar";
+  var HS="be0aa2a993e0edefe6875b41489ff6bcd0d3899ffc9a86a9544c6bbc5efffa9c", HC=8223782618884928, AK="azul-shopee-auth", html=document.documentElement;
+  function cyrb(str){var h1=0xdeadbeef,h2=0x41c6ce57,i,ch;for(i=0;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+  function teamOf(u,p){
+    var m="team|"+u.trim().toLowerCase().replace(/\s+/g," ")+"\n"+p;
+    if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(m)).then(function(b){return "t"+Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("").slice(0,32)});
+    return Promise.resolve("t"+cyrb(m).toString(36)+cyrb(m+"2").toString(36)+cyrb(m+"3").toString(36));
   }
-
-  $("#lgn-eye").onclick=function(){
-    p.type=p.type==="password"?"text":"password";
-  };
-
-  [u,p].forEach(function(el){
-    el.addEventListener("input",function(){
-      err.style.display="none";
-    });
-  });
-
-  firebase.auth().onAuthStateChanged(function(user){
-    if(user){
-      var tm="shopee-operacao";
-      try{
-        localStorage.setItem(AK,"1");
-        localStorage.setItem("azul-shopee-team",tm);
-      }catch(x){}
-      window.dispatchEvent(
-        new CustomEvent("azul-login",{detail:tm})
-      );
-      html.classList.remove("lk");
-    }else{
-      html.classList.add("lk");
-    }
-  });
-
+  function check(u,p){
+    var m=u.trim().toLowerCase().replace(/\s+/g," ")+"\n"+p;
+    if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(m)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")===HS});
+    return Promise.resolve(cyrb(m)===HC);
+  }
+  var $=function(q){return document.querySelector(q)}, card=$("#lgn-card"), err=$("#lgn-err"), go=$("#lgn-go"), u=$("#lgn-u"), p=$("#lgn-p");
+  function logos(){var a=document.querySelector("[data-logo=azul]"),s=document.querySelector("[data-logo=shopee]");if(!a||!s)return;
+    function cp(i){var l=i.parentNode.cloneNode(true);l.removeAttribute("title");l.classList.remove("logo");var x=l.querySelector("input");if(x)x.remove();return l.outerHTML}
+    $("#lgn-logos").innerHTML=cp(a)+'<i class="vr"></i>'+cp(s)}
+  logos(); setTimeout(logos,400);
+  function fail(msg){err.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg>'+msg;card.classList.remove("sh");void card.offsetWidth;card.classList.add("sh");go.disabled=false;go.firstChild.textContent="Entrar"}
+  $("#lgn-eye").onclick=function(){var s=p.type==="password";p.type=s?"text":"password";this.setAttribute("aria-label",s?"Ocultar senha":"Mostrar senha")};
+  [u,p].forEach(function(i){i.addEventListener("input",function(){err.textContent=""})});
   $("#lgn-form").addEventListener("submit",function(e){
     e.preventDefault();
-
-    var email=u.value.trim();
-    var senha=p.value;
-
-    if(!email||!senha){
-      fail("Informe seu e-mail e sua senha.");
-      return;
-    }
-
-    go.disabled=true;
-    go.firstChild.textContent="Entrando...";
-
-    var persistencia=$("#lgn-k").checked
-      ? firebase.auth.Auth.Persistence.LOCAL
-      : firebase.auth.Auth.Persistence.SESSION;
-
-    firebase.auth().setPersistence(persistencia)
-      .then(function(){
-        return firebase.auth().signInWithEmailAndPassword(email,senha);
-      })
-      .then(function(){
-        var L=$("#lgn");
-        L.classList.add("out");
-
-        setTimeout(function(){
-          html.classList.remove("lk");
-          L.classList.remove("out");
-          p.value="";
-          p.type="password";
-          go.disabled=false;
-          go.firstChild.textContent="Entrar";
-          window.dispatchEvent(new Event("resize"));
-        },520);
-      })
-      .catch(function(error){
-        console.error(error);
-        fail("E-mail ou senha incorretos. Verifique seus dados.");
-      });
+    if(!u.value.trim()||!p.value){fail("Informe o usuário e a senha.");(u.value.trim()?p:u).focus();return}
+    go.disabled=true;go.firstChild.textContent="Entrando…";
+    check(u.value,p.value).then(function(ok){
+      if(!ok){fail("Usuário ou senha incorretos.");p.select();return}
+      teamOf(u.value,p.value).then(function(tm){var st=($("#lgn-k").checked)?localStorage:sessionStorage;try{st.setItem(AK,"1");st.setItem("azul-shopee-team",tm)}catch(x){}window.dispatchEvent(new CustomEvent("azul-login",{detail:tm}))});
+      var L=$("#lgn");L.classList.add("out");
+      setTimeout(function(){html.classList.remove("lk");L.classList.remove("out");p.value="";p.type="password";go.disabled=false;go.firstChild.textContent="Entrar";window.dispatchEvent(new Event("resize"))},520);
+    })
   });
-
-  $("#lgout").onclick=function(){
-    firebase.auth().signOut().then(function(){
-      try{
-        Object.keys(localStorage).forEach(function(k){
-          if(k.indexOf("azul-shopee-")===0 &&
-             k!=="azul-shopee-fburl"){
-            localStorage.removeItem(k);
-          }
-        });
-        sessionStorage.clear();
-      }catch(x){}
-      location.reload();
-    });
-  };
-
-  if(html.classList.contains("lk")){
-    setTimeout(function(){u.focus()},300);
-  }
-})();
   $("#lgout").onclick=function(){
     try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("azul-shopee-")===0&&k!=="azul-shopee-fburl")localStorage.removeItem(k)});sessionStorage.clear()}catch(x){}
     location.reload()};
