@@ -969,7 +969,7 @@ html.lk body{overflow:hidden}
   // ---------- Online: tudo que alguém altera aparece para os outros (Firebase Realtime Database) ----------
   // Cole abaixo a URL do seu Realtime Database, ex.: "https://azul-shopee-default-rtdb.firebaseio.com"
   // Enquanto estiver vazio, o painel funciona só neste navegador (modo local).
-  const FIREBASE_URL="";
+  const FIREBASE_URL="https://embarqueaereoshopee-default-rtdb.firebaseio.com/";
   const fbUrl=()=>{let u=FIREBASE_URL;if(!u){try{u=localStorage.getItem("azul-shopee-fburl")||""}catch(e){}}return String(u).trim().replace(/\/+$/,"")};
   const TK="azul-shopee-team", QK="azul-shopee-perf-q";
   var cloudReady=false, applying=false;
