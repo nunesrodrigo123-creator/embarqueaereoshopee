@@ -1247,39 +1247,110 @@ html.lk body{overflow:hidden}
 </script>
 
 <script>
-// ---------- Login (barreira visual no navegador) ----------
+// ---------- Login com Firebase ----------
 (function(){
-  var HS="be0aa2a993e0edefe6875b41489ff6bcd0d3899ffc9a86a9544c6bbc5efffa9c", HC=8223782618884928, AK="azul-shopee-auth", html=document.documentElement;
-  function cyrb(str){var h1=0xdeadbeef,h2=0x41c6ce57,i,ch;for(i=0;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
-  function teamOf(u,p){
-    var m="team|"+u.trim().toLowerCase().replace(/\s+/g," ")+"\n"+p;
-    if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(m)).then(function(b){return "t"+Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("").slice(0,32)});
-    return Promise.resolve("t"+cyrb(m).toString(36)+cyrb(m+"2").toString(36)+cyrb(m+"3").toString(36));
+  var AK="azul-shopee-auth";
+  var html=document.documentElement;
+  var $=function(s){return document.querySelector(s)};
+  var go=$("#lgn-go");
+  var u=$("#lgn-u");
+  var p=$("#lgn-p");
+  var err=$("#lgn-err");
+
+  function fail(msg){
+    err.textContent=msg;
+    err.style.display="block";
+    go.disabled=false;
+    go.firstChild.textContent="Entrar";
   }
-  function check(u,p){
-    var m=u.trim().toLowerCase().replace(/\s+/g," ")+"\n"+p;
-    if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(m)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")===HS});
-    return Promise.resolve(cyrb(m)===HC);
-  }
-  var $=function(q){return document.querySelector(q)}, card=$("#lgn-card"), err=$("#lgn-err"), go=$("#lgn-go"), u=$("#lgn-u"), p=$("#lgn-p");
-  function logos(){var a=document.querySelector("[data-logo=azul]"),s=document.querySelector("[data-logo=shopee]");if(!a||!s)return;
-    function cp(i){var l=i.parentNode.cloneNode(true);l.removeAttribute("title");l.classList.remove("logo");var x=l.querySelector("input");if(x)x.remove();return l.outerHTML}
-    $("#lgn-logos").innerHTML=cp(a)+'<i class="vr"></i>'+cp(s)}
-  logos(); setTimeout(logos,400);
-  function fail(msg){err.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg>'+msg;card.classList.remove("sh");void card.offsetWidth;card.classList.add("sh");go.disabled=false;go.firstChild.textContent="Entrar"}
-  $("#lgn-eye").onclick=function(){var s=p.type==="password";p.type=s?"text":"password";this.setAttribute("aria-label",s?"Ocultar senha":"Mostrar senha")};
-  [u,p].forEach(function(i){i.addEventListener("input",function(){err.textContent=""})});
+
+  $("#lgn-eye").onclick=function(){
+    p.type=p.type==="password"?"text":"password";
+  };
+
+  [u,p].forEach(function(el){
+    el.addEventListener("input",function(){
+      err.style.display="none";
+    });
+  });
+
+  firebase.auth().onAuthStateChanged(function(user){
+    if(user){
+      var tm="shopee-operacao";
+      try{
+        localStorage.setItem(AK,"1");
+        localStorage.setItem("azul-shopee-team",tm);
+      }catch(x){}
+      window.dispatchEvent(
+        new CustomEvent("azul-login",{detail:tm})
+      );
+      html.classList.remove("lk");
+    }else{
+      html.classList.add("lk");
+    }
+  });
+
   $("#lgn-form").addEventListener("submit",function(e){
     e.preventDefault();
-    if(!u.value.trim()||!p.value){fail("Informe o usuário e a senha.");(u.value.trim()?p:u).focus();return}
-    go.disabled=true;go.firstChild.textContent="Entrando…";
-    check(u.value,p.value).then(function(ok){
-      if(!ok){fail("Usuário ou senha incorretos.");p.select();return}
-      teamOf(u.value,p.value).then(function(tm){var st=($("#lgn-k").checked)?localStorage:sessionStorage;try{st.setItem(AK,"1");st.setItem("azul-shopee-team",tm)}catch(x){}window.dispatchEvent(new CustomEvent("azul-login",{detail:tm}))});
-      var L=$("#lgn");L.classList.add("out");
-      setTimeout(function(){html.classList.remove("lk");L.classList.remove("out");p.value="";p.type="password";go.disabled=false;go.firstChild.textContent="Entrar";window.dispatchEvent(new Event("resize"))},520);
-    })
+
+    var email=u.value.trim();
+    var senha=p.value;
+
+    if(!email||!senha){
+      fail("Informe seu e-mail e sua senha.");
+      return;
+    }
+
+    go.disabled=true;
+    go.firstChild.textContent="Entrando...";
+
+    var persistencia=$("#lgn-k").checked
+      ? firebase.auth.Auth.Persistence.LOCAL
+      : firebase.auth.Auth.Persistence.SESSION;
+
+    firebase.auth().setPersistence(persistencia)
+      .then(function(){
+        return firebase.auth().signInWithEmailAndPassword(email,senha);
+      })
+      .then(function(){
+        var L=$("#lgn");
+        L.classList.add("out");
+
+        setTimeout(function(){
+          html.classList.remove("lk");
+          L.classList.remove("out");
+          p.value="";
+          p.type="password";
+          go.disabled=false;
+          go.firstChild.textContent="Entrar";
+          window.dispatchEvent(new Event("resize"));
+        },520);
+      })
+      .catch(function(error){
+        console.error(error);
+        fail("E-mail ou senha incorretos. Verifique seus dados.");
+      });
   });
+
+  $("#lgout").onclick=function(){
+    firebase.auth().signOut().then(function(){
+      try{
+        Object.keys(localStorage).forEach(function(k){
+          if(k.indexOf("azul-shopee-")===0 &&
+             k!=="azul-shopee-fburl"){
+            localStorage.removeItem(k);
+          }
+        });
+        sessionStorage.clear();
+      }catch(x){}
+      location.reload();
+    });
+  };
+
+  if(html.classList.contains("lk")){
+    setTimeout(function(){u.focus()},300);
+  }
+})();
   $("#lgout").onclick=function(){
     try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("azul-shopee-")===0&&k!=="azul-shopee-fburl")localStorage.removeItem(k)});sessionStorage.clear()}catch(x){}
     location.reload()};
