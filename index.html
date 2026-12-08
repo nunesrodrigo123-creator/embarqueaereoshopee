@@ -313,6 +313,18 @@ body.full .prs{display:none}
 .prc header .bd{font-size:20px;padding:6px 18px;border-radius:10px;letter-spacing:.04em}
 .prc header small{margin-left:auto;color:var(--ice);font-size:12px;text-align:right}
 .prgg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+/* Gráficos dia a dia (01 → fim do mês): empilhados, largura total */
+.prcb.m{grid-template-columns:minmax(250px,300px) minmax(0,1fr);align-items:start}
+.prcb.m .prgg{grid-template-columns:1fr 1fr;gap:8px}
+.prcb.m .prgc svg.gz{max-width:120px}
+.prcs{display:flex;flex-direction:column;gap:8px;min-width:0}
+.prcs .prch{margin:0!important;padding:8px 10px 4px;overflow-x:auto}
+.prcs .prch svg{min-width:560px}
+.prcs .prch h4{margin-bottom:2px}
+.prcs .prch svg text.dn{fill:#dbe6ff;font:700 9.5px Montserrat,sans-serif}
+.prcs .prch svg text.dw{fill:#7f94b8;font:600 9.5px Montserrat,sans-serif}
+.prcs .prch svg text.vl{fill:#fff;font:700 7.5px Montserrat,sans-serif}
+@media(max-width:900px){.prcb.m{grid-template-columns:minmax(0,1fr)}}
 .prgc{text-align:center;background:#0b1322;border:1px solid var(--line);border-radius:14px;padding:10px 6px 12px}
 .prgc svg.gz{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
 .prgc .gl{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;margin-top:2px}
@@ -347,18 +359,27 @@ body.full .prs{display:none}
 @media print{#v-perf .prf-f,#v-perf .prb .chips,#v-perf td .x{display:none}}
 /* ===== Performance Janela Madrugada ===== */
 .side .tab b{line-height:1.25;text-align:left}
-.prt.jn table{min-width:1340px}
-.prt.jn th.gs0{background:#00224f}
-.prt.jn td input[type=text]{width:104px}
-.prt.jn td input[type=number]{font:600 13px Montserrat,sans-serif;color:#fff;background:#00163a;border:1px solid var(--line);border-radius:7px;padding:5px 6px;width:84px;text-align:center}
-.prt.jn td input.ob{width:220px;text-align:left}
-.prt.jn tr.late td{background:rgba(255,90,79,.07)}
-.prt.jn tr.nx td{opacity:.7}
-.prtr .ob{grid-column:1/-1;text-align:left;margin:0}
-.prt td input.lt{width:150px}
-.prt td input.ob{width:230px;text-align:left}
-.prt td input.need{border-color:#f2c230;box-shadow:0 0 0 2px rgba(242,194,48,.18)}
-@media print{#v-jan .prf-f,#v-jan .prb .chips,#v-jan td .x{display:none}}
+/* ===== Performance Shopee janela ===== */
+.sjw{background:#fff;border-radius:14px;padding:14px;margin-top:16px;box-shadow:0 8px 20px #0006;overflow-x:auto;color:#222}
+.sjt{border-collapse:collapse;width:100%;min-width:860px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:14px;color:#111}
+.sjt th{background:#ee4d2d;color:#fff;border:1px solid #fff;padding:8px 10px;text-align:center;font-weight:700;line-height:1.25}
+.sjt th small{display:block;font-weight:600;opacity:.95;font-size:12px}
+.sjt th.sjh{font-size:15px;letter-spacing:.2px;padding:7px 10px}
+.sjt td{border:1px solid #bdbdbd;padding:6px 8px;text-align:center;background:#fff;white-space:nowrap;min-width:60px;height:28px}
+.sjt td[contenteditable]:focus{outline:2px solid #1e9be0;outline-offset:-2px;background:#eef7ff}
+.sjt tr.hl td{background:#ffff00}
+.sjt tr.hl td[contenteditable]:focus{background:#fffb8a}
+.sjt td.ac{width:64px;min-width:0;border:0;background:#fff;padding:0 2px}
+.sjt .x,.sjt .y{background:none;border:0;cursor:pointer;font-size:15px;padding:0 4px;opacity:.55;color:#333}
+.sjt .x:hover{opacity:1;color:#d93025}.sjt .y:hover{opacity:1}
+.sjn{margin:14px 4px 4px;font:400 14px Calibri,"Segoe UI",Arial,sans-serif;color:#111;outline:0;min-height:20px}
+.sjn:focus{background:#eef7ff;outline:2px solid #1e9be0}
+.sjn:empty::before{content:attr(data-ph);color:#888}
+.sjbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.sjbar button{font:700 13px Montserrat,sans-serif;color:#fff;background:#ee4d2d;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+.sjbar button.g{background:transparent;border:1px solid var(--line);color:var(--ice)}
+.sjbar span{color:var(--ice);font-size:12px}
+@media print{#v-sj .sjbar,#v-sj .sjt .ac{display:none}#v-sj .sjw{box-shadow:none}}
 
 
 /* ===== Tela de login ===== */
@@ -478,7 +499,7 @@ html.lk body{overflow:hidden}
 </div></div>
 <script>(function(){var ok=false;try{ok=(localStorage.getItem("azul-shopee-auth")==="1"&&!!localStorage.getItem("azul-shopee-team"))||(sessionStorage.getItem("azul-shopee-auth")==="1"&&!!sessionStorage.getItem("azul-shopee-team"))}catch(e){}if(!ok)document.documentElement.classList.add("lk")})();</script>
 <div class="shell">
-<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>Performance Viagens</b></button><button class="tab" data-tab="jan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><path d="M16 4v3M14.5 5.5h3"/></svg><b>Performance Janela Madrugada</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button><button class="sbo" id="lgout" title="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><b>Sair</b></button></aside>
+<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>Performance Viagens</b></button><button class="tab" data-tab="sj" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Performance Shopee janela</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button><button class="sbo" id="lgout" title="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><b>Sair</b></button></aside>
 <div class="wrap">
 
 <header class="top">
@@ -641,44 +662,10 @@ html.lk body{overflow:hidden}
   <section class="prfm"><h2 id="prt-h">Viagens do período</h2><div class="prt" id="prt"></div></section>
 </div></div>
 
-<div id="v-jan" hidden><div class="prf">
-  <div class="ph"><div class="pl" id="plg4"></div><div class="pt"><h2>Performance · Janela de Entrega da Madrugada</h2><p>Saída do TECA e chegada no cliente: horário acordado × horário real</p></div></div>
-
-  <div class="prb">
-    <b>Visão:</b>
-    <div class="chips" role="group" aria-label="Visão"><button class="chip" data-jm="mes" aria-pressed="true">Mês</button><button class="chip" data-jm="dia" aria-pressed="false">Dia</button></div>
-    <input type="month" id="jn-mes" aria-label="Mês"><input type="date" id="jn-dia" aria-label="Dia" hidden>
-    <b>Base:</b>
-    <div class="chips" role="group" aria-label="Base"><button class="chip" data-jb="ALL" aria-pressed="true">Todas</button><button class="chip" data-jb="MAO" aria-pressed="false">MAO</button><button class="chip" data-jb="FOR" aria-pressed="false">FOR</button><button class="chip" data-jb="PVH" aria-pressed="false">PVH</button></div>
-    <span class="sp"></span>
-    <b>Meta %</b><input type="number" id="jn-meta" min="1" max="100" aria-label="Meta de pontualidade em porcentagem">
-    <b>Tolerância (min)</b><input type="number" id="jn-tol" min="0" max="120" aria-label="Tolerância em minutos">
-  </div>
-
-  <div class="prk" id="jn-k"></div>
-
-  <section class="prfm"><h2>Performance por base</h2><div class="prg" id="jn-g"></div></section>
-
-  <section class="prfm"><h2>Lançar janela</h2>
-    <div class="prf-f">
-      <label>Data<input type="date" id="jf-date"></label>
-      <label>Base<select id="jf-base"><option>MAO</option><option>FOR</option><option>PVH</option></select></label>
-      <label>HUB<input type="text" id="jf-hub" list="jf-hubs" placeholder="Ex.: MAO, LCE-05" maxlength="14"></label>
-      <datalist id="jf-hubs"><option value="MAO"><option value="PVH"><option value="LCE-05"><option value="LCE-06"></datalist>
-      <label>Operação<select id="jf-op"><option value="">Operou</option><option value="x">Não operou (X)</option></select></label>
-      <label>Janela TECA · acordado<input type="time" id="jf-jt"></label>
-      <label>Saída do TECA · real<input type="time" id="jf-st"></label>
-      <label>Horário janela · acordado<input type="time" id="jf-jh"></label>
-      <label>Chegada no cliente · real<input type="time" id="jf-cc"></label>
-      <label>LT<input type="text" id="jf-lt" placeholder="LT9QC602…" maxlength="24"></label>
-      <label>QTD TOs<input type="number" id="jf-qtd" min="0" placeholder="0"></label>
-      <label>Observação<input type="text" id="jf-obs" placeholder="Ex.: LT não ajustada" maxlength="120"></label>
-      <button id="jf-add">+ Adicionar janela</button>
-    </div>
-    <p class="prn">Informe os horários acordados; os horários reais podem ser preenchidos depois, direto na tabela. Janelas sem horário real ficam pendentes e linhas marcadas como "Não operou" não entram no cálculo.</p>
-  </section>
-
-  <section class="prfm"><h2 id="jn-th">Janelas do período</h2><div class="prt jn" id="jn-t"></div></section>
+<div id="v-sj" hidden><div class="prf">
+  <div class="ph"><div class="pl" id="plg5"></div><div class="pt"><h2>Performance Shopee janela</h2><p>Janela de entrega da madrugada: horário acordado × horário real</p></div></div>
+  <div class="sjw"><table class="sjt" id="sj-t"></table><div class="sjn" id="sj-n" contenteditable="true" data-ph="Observação (ex.: motivo do atraso)"></div></div>
+  <div class="sjbar"><button id="sj-add">+ Adicionar linha</button><button class="g" id="sj-print">Imprimir</button><span>Clique em qualquer célula para editar. Use X para base sem operação, 🖍 para destacar a linha.</span></div>
 </div></div>
 
 <div id="v-apres" hidden><div class="pres">
@@ -990,13 +977,17 @@ html.lk body{overflow:hidden}
     return `<div class="prgc"><svg class="gz" viewBox="0 0 140 140" role="img" aria-label="${label}: ${pc(s.p)}"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>${dash>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${Cc}" transform="rotate(-90 70 70)"/>`:""}<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><text x="70" y="${s.p==null?78:76}" text-anchor="middle" fill="#fff" style="font:800 ${s.p==null?26:30}px Montserrat,sans-serif">${pc(s.p)}</text>${s.p==null?"":`<text x="70" y="94" text-anchor="middle" fill="${col}" style="font:700 9px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em">${stat(s.p,M).replace("Abaixo da meta","Abaixo")}</text>`}</svg><div class="gl">${icon}${label}</div><div class="gs"><b>${s.o}</b> de <b>${s.v}</b> no horário</div><div class="ga">${s.avg>0?"Atraso médio: "+s.avg+" min":""}</div></div>`;
   }
   function barsM(dst){
-    const [y,m]=PF.mes.split("-").map(Number),N=new Date(y,m,0).getDate(),W=360,H=132,pl=26,pr=4,pt=8,pb=16,pw=W-pl-pr,ph=H-pt-pb,sl=pw/N,bw=Math.max(2,sl/2-1);
-    let g="";[0,50,100].forEach(v=>{const yy=pt+ph-ph*v/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.12)"/><text x="${pl-4}" y="${yy+3}" text-anchor="end">${v}%</text>`});
-    for(let d=1;d<=N;d++){const ds=PF.mes+"-"+("0"+d).slice(-2),L=PF.t.filter(t=>t.dest===dst&&t.date===ds),x0=pl+(d-1)*sl+(sl-2*bw-1)/2;
-      [["sd","sr",KS,"Saída Teca"],["ad","ar",KC,"Chegada HUB"]].forEach((c,k)=>{const s=pst(L,c[0],c[1]);if(s.p==null)return;const h=Math.max(1.5,ph*s.p);g+=`<rect x="${x0+k*(bw+1)}" y="${pt+ph-h}" width="${bw}" height="${h}" rx="1" fill="${c[2]}"><title>Dia ${("0"+d).slice(-2)} · ${c[3]}: ${pc(s.p)} (${s.o}/${s.v})</title></rect>`});
-      if(d===1||d%5===0)g+=`<text x="${pl+(d-1)*sl+sl/2}" y="${H-3}" text-anchor="middle">${d}</text>`}
-    const my=pt+ph-ph*PF.meta/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${my}" y2="${my}" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-    return `<div class="prch"><h4>Evolução dia a dia <i style="--k:${KS}">Saída Teca</i><i style="--k:${KC}">Chegada HUB</i><i style="--k:#fff">Meta ${PF.meta}%</i></h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pontualidade diária ${dst}">${g}</svg></div>`;
+    const [y,m]=PF.mes.split("-").map(Number),N=new Date(y,m,0).getDate(),W=680,H=128,pl=28,pr=4,pt=10,pb=19,pw=W-pl-pr,ph=H-pt-pb,sl=pw/N,bw=Math.max(6,sl-4);
+    const one=(a,b,col,name)=>{
+      let g="";[0,50,100].forEach(v=>{const yy=pt+ph-ph*v/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.12)"/><text x="${pl-4}" y="${yy+3}" text-anchor="end">${v}%</text>`});
+      for(let d=1;d<=N;d++){const dd=("0"+d).slice(-2),ds=PF.mes+"-"+dd,L=PF.t.filter(t=>t.dest===dst&&t.date===ds),s=pst(L,a,b),x0=pl+(d-1)*sl+(sl-bw)/2,cx=pl+(d-1)*sl+sl/2,wk=new Date(y,m-1,d).getDay(),we=wk===0||wk===6;
+        if(we)g+=`<rect x="${pl+(d-1)*sl}" y="${pt}" width="${sl}" height="${ph}" fill="rgba(255,255,255,.04)"/>`;
+        if(s.p!=null){const h=Math.max(1.5,ph*s.p);g+=`<rect x="${x0}" y="${pt+ph-h}" width="${bw}" height="${h}" rx="1.5" fill="${col}"><title>Dia ${dd} · ${name}: ${pc(s.p)} (${s.o}/${s.v})</title></rect>`;
+          if(h>13&&bw>=12)g+=`<text class="vl" x="${cx}" y="${pt+ph-h+9}" text-anchor="middle">${Math.round(s.p*100)}</text>`}
+        g+=`<text class="${we?"dw":"dn"}" x="${cx}" y="${H-5}" text-anchor="middle">${dd}</text>`}
+      const my=pt+ph-ph*PF.meta/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${my}" y2="${my}" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+      return `<div class="prch"><h4>${name} · dia 01 ao ${("0"+N).slice(-2)} <i style="--k:${col}">${name}</i><i style="--k:#fff">Meta ${PF.meta}%</i></h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} por dia ${dst}">${g}</svg></div>`};
+    return `<div class="prcs">`+one("sd","sr",KS,"Saída Teca")+one("ad","ar",KC,"Chegada HUB")+`</div>`;
   }
   const spill=(a,b)=>{const x=dlt(a,b);return x==null?'<em class="pill n">Pendente</em>':(x<=PF.tol?`<em class="pill o">${x<0?"Adiantado "+(-x)+" min":"No horário"}</em>`:`<em class="pill r">${fdl(x)}</em>`)};
   function listD(L){
@@ -1016,65 +1007,29 @@ html.lk body{overflow:hidden}
     const kp=(t,v,sm,c)=>`<div class="card"><h3>${t}</h3><div class="val" style="color:${c||"#fff"}">${v}</div><small>${sm}</small></div>`;
     $("#prk").innerHTML=kp("Saída Teca no horário",pc(S1.p),S1.o+" de "+S1.v+" viagens · "+stat(S1.p),tone(S1.p))+kp("Chegada HUB no horário",pc(S2.p),S2.o+" de "+S2.v+" viagens · "+stat(S2.p),tone(S2.p))+kp("Viagens no período",sel.length,pend?pend+" com horário real pendente":"Todas com horário real")+kp("Meta de pontualidade",PF.meta+"%","Tolerância: "+PF.tol+" min");
     $("#prg").innerHTML=ds.map(dst=>{const L=per.filter(t=>t.dest===dst).sort(sortT),a=pst(L,"sd","sr"),b=pst(L,"ad","ar");
-      return `<article class="prc" style="--c:${PDC[dst]}"><header><span class="bd">${dst}</span><small>${L.length} ${L.length===1?"viagem":"viagens"}<br>${lbl}</small></header><div class="prcb"><div class="prgg">${gauge(a,"Saída Teca",TRK)}${gauge(b,"Chegada HUB",TRKB)}</div>${PF.mode==="mes"?barsM(dst):listD(L)}</div></article>`}).join("");
+      return `<article class="prc" style="--c:${PDC[dst]}"><header><span class="bd">${dst}</span><small>${L.length} ${L.length===1?"viagem":"viagens"}<br>${lbl}</small></header><div class="prcb${PF.mode==="mes"?" m":""}"><div class="prgg">${gauge(a,"Saída Teca",TRK)}${gauge(b,"Chegada HUB",TRKB)}</div>${PF.mode==="mes"?barsM(dst):listD(L)}</div></article>`}).join("");
     $("#prt-h").textContent="Viagens do período · "+lbl;
     const rows=sel.slice().sort(sortT);
     const ti=(id,f,v)=>`<input type="time" data-id="${id}" data-f="${f}" value="${esc(v||"")}">`;
     $("#prt").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Destino</th><th rowspan="2">Viagem</th><th colspan="3" class="gs1">Saída Teca</th><th colspan="3" class="gs2">Chegada HUB</th><th rowspan="2">Nº da LT</th><th rowspan="2">Obs. do atraso</th><th rowspan="2"></th></tr><tr><th class="gs1">Acordada</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Acordada</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>{const late=dlt(t.sd,t.sr)>PF.tol||dlt(t.ad,t.ar)>PF.tol;return `<tr><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.dest}</span></td><td><input type="text" data-id="${t.id}" data-f="via" value="${esc(t.via)}"></td><td>${ti(t.id,"sd",t.sd)}</td><td>${ti(t.id,"sr",t.sr)}</td><td>${spill(t.sd,t.sr)}</td><td>${ti(t.id,"ad",t.ad)}</td><td>${ti(t.id,"ar",t.ar)}</td><td>${spill(t.ad,t.ar)}</td><td><input type="text" class="lt" data-id="${t.id}" data-f="lt" value="${esc(t.lt||"")}" placeholder="LT"></td><td><input type="text" class="ob${late&&!t.obs?" need":""}" data-id="${t.id}" data-f="obs" value="${esc(t.obs||"")}" placeholder="${late?"Motivo do atraso":"—"}"></td><td><button class="x" data-del="${t.id}" title="Excluir viagem" aria-label="Excluir viagem">×</button></td></tr>`}).join("")+`</tbody></table>`:'<p class="empty">Nenhuma viagem lançada neste período. Use "Lançar viagem" acima.</p>';
   }
 
-  // ---------- Performance: Janela de entrega da madrugada ----------
-  const JMK="azul-shopee-jan";
-  let JM={r:[],meta:95,tol:0,mode:"mes",base:"ALL",mes:hoje.slice(0,7),dia:hoje};
-  try{Object.assign(JM,JSON.parse(localStorage.getItem(JMK)||"{}"))}catch(e){}
-  if(!Array.isArray(JM.r))JM.r=[];
-  const savJM=()=>{try{localStorage.setItem(JMK,JSON.stringify(JM))}catch(e){}cloudSync()};
-  IC.pin=_s('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
-  const PIN=ic("pin");
-  const inJ=t=>JM.mode==="mes"?String(t.date).slice(0,7)===JM.mes:t.date===JM.dia;
-  function pstJ(list,a,b){let v=0,o=0,late=0,tv=0,to=0;list.forEach(t=>{if(t.x)return;const x=dlt(t[a],t[b]);if(x==null)return;const q=+t.qtd||0;v++;tv+=q;if(x<=JM.tol){o++;to+=q}else late+=x});return {v,o,p:v?o/v:null,avg:v>o?Math.round(late/(v-o)):0,tv,to,pt:tv?to/tv:null}}
-  const sortJ=(a,b)=>String(a.date).localeCompare(String(b.date))||DESTS.indexOf(a.base)-DESTS.indexOf(b.base)||(tmin(a.jh)||0)-(tmin(b.jh)||0)||String(a.hub).localeCompare(String(b.hub));
-  const nf=v=>(+v||0).toLocaleString("pt-BR");
-  function barsJ(b){
-    const [y,m]=JM.mes.split("-").map(Number),N=new Date(y,m,0).getDate(),W=360,H=132,pl=26,pr=4,pt=8,pb=16,pw=W-pl-pr,ph=H-pt-pb,sl=pw/N,bw=Math.max(2,sl/2-1);
-    let g="";[0,50,100].forEach(v=>{const yy=pt+ph-ph*v/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.12)"/><text x="${pl-4}" y="${yy+3}" text-anchor="end">${v}%</text>`});
-    for(let d=1;d<=N;d++){const ds=JM.mes+"-"+("0"+d).slice(-2),L=JM.r.filter(t=>t.base===b&&t.date===ds&&!t.x),x0=pl+(d-1)*sl+(sl-2*bw-1)/2;
-      [["jt","st",KS,"Saída do TECA"],["jh","cc",KC,"Chegada no cliente"]].forEach((c,k)=>{const s=pstJ(L,c[0],c[1]);if(s.p==null)return;const h=Math.max(1.5,ph*s.p);g+=`<rect x="${x0+k*(bw+1)}" y="${pt+ph-h}" width="${bw}" height="${h}" rx="1" fill="${c[2]}"><title>Dia ${("0"+d).slice(-2)} · ${c[3]}: ${pc(s.p)} (${s.o}/${s.v})</title></rect>`});
-      if(d===1||d%5===0)g+=`<text x="${pl+(d-1)*sl+sl/2}" y="${H-3}" text-anchor="middle">${d}</text>`}
-    const my=pt+ph-ph*JM.meta/100;g+=`<line x1="${pl}" x2="${W-pr}" y1="${my}" y2="${my}" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-    return `<div class="prch"><h4>Evolução dia a dia <i style="--k:${KS}">Saída do TECA</i><i style="--k:${KC}">Chegada no cliente</i><i style="--k:#fff">Meta ${JM.meta}%</i></h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pontualidade diária ${b}">${g}</svg></div>`;
-  }
-  const jpill=(a,b,t)=>{const x=dlt(a,b);return x==null?'<em class="pill n">Pendente</em>':(x<=JM.tol?`<em class="pill o">${x<0?"Adiantado "+(-x)+" min":"No horário"}</em>`:`<em class="pill r">${fdl(x)}</em>`)};
-  function listJ(L){
-    if(!L.length)return `<div class="prch"><h4>Janelas do dia</h4><p class="prn" style="margin:8px 0">Nenhuma janela lançada.</p></div>`;
-    return `<div class="prch"><h4>Janelas do dia</h4><div class="prtl">`+L.map(t=>{
-      const inf=[t.lt?esc(t.lt):"",t.qtd?nf(t.qtd)+" TOs":"",t.obs?esc(t.obs):""].filter(Boolean).join(" · ");
-      if(t.x)return `<div class="prtr"><b>${esc(t.hub||t.base)}</b><span style="grid-column:2/-1"><em>Não operou (X)</em></span>${inf?`<small class="prn ob">${inf}</small>`:""}</div>`;
-      return `<div class="prtr"><b>${esc(t.hub||t.base)}</b><span>Saída do TECA<em>${esc(t.jt||"—")} → ${esc(t.st||"—")}</em>${jpill(t.jt,t.st)}</span><span>Chegada no cliente<em>${esc(t.jh||"—")} → ${esc(t.cc||"—")}</em>${jpill(t.jh,t.cc)}</span>${inf?`<small class="prn ob">${inf}</small>`:""}</div>`}).join("")+`</div></div>`;
-  }
-  function renderJan(){
-    $("#plg4").innerHTML=lg("azul")+'<i class="vr"></i>'+lg("shopee");
-    all("[data-jm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.jm===JM.mode));
-    all("[data-jb]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.jb===JM.base));
-    $("#jn-mes").hidden=JM.mode!=="mes"; $("#jn-dia").hidden=JM.mode!=="dia";
-    $("#jn-mes").value=JM.mes; $("#jn-dia").value=JM.dia; $("#jn-meta").value=JM.meta; $("#jn-tol").value=JM.tol;
-    const per=JM.r.filter(inJ), bs=JM.base==="ALL"?DESTS:[JM.base], sel=per.filter(t=>bs.indexOf(t.base)>=0), op=sel.filter(t=>!t.x), nx=sel.length-op.length;
-    const S1=pstJ(op,"jt","st"),S2=pstJ(op,"jh","cc"),pend=op.filter(t=>dlt(t.jt,t.st)==null||dlt(t.jh,t.cc)==null).length;
-    const lbl=JM.mode==="mes"?new Date(JM.mes+"-01T12:00:00").toLocaleDateString("pt-BR",{month:"long",year:"numeric"}):new Date(JM.dia+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-    const kp=(t,v,sm,c)=>`<div class="card"><h3>${t}</h3><div class="val" style="color:${c||"#fff"}">${v}</div><small>${sm}</small></div>`;
-    const sub=[nx?nx+" sem operação":"",pend?pend+" com horário real pendente":(op.length?"Todas com horário real":"")].filter(Boolean).join(" · ")||"Nenhuma janela lançada";
-    $("#jn-k").innerHTML=kp("Saída do TECA no horário",pc(S1.p),S1.o+" de "+S1.v+" viagens · "+stat(S1.p,JM.meta),tone(S1.p,JM.meta))
-      +kp("Chegada no cliente na janela",pc(S2.p),S2.o+" de "+S2.v+" viagens · "+stat(S2.p,JM.meta),tone(S2.p,JM.meta))
-      +kp("TOs entregues na janela",pc(S2.pt),S2.tv?nf(S2.to)+" de "+nf(S2.tv)+" TOs":"Informe a QTD de TOs",tone(S2.pt,JM.meta))
-      +kp("Janelas no período",sel.length,sub);
-    $("#jn-g").innerHTML=bs.map(b=>{const L=per.filter(t=>t.base===b).sort(sortJ),O=L.filter(t=>!t.x),a=pstJ(O,"jt","st"),c=pstJ(O,"jh","cc");
-      return `<article class="prc" style="--c:${PDC[b]}"><header><span class="bd">${b}</span><small>${L.length} ${L.length===1?"janela":"janelas"}<br>${lbl}</small></header><div class="prcb"><div class="prgg">${gauge(a,"Saída do TECA",TRK,JM.meta)}${gauge(c,"Chegada no cliente",PIN,JM.meta)}</div>${JM.mode==="mes"?barsJ(b):listJ(L)}</div></article>`}).join("");
-    $("#jn-th").textContent="Janelas do período · "+lbl;
-    const rows=sel.slice().sort(sortJ);
-    const ti=(id,f,v)=>`<input type="time" data-id="${id}" data-f="${f}" value="${esc(v||"")}">`, tx=(id,f,v,c)=>`<input type="text"${c?` class="${c}"`:""} data-id="${id}" data-f="${f}" value="${esc(v||"")}">`;
-    $("#jn-t").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Base</th><th rowspan="2">HUB</th><th colspan="3" class="gs1">Saída do TECA</th><th colspan="3" class="gs2">Chegada no cliente</th><th rowspan="2" class="gs0">LT</th><th rowspan="2" class="gs0">QTD TOs</th><th rowspan="2" class="gs0">Observação</th><th rowspan="2"></th></tr><tr><th class="gs1">Janela TECA</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Horário janela</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>{
-      const late=!t.x&&(dlt(t.jt,t.st)>JM.tol||dlt(t.jh,t.cc)>JM.tol), mid=t.x?'<td colspan="6"><em class="pill n">Não operou (X)</em></td>':`<td>${ti(t.id,"jt",t.jt)}</td><td>${ti(t.id,"st",t.st)}</td><td>${jpill(t.jt,t.st)}</td><td>${ti(t.id,"jh",t.jh)}</td><td>${ti(t.id,"cc",t.cc)}</td><td>${jpill(t.jh,t.cc)}</td>`;
-      return `<tr class="${t.x?"nx":late?"late":""}"><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.base}</span></td><td>${tx(t.id,"hub",t.hub)}</td>${mid}<td>${tx(t.id,"lt",t.lt)}</td><td><input type="number" min="0" data-id="${t.id}" data-f="qtd" value="${+t.qtd||0}"></td><td>${tx(t.id,"obs",t.obs,"ob"+(late&&!t.obs?" need":""))}</td><td><button class="x" data-del="${t.id}" title="Excluir janela" aria-label="Excluir">×</button></td></tr>`}).join("")+`</tbody></table>`:'<p class="empty">Nenhuma janela lançada neste período. Use "Lançar janela" acima.</p>';
+  // ---------- Performance Shopee janela ----------
+  const SJK="azul-shopee-sj";
+  const SJD=()=>[["MAO","MAO","0:00","23:20","0:30","23:50","LT9QC602NNGE2","686"],["MAO","MAO","0:00","23:30","0:30","0:00","LT9QC602NNGI2","292"],["FOR","LCE-06","X","X","X","X","X","X"],["FOR","LCE-05","X","X","X","X","X","X"],["PVH","PVH","5:30","4:40","6:00","-","LT9QC602NNHM2","168"],["PVH","PVH","3:00","6:22","4:00","","LT9QC602NNHO2","236",1]].map((r,i)=>({id:"sj"+i,o:i,b:r[0],h:r[1],jt:r[2],st:r[3],jh:r[4],cc:r[5],lt:r[6],q:r[7],hl:r[8]?1:0}));
+  let SJ={r:[],note:"PVH 2ª Viagem: Shopee não ajustou a LT conforme o solicitado, gerando atraso no site LineHaul",init:0};
+  try{Object.assign(SJ,JSON.parse(localStorage.getItem(SJK)||"{}"))}catch(e){}
+  if(!Array.isArray(SJ.r))SJ.r=[];
+  if(!SJ.init){SJ.r=SJD();SJ.init=1}
+  const savSJ=()=>{try{localStorage.setItem(SJK,JSON.stringify(SJ))}catch(e){}cloudSync()};
+  const sjSort=(a,b)=>(+a.o||0)-(+b.o||0);
+  function renderSJ(){
+    $("#plg5").innerHTML=lg("azul")+'<i class="vr"></i>'+lg("shopee");
+    const F=["b","h","jt","st","jh","cc","lt","q"];
+    const rows=SJ.r.slice().sort(sjSort);
+    $("#sj-t").innerHTML='<thead><tr><th class="sjh" colspan="8">JANELA DE ENTREGA DA MADRUGADA</th><th class="ac" style="background:#fff;border:0"></th></tr><tr><th>BASE</th><th>HUB</th><th>JANELA TECA<small>(Acordado)</small></th><th>SAIDA DO TECA<small>(Real)</small></th><th>HORARIO JANELA<small>(Acordado)</small></th><th>CHEGADA NO CLIENTE<small>(Real)</small></th><th>LT</th><th>QTD TOs</th><th class="ac" style="background:#fff;border:0"></th></tr></thead><tbody>'
+      +(rows.length?rows.map(t=>'<tr class="'+(t.hl?"hl":"")+'">'+F.map(f=>'<td contenteditable="true" spellcheck="false" data-id="'+esc(t.id)+'" data-f="'+f+'">'+esc(t[f]||"")+'</td>').join("")+'<td class="ac"><button class="y" data-hl="'+esc(t.id)+'" title="Destacar linha" aria-label="Destacar">🖍</button><button class="x" data-del="'+esc(t.id)+'" title="Excluir linha" aria-label="Excluir">×</button></td></tr>').join(""):'<tr><td colspan="8" style="padding:22px;color:#777">Nenhuma linha. Clique em "+ Adicionar linha".</td></tr>')+'</tbody>';
+    const nn=$("#sj-n"); if(document.activeElement!==nn&&nn.textContent!==SJ.note)nn.textContent=SJ.note;
   }
 
   // ---------- Online: tudo que alguém altera aparece para os outros (Firebase Realtime Database) ----------
@@ -1113,12 +1068,12 @@ html.lk body{overflow:hidden}
     G.forEach(g=>{if(!g.id)g.id="d-"+String(g.n||"x").toLowerCase().replace(/[^a-z0-9]+/g,"-")});
     const ap={}; Object.keys(P).forEach(k=>{if(k!=="dest"&&k!=="n"&&typeof P[k]==="string")ap[k]=P[k]});
     const pr={}; G.forEach((g,i)=>{pr[g.id]=Object.assign({},g,{o:i})});
-    return norm({painel:{d:S.d,data:S.data,titulo:S.titulo,sub:S.sub,logoazul:S.logoazul,logoshopee:S.logoshopee},hist:keyBy(H,"id"),apres:ap,prog:pr,trips:keyBy(PF.t,"id"),cfg:{meta:PF.meta,tol:PF.tol},jan:keyBy(JM.r,"id"),jcfg:{meta:JM.meta,tol:JM.tol}})||{};
+    return norm({painel:{d:S.d,data:S.data,titulo:S.titulo,sub:S.sub,logoazul:S.logoazul,logoshopee:S.logoshopee},hist:keyBy(H,"id"),apres:ap,prog:pr,trips:keyBy(PF.t,"id"),cfg:{meta:PF.meta,tol:PF.tol},sjan:keyBy(SJ.r,"id"),sjnote:SJ.note,sjinit:1})||{};
   }
   function treeNow(){const t=norm(R)||{}; Q.forEach(op=>setIn(t,op.p.split("/").filter(Boolean),op.m==="DELETE"?undefined:norm(op.b))); return t}
   function fixG(g){const x=Object.assign({},g);delete x.o;const m=toArr(x.m),DM=["Voos","Lâminas","TOs"];
     x.m=[0,1,2].map(i=>({l:(m[i]&&m[i].l)||DM[i],v:(m[i]&&m[i].v)||""}));x.n=x.n||"";x.s=x.s||"";x.c=x.c||"#5b7fe0";return x}
-  const NS=["painel","hist","apres","prog","trips","cfg","jan","jcfg"];
+  const NS=["painel","hist","apres","prog","trips","cfg","sjan","sjnote"];
   function applyAll(){
     const before=ser(), t=treeNow(); applying=true;
     try{
@@ -1129,9 +1084,9 @@ html.lk body{overflow:hidden}
       G=Object.keys(t.prog||{}).map(k=>t.prog[k]).sort((a,b)=>(+a.o||0)-(+b.o||0)).map(fixG);
       PF.t=Object.keys(t.trips||{}).map(k=>t.trips[k]).filter(x=>x&&x.id&&x.date);
       if(t.cfg){if(+t.cfg.meta)PF.meta=+t.cfg.meta; if(t.cfg.tol!==undefined)PF.tol=+t.cfg.tol}
-      JM.r=Object.keys(t.jan||{}).map(k=>t.jan[k]).filter(x=>x&&x.id&&x.date);
-      if(t.jcfg){if(+t.jcfg.meta)JM.meta=+t.jcfg.meta; if(t.jcfg.tol!==undefined)JM.tol=+t.jcfg.tol}
-      save();saveH();saveP();savG();savPF();savJM();
+      SJ.r=Object.keys(t.sjan||{}).map(k=>t.sjan[k]).filter(x=>x&&x.id);
+      SJ.note=typeof t.sjnote==="string"?t.sjnote:""; SJ.init=1;
+      save();saveH();saveP();savG();savPF();savSJ();
     }finally{applying=false}
     T=ser(); const ch={}; NS.forEach(ns=>{const o=[];diff(before[ns],T[ns],"",o);if(o.length)ch[ns]=1}); return ch;
   }
@@ -1163,22 +1118,20 @@ html.lk body{overflow:hidden}
   // primeira conexão: o que a nuvem ainda não tem é enviado a partir deste navegador
   function seed(){
     const t=norm(R)||{}, L=ser(), mk="azul-shopee-mig-"+team; let done=false; try{done=localStorage.getItem(mk)}catch(e){}
-    ["painel","apres","prog","cfg","jcfg"].forEach(ns=>{if(!t[ns]&&L[ns])enq("PUT","/"+ns,L[ns])});
+    ["painel","apres","prog","cfg","sjan","sjnote"].forEach(ns=>{if(t[ns]===undefined&&L[ns]!==undefined)enq("PUT","/"+ns,L[ns])});
     if(!done){["hist","trips"].forEach(ns=>{const rt=t[ns]||{};Object.keys(L[ns]||{}).forEach(id=>{if(!rt[id])enq("PUT","/"+ns+"/"+id,L[ns][id])})});try{localStorage.setItem(mk,"1")}catch(e){}}
-    let dj=false;const mj="azul-shopee-migj-"+team;try{dj=localStorage.getItem(mj)}catch(e){}
-    if(!dj){const rj=t.jan||{};Object.keys(L.jan||{}).forEach(id=>{if(!rj[id])enq("PUT","/jan/"+id,L.jan[id])});try{localStorage.setItem(mj,"1")}catch(e){}}
     cloudReady=true;
   }
   const busyIn=sel=>{const a=document.activeElement;return !!(a&&a!==document.body&&(a.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))&&a.closest&&a.closest(sel))};
   function refreshUI(ch){
-    ch=ch||{painel:1,hist:1,apres:1,prog:1,trips:1,cfg:1,jan:1,jcfg:1}; rp=false;
+    ch=ch||{painel:1,hist:1,apres:1,prog:1,trips:1,cfg:1,sjan:1,sjnote:1}; rp=false;
     if(ch.painel){try{load(); if(document.activeElement!==d)d.value=S.data||DEFAULTS.data; all("[data-logo]").forEach(i=>{const u=S["logo"+i.dataset.logo]; if(u)put(i,u)})}catch(e){}}
     if(ch.hist){$("#hn").textContent=H.length; if(busyIn("#hl"))rp=true; else renderHist()}
     if(ch.apres){all("[data-p]").forEach(el=>{const k=el.dataset.p; if(el===document.activeElement)return; if(typeof P[k]==="string"&&P[k]!==txt(el))el.textContent=P[k]})}
     if(!$("#v-apres").hidden&&(ch.hist||ch.apres)){if(busyIn("#v-apres"))rp=true; else renderPres()}
     if(!$("#v-prog").hidden&&ch.prog){if(busyIn("#v-prog"))rp=true; else renderProg()}
     if(!$("#v-perf").hidden&&(ch.trips||ch.cfg)){if(busyIn("#prt")||busyIn("#pf-meta")||busyIn("#pf-tol"))rp=true; else renderPerf()}
-    if(!$("#v-jan").hidden&&(ch.jan||ch.jcfg)){if(busyIn("#jn-t")||busyIn("#jn-meta")||busyIn("#jn-tol"))rp=true; else renderJan()}
+    if(!$("#v-sj").hidden&&(ch.sjan||ch.sjnote)){if(busyIn("#v-sj"))rp=true; else renderSJ()}
   }
   function applyR(path,data,merge){
     const p=path.split("/").filter(Boolean);
@@ -1228,35 +1181,27 @@ html.lk body{overflow:hidden}
     v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta viagem?")){PF.t=PF.t.filter(x=>x.id!==b.dataset.del);savPF();renderPerf()}});
   })();
   (function(){
-    const v=$("#v-jan");
-    $("#jf-date").value=JM.dia;
-    all("[data-jm]").forEach(b=>b.onclick=()=>{JM.mode=b.dataset.jm;savJM();renderJan()});
-    all("[data-jb]").forEach(b=>b.onclick=()=>{JM.base=b.dataset.jb;savJM();renderJan()});
-    $("#jn-mes").onchange=e=>{if(e.target.value){JM.mes=e.target.value;savJM();renderJan()}};
-    $("#jn-dia").onchange=e=>{if(e.target.value){JM.dia=e.target.value;$("#jf-date").value=e.target.value;savJM();renderJan()}};
-    $("#jn-meta").onchange=e=>{JM.meta=Math.min(100,Math.max(1,n(e.target.value)||95));savJM();renderJan()};
-    $("#jn-tol").onchange=e=>{JM.tol=Math.max(0,Math.round(n(e.target.value)));savJM();renderJan()};
-    $("#jf-op").onchange=e=>{const x=e.target.value==="x";["#jf-jt","#jf-st","#jf-jh","#jf-cc"].forEach(q=>{$(q).disabled=x;if(x)$(q).value=""})};
-    $("#jf-add").onclick=()=>{
-      const dt=$("#jf-date").value,b=$("#jf-base").value,x=$("#jf-op").value==="x",jt=$("#jf-jt").value,jh=$("#jf-jh").value;
-      if(!dt){toast("Informe a data.");return}
-      if(!x&&(!jt||!jh)){toast("Informe a janela TECA e o horário da janela (acordados).");return}
-      const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,base:b,hub:$("#jf-hub").value.trim()||b,lt:$("#jf-lt").value.trim(),qtd:Math.max(0,Math.round(n($("#jf-qtd").value))),obs:$("#jf-obs").value.trim(),jt:x?"":jt,st:x?"":$("#jf-st").value,jh:x?"":jh,cc:x?"":$("#jf-cc").value};
-      if(x)o.x=1;
-      JM.r.push(o);JM.mes=dt.slice(0,7);if(JM.mode==="dia")JM.dia=dt;savJM();
-      ["#jf-hub","#jf-lt","#jf-qtd","#jf-obs","#jf-jt","#jf-st","#jf-jh","#jf-cc"].forEach(q=>$(q).value="");
-      renderJan();toast("Janela "+b+" adicionada.");
-    };
-    v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=JM.r.find(q=>q.id===id);if(!r)return;const f=t.dataset.f;
-      r[f]=f==="qtd"?Math.max(0,Math.round(n(t.value))):(f==="hub"?(t.value.trim()||r.base):(["lt","obs"].indexOf(f)>=0?t.value.trim():t.value));savJM();renderJan()});
-    v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta janela?")){JM.r=JM.r.filter(q=>q.id!==b.dataset.del);savJM();renderJan()}});
+    const v=$("#v-sj");
+    const find=id=>SJ.r.find(q=>q.id===id);
+    v.addEventListener("focusout",e=>{const t=e.target;
+      if(t.id==="sj-n"){const x=t.textContent.trim();if(x!==SJ.note){SJ.note=x;savSJ()}return}
+      const id=t.dataset&&t.dataset.id;if(!id)return;const r=find(id);if(!r)return;const f=t.dataset.f,x=t.textContent.trim();
+      if(r[f]!==x){r[f]=x;savSJ()}});
+    v.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.isContentEditable){e.preventDefault();e.target.blur()}});
+    v.addEventListener("paste",e=>{if(e.target.isContentEditable){e.preventDefault();document.execCommand("insertText",false,(e.clipboardData.getData("text/plain")||"").replace(/\s+/g," "))}});
+    v.addEventListener("click",e=>{
+      const h=e.target.closest("[data-hl]");if(h){const r=find(h.dataset.hl);if(r){r.hl=r.hl?0:1;savSJ();renderSJ()}return}
+      const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta linha?")){SJ.r=SJ.r.filter(q=>q.id!==b.dataset.del);savSJ();renderSJ()}});
+    $("#sj-add").onclick=()=>{const o=(SJ.r.reduce((m,q)=>Math.max(m,+q.o||0),-1))+1;
+      SJ.r.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),o:o,b:"",h:"",jt:"",st:"",jh:"",cc:"",lt:"",q:"",hl:0});savSJ();renderSJ();toast("Linha adicionada.")};
+    $("#sj-print").onclick=()=>window.print();
   })();
   connect();
-  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf",jan:"#v-jan"};
+  const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf",sj:"#v-sj"};
   all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres"||k==="prog")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
     all(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
-    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"||k==="prog"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres(); if(k==="prog")renderProg(); if(k==="perf")renderPerf(); if(k==="jan")renderJan()},1300);
+    setTimeout(()=>{for(const q in V)$(V[q]).hidden=q!==k; document.body.classList.toggle("apres",k==="apres"||k==="prog"); window.scrollTo(0,0); if(k==="hist")prerender(); if(k==="apres")renderPres(); if(k==="prog")renderProg(); if(k==="perf")renderPerf(); if(k==="sj")renderSJ()},1300);
     setTimeout(()=>{ld.hidden=true},2600)});
 
 
