@@ -488,7 +488,7 @@ html.lk body{overflow:hidden}
 </header>
 
 
-<div class="prs" id="pf-net"><span class="dot"></span><span id="pf-nt"></span><span class="sp"></span><input id="pf-url" type="url" placeholder="URL do Firebase ()" autocomplete="off" aria-label="URL do Firebase" hidden><button id="pf-urlgo" hidden>Ativar online</button></div>
+<div class="prs" id="pf-net"><span class="dot"></span><span id="pf-nt"></span><span class="sp"></span><input id="pf-url" type="url" placeholder="URL do Firebase" autocomplete="off" aria-label="URL do Firebase" hidden><button id="pf-urlgo" hidden>Ativar online</button></div>
 
 <div id="v-painel">
 
@@ -969,7 +969,7 @@ html.lk body{overflow:hidden}
   // ---------- Online: tudo que alguém altera aparece para os outros (Firebase Realtime Database) ----------
   // Cole abaixo a URL do seu Realtime Database, ex.: "https://azul-shopee-default-rtdb.firebaseio.com"
   // Enquanto estiver vazio, o painel funciona só neste navegador (modo local).
-  const FIREBASE_URL="https://console.firebase.google.com/project/embarqueaereoshopee/database/embarqueaereoshopee-default-rtdb/data/~2F?hl=pt-br";
+  const FIREBASE_URL="";
   const fbUrl=()=>{let u=FIREBASE_URL;if(!u){try{u=localStorage.getItem("azul-shopee-fburl")||""}catch(e){}}return String(u).trim().replace(/\/+$/,"")};
   const TK="azul-shopee-team", QK="azul-shopee-perf-q";
   var cloudReady=false, applying=false;
