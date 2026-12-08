@@ -276,13 +276,16 @@ body.full .side,body.full .top,body.full footer{display:none}
 .shell>.wrap{width:100%}
 .prf{margin-top:16px}
 .ic.fl svg{transform:scaleX(-1)}
+body.full .prs{display:none}
+@media print{.prs{display:none}}
+.prs{margin-bottom:4px}
 .prs{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;padding:9px 14px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--ice)}
 .prs .dot{width:10px;height:10px;border-radius:50%;background:#5d7399;flex:none}
 .prs.on .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(47,210,122,.2);animation:pls 2s infinite}
 .prs.conn .dot{background:var(--warn)}.prs.off .dot,.prs.perm .dot{background:var(--bad)}
 @keyframes pls{50%{box-shadow:0 0 0 7px rgba(47,210,122,0)}}
 .prs b{color:#fff;font-weight:600}.prs .sp{flex:1}
-.prs input{font:600 13px Montserrat,sans-serif;color:#fff;background:#00163a;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:170px}
+.prs input{font:600 13px Montserrat,sans-serif;color:#fff;background:#00163a;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:min(100%,330px)}
 .prs button{padding:6px 14px;font-size:12px}
 .prf .ph .pt p{font-size:13px}
 .prb{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:16px 0 4px;color:var(--ice);font-size:13px}
@@ -342,12 +345,125 @@ body.full .side,body.full .top,body.full footer{display:none}
 .prn{color:var(--ice);font-size:12px;margin:8px 2px 0;text-align:center}
 @media(max-width:560px){.prf .ph .pl{font-size:9.5px;padding:6px 10px}.prg{grid-template-columns:minmax(0,1fr)}.prgg{grid-template-columns:1fr 1fr}}
 @media print{#v-perf .prf-f,#v-perf .prb .chips,#v-perf td .x{display:none}}
+
+/* ===== Tela de login ===== */
+@media(max-width:520px){.lgn-logos{font-size:10px;padding:8px 12px;max-width:100%}}
+#lgn{display:none;position:fixed;inset:0;z-index:100000;overflow:auto;background:linear-gradient(135deg,#00133a 0%,#001a45 45%,#002a6e 100%);color:#fff;font-family:Montserrat,"Segoe UI",Calibri,Arial,sans-serif}
+html.lk #lgn{display:flex}
+html.lk .shell{visibility:hidden}
+html.lk body{overflow:hidden}
+#lgn.out{animation:lgo .55s ease forwards;pointer-events:none}
+@keyframes lgo{to{opacity:0;transform:scale(1.03)}}
+#lgn::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 55% at 12% 8%,rgba(30,155,224,.35),transparent 70%),radial-gradient(50% 50% at 92% 95%,rgba(238,77,45,.28),transparent 70%);pointer-events:none}
+#lgn::after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(70% 70% at 40% 40%,#000,transparent);mask-image:radial-gradient(70% 70% at 40% 40%,#000,transparent);pointer-events:none}
+.lgn-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);width:100%;min-height:100%}
+.lgn-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:40px 56px;overflow:hidden}
+.lgn-logos{display:inline-flex;align-items:center;gap:1em;font-size:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-self:flex-start}
+.lgn-hero{position:relative;z-index:2;max-width:560px}
+.lgn-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7fd0ff;background:rgba(30,155,224,.14);border:1px solid rgba(30,155,224,.35);border-radius:999px;padding:6px 14px}
+.lgn-tag i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,210,122,.2);animation:pls 2s infinite}
+.lgn-hero h1{margin:18px 0 12px;font-size:clamp(38px,5.2vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.lgn-hero h1 span{background:linear-gradient(90deg,#4cc3ff,#1e9be0 40%,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lgn-hero p{margin:0;font-size:clamp(14px,1.4vw,17px);line-height:1.6;color:#b9cbea;max-width:480px}
+.lgn-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px;max-width:560px}
+.lgn-feat div{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#e6f0ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+.lgn-feat svg{width:22px;height:22px;flex:none;stroke:#4cc3ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lgn-dest{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#9fb4d6;font-weight:600;position:relative;z-index:2}
+.lgn-dest b{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:5px 12px;letter-spacing:.06em}
+.lgn-dest b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.lgn-routes{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.9;pointer-events:none}
+.lgn-pan{position:relative;display:flex;align-items:center;justify-content:center;padding:32px 28px}
+.lgn-card{width:100%;max-width:420px;background:rgba(10,24,56,.72);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:36px 32px 30px;box-shadow:0 30px 80px #000a,inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:lgi .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lgi{from{opacity:0;transform:translateY(22px)}}
+.lgn-card.sh{animation:lgs .45s}
+@keyframes lgs{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.lgn-ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#1e9be0,#1a5fc9 60%,#ee4d2d);box-shadow:0 12px 30px rgba(30,155,224,.45);margin-bottom:20px}
+.lgn-ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lgn-card h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em}
+.lgn-card .sub{margin:6px 0 24px;color:#9fb4d6;font-size:14px}
+.lgn-f{display:grid;gap:16px}
+.lgn-f label.fl{display:grid;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9fb4d6}
+.lgn-w{position:relative}
+.lgn-w>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;stroke:#7f95bd;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:.2s}
+.lgn-w input{width:100%;box-sizing:border-box;font:600 15px Montserrat,sans-serif;color:#fff;background:rgba(0,19,58,.7);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 46px 14px 44px;outline:0;transition:.2s;text-transform:none;letter-spacing:0}
+.lgn-w input::placeholder{color:#5f77a3;font-weight:500}
+.lgn-w input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(30,155,224,.22);background:rgba(0,19,58,.95)}
+.lgn-w input:focus~svg,.lgn-w:focus-within>svg{stroke:#4cc3ff}
+.lgn-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;background:transparent;display:grid;place-items:center;border-radius:10px;color:#9fb4d6}
+.lgn-eye:hover{background:rgba(255,255,255,.08);color:#fff}
+.lgn-eye svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lgn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#b9cbea}
+.lgn-row label{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.lgn-row input{appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(255,255,255,.3);background:rgba(0,19,58,.7);display:grid;place-items:center;cursor:pointer;margin:0;transition:.2s}
+.lgn-row input:checked{background:var(--sky);border-color:var(--sky)}
+.lgn-row input:checked::after{content:"";width:5px;height:9px;border:solid #001235;border-width:0 2.2px 2.2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.lgn-row input:focus-visible{box-shadow:0 0 0 4px rgba(30,155,224,.3)}
+.lgn-err{min-height:20px;font-size:13px;font-weight:600;color:#ff8a80;display:flex;align-items:center;gap:7px;margin:-4px 0}
+.lgn-err svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lgn-go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:800 15px Montserrat,sans-serif;color:#fff;border:0;border-radius:14px;padding:15px;cursor:pointer;background:linear-gradient(135deg,#1e9be0,#1a5fc9);box-shadow:0 14px 30px rgba(30,155,224,.4);transition:.2s;overflow:hidden}
+.lgn-go::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:.6s}
+.lgn-go:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(30,155,224,.55)}.lgn-go:hover::after{transform:translateX(120%)}
+.lgn-go:active{transform:none}
+.lgn-go svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:.2s}
+.lgn-go:hover svg{transform:translateX(4px)}
+.lgn-go[disabled]{opacity:.75;cursor:wait}
+.lgn-foot{margin:22px 0 0;text-align:center;font-size:12px;color:#7f95bd;line-height:1.5}
+.lgn-foot b{color:#b9cbea}
+.sbo{margin-top:auto;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:12px;padding:11px 12px;color:#c4d0e4;background:transparent;font:700 14px Montserrat,sans-serif}
+.sbo svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sbo:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:760px){.sbo{margin:0 0 0 auto;width:auto;white-space:nowrap}}
+@media print{#lgn,.sbo{display:none!important}}
+@media(max-width:900px){.lgn-in{grid-template-columns:1fr;grid-template-rows:auto auto}.lgn-art{padding:28px 24px 8px;gap:18px}.lgn-feat,.lgn-dest{display:none}.lgn-hero h1{margin:14px 0 8px}.lgn-hero p{display:none}.lgn-pan{padding:12px 18px 32px}.lgn-card{padding:28px 22px 24px}}
+@media(prefers-reduced-motion:reduce){#lgn *,#lgn{animation:none!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
+<div id="lgn" role="dialog" aria-modal="true" aria-labelledby="lgn-t"><div class="lgn-in">
+  <section class="lgn-art">
+    <div class="lgn-logos" id="lgn-logos" aria-label="Azul Logística e Shopee"></div>
+    <svg class="lgn-routes" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="lgr" x1="0" x2="1"><stop offset="0" stop-color="#1e9be0" stop-opacity="0"/><stop offset=".5" stop-color="#4cc3ff" stop-opacity=".85"/><stop offset="1" stop-color="#ee4d2d" stop-opacity=".9"/></linearGradient></defs>
+      <path id="r1" d="M-20 560C180 430 330 520 470 360S700 170 830 120" fill="none" stroke="url(#lgr)" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <path id="r2" d="M-20 380C150 300 260 360 400 250S660 70 830 40" fill="none" stroke="url(#lgr)" stroke-width="1.2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6"/>
+      <g fill="#4cc3ff"><circle cx="470" cy="360" r="5"/><circle cx="470" cy="360" r="12" opacity=".25"/><circle cx="400" cy="250" r="4"/><circle cx="400" cy="250" r="10" opacity=".25"/></g>
+      <g id="lgn-pl"><g transform="translate(-26 -11) scale(.21)"><path d="M248 48l-35-34h-18l20 34z" fill="#9fb4d6"/><path d="M132 46l-14-30h22l22 30z" fill="#1e9be0"/><path d="M120 55q0-11 30-11h150q45 2 52 11-7 9-52 11H150q-30 0-30-11z" fill="#fff"/><path d="M318 49q16 1 24 6h-24z" fill="#1e9be0"/><rect x="135" y="55" width="190" height="4" fill="#1e9be0"/><path d="M248 62l-45 36h-22l24-36z" fill="#cfe0ff"/></g><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion></g>
+      <g><g transform="translate(-17 -7) scale(.14)" opacity=".7"><path d="M248 48l-35-34h-18l20 34z" fill="#9fb4d6"/><path d="M132 46l-14-30h22l22 30z" fill="#1e9be0"/><path d="M120 55q0-11 30-11h150q45 2 52 11-7 9-52 11H150q-30 0-30-11z" fill="#fff"/><path d="M248 62l-45 36h-22l24-36z" fill="#cfe0ff"/></g><animateMotion dur="19s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#r2"/></animateMotion></g>
+    </svg>
+    <div class="lgn-hero">
+      <span class="lgn-tag"><i></i>Operação em tempo real</span>
+      <h1 id="lgn-t">Torre de <span>Controle</span></h1>
+      <p>Acompanhe voos, programação, overviews e a pontualidade da operação Azul Logística × Shopee em um só lugar.</p>
+      <div class="lgn-feat">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Programação de voos</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Overviews diários</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/></svg>Performance Teca → HUB</div>
+      </div>
+    </div>
+    <div class="lgn-dest"><span>Destinos</span><b style="--c:#5b7fe0">MAO</b><b style="--c:#f0a35e">FOR</b><b style="--c:#3fbf8f">PVH</b></div>
+  </section>
+  <section class="lgn-pan">
+    <div class="lgn-card" id="lgn-card">
+      <div class="lgn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg></div>
+      <h2>Bem-vindo de volta</h2>
+      <p class="sub">Entre com suas credenciais para acessar o painel.</p>
+      <form class="lgn-f" id="lgn-form" autocomplete="on" novalidate>
+        <label class="fl" for="lgn-u">Usuário
+          <span class="lgn-w"><input id="lgn-u" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Digite seu usuário" required><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span></label>
+        <label class="fl" for="lgn-p">Senha
+          <span class="lgn-w"><input id="lgn-p" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><button type="button" class="lgn-eye" id="lgn-eye" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+        <div class="lgn-row"><label><input type="checkbox" id="lgn-k" checked>Manter conectado neste aparelho</label></div>
+        <div class="lgn-err" id="lgn-err" role="alert" aria-live="polite"></div>
+        <button type="submit" class="lgn-go" id="lgn-go"><span>Entrar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="lgn-foot"><b>Acesso restrito</b> à operação Azul Logística × Shopee.<br>Problemas para entrar? Fale com a coordenação.</p>
+    </div>
+  </section>
+</div></div>
+<script>(function(){var ok=false;try{ok=(localStorage.getItem("azul-shopee-auth")==="1"&&!!localStorage.getItem("azul-shopee-team"))||(sessionStorage.getItem("azul-shopee-auth")==="1"&&!!sessionStorage.getItem("azul-shopee-team"))}catch(e){}if(!ok)document.documentElement.classList.add("lk")})();</script>
 <div class="shell">
-<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>Performance</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button></aside>
+<aside class="side"><div class="sl"><svg viewBox="0 0 24 24"><path d="M2 16l20-8-8 12-3-5z"/><path d="M11 15l-1 5 3-3"/></svg>Azul × Shopee</div><button class="tab" data-tab="painel" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><b>Painel</b></button><button class="tab" data-tab="hist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12h8M8 16h5"/></svg><b>Overviews gerados</b><span id="hn">0</span></button><button class="tab" data-tab="perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16v-3"/><circle cx="6" cy="8" r="0.6"/></svg><b>Performance</b></button><button class="tab" data-tab="prog" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M13 14h3M8 17h3"/></svg><b>Apresentação Programação</b></button><button class="tab" data-tab="apres" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 20l4-5 4 5M7 11l3-3 3 2 4-4"/></svg><b>Apresentação Overview</b></button><button class="tab" data-tab="pontos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Pontos da reunião</b></button><button class="sbo" id="lgout" title="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><b>Sair</b></button></aside>
 <div class="wrap">
 
 <header class="top">
@@ -371,6 +487,8 @@ body.full .side,body.full .top,body.full footer{display:none}
   </div>
 </header>
 
+
+<div class="prs" id="pf-net"><span class="dot"></span><span id="pf-nt"></span><span class="sp"></span><input id="pf-url" type="url" placeholder="URL do Firebase (https://…firebaseio.com)" autocomplete="off" aria-label="URL do Firebase" hidden><button id="pf-urlgo" hidden>Ativar online</button></div>
 
 <div id="v-painel">
 
@@ -472,7 +590,7 @@ body.full .side,body.full .top,body.full footer{display:none}
 <div id="v-perf" hidden><div class="prf">
   <div class="ph"><div class="pl" id="plg3"></div><div class="pt"><h2 contenteditable spellcheck="false" data-p="prfh">Performance · Saída Teca e Chegada HUB</h2><p>Pontualidade por viagem e por destino: horário acordado × horário real</p></div></div>
 
-  <div class="prs" id="pf-net"><span class="dot"></span><span id="pf-nt"></span><span class="sp"></span><input id="pf-team" type="password" placeholder="Código da equipe" autocomplete="off" aria-label="Código da equipe"><button id="pf-con">Conectar</button><button class="g" id="pf-out" hidden>Trocar código</button></div>
+
 
   <div class="prb">
     <b>Visão:</b>
@@ -531,7 +649,7 @@ body.full .side,body.full .top,body.full footer{display:none}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<footer>Azul Logística · Operação Shopee · Performance sincronizada online · demais abas salvas neste navegador</footer>
+<footer>Azul Logística · Operação Shopee · tudo sincronizado online com a equipe</footer>
 </div></div>
 
 <script>
@@ -547,7 +665,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   const KEY="azul-shopee-painel-v2", GL={titulo:1,sub:1};
   let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
   S.d=S.d||{}; S.dest=S.dest||"PVH";
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSync()};
   const labDef={}; all("h3[data-k]").forEach(h=>labDef[h.dataset.k]=h.textContent);
   const get=(dst,k)=>{const a=S.d[dst]; if(a&&a[k]!=null)return a[k]; const b=DEFAULTS[dst]; return b&&b[k]!=null?b[k]:null};
   const launched=dst=>!!get(dst,"lancado");
@@ -566,7 +684,7 @@ body.full .side,body.full .top,body.full footer{display:none}
 
   function chips(){all(".chip").forEach(c=>{c.setAttribute("aria-pressed",c.dataset.dest===S.dest);c.classList.toggle("on",launched(c.dataset.dest))})}
   function load(){
-    all("[data-k]").forEach(el=>{const k=el.dataset.k; let v;
+    all("[data-k]").forEach(el=>{if(el===document.activeElement)return; const k=el.dataset.k; let v;
       if(GL[k]) v=S[k];
       else{v=get(S.dest,k); if(v==null) v=labDef[k]!=null?labDef[k]:(TXT(k)?"":"0")}
       if(v!=null) el.textContent=v;});
@@ -642,7 +760,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   // ---------- Histórico: Overviews gerados ----------
   const WAI=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>`;
   const HK="azul-shopee-hist"; let H=[]; try{H=JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){}
-  const saveH=()=>{try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}};
+  const saveH=()=>{try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}cloudSync()};
   const blank=()=>{const v={};KEYS.forEach(k=>v[k]=TXT(k)?"":"0");return v};
   const getD=e=>(e&&e.d)||{};
   function renderHist(){renderHist0();if(!$("#v-hist").hidden)setTimeout(prerender,120)}
@@ -742,7 +860,7 @@ body.full .side,body.full .top,body.full footer{display:none}
     ((en.o=en.o||{})[a.dataset.dst]=en.o[a.dataset.dst]||{})[k]=txt(t); saveH();});
   // ---------- Apresentação
   const PK="azul-shopee-apres"; let P={}; try{P=JSON.parse(localStorage.getItem(PK)||"{}")}catch(e){} P.n=P.n||{}; P.dest=P.dest||"MAO";
-  const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+  const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}cloudSync()};
   const lg=q=>{const i=document.querySelector("[data-logo="+q+"]"); if(!i)return ""; const l=i.parentNode.cloneNode(true); l.removeAttribute("title"); l.classList.remove("logo"); const x=l.querySelector("input"); if(x)x.remove(); return l.outerHTML};
   all("[data-p]").forEach(el=>{if(P[el.dataset.p])el.textContent=P[el.dataset.p]});
     function renderPres(){
@@ -773,7 +891,7 @@ body.full .side,body.full .top,body.full footer{display:none}
   const PGK="azul-shopee-prog", PAL=["#5b7fe0","#3fbf8f","#f0a35e","#8b7fe0","#e06b8b"], mk=(n,s,c,a,b,d)=>({n,s,c,m:[{l:"Voos",v:a},{l:"Lâminas",v:b},{l:"TOs",v:d}]});
   let G; try{G=JSON.parse(localStorage.getItem(PGK))}catch(e){}
   if(!Array.isArray(G)||!G.length)G=[mk("MAO","",PAL[0],"15","",""),mk("PVH","",PAL[1],"5","",""),mk("FOR","",PAL[2],"5","","")];
-  const savG=()=>{try{localStorage.setItem(PGK,JSON.stringify(G))}catch(e){}};
+  const savG=()=>{try{localStorage.setItem(PGK,JSON.stringify(G))}catch(e){}cloudSync()};
   try{if(!localStorage.getItem(PGK+"-v2")){G.forEach(g=>{g.s="";g.m[1].v="";g.m[2].v=""});savG();localStorage.setItem(PGK+"-v2","1")}}catch(e){}
   const num=t=>parseFloat(String(t).replace(/\./g,"").replace(",","."))||0;
   try{if(!localStorage.getItem(PGK+"-v3")){G=G.filter(g=>String(g.n).trim().toUpperCase()!=="BEL");savG();localStorage.setItem(PGK+"-v3","1")}}catch(e){}
@@ -790,14 +908,14 @@ body.full .side,body.full .top,body.full footer{display:none}
     else if(f==="n")g.n=txt(t); else if(f==="s")g.s=txt(t); else if(f==="l")g.m[i].l=txt(t); else if(f==="v"){g.m[i].v=txt(t);updBars()}
     savG()});
   $("#pgg").addEventListener("click",e=>{if(e.target.classList.contains("x")){const gi=+e.target.closest(".pg").dataset.g; if(confirm("Remover "+G[gi].n+"?")){G.splice(gi,1);savG();renderProg()}}});
-  $("#pga").onclick=()=>{G.push(mk("NOVO","",PAL[G.length%PAL.length],"0","",""));savG();renderProg()};
+  $("#pga").onclick=()=>{G.push(Object.assign(mk("NOVO","",PAL[G.length%PAL.length],"0","",""),{id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,4)}));savG();renderProg()};
 
   // ---------- Performance: saída Teca × chegada HUB ----------
   const PFK="azul-shopee-perf", ymd=x=>x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2), hoje=ymd(new Date());
   let PF={t:[],meta:95,tol:0,mode:"mes",dest:"ALL",mes:hoje.slice(0,7),dia:hoje};
   try{Object.assign(PF,JSON.parse(localStorage.getItem(PFK)||"{}"))}catch(e){}
   if(!Array.isArray(PF.t))PF.t=[];
-  const savPF=()=>{try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}};
+  const savPF=()=>{try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}cloudSync()};
   IC.truck=_s('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>');
   const TRK=ic("truck"), TRKB=TRK.replace('class="ic"','class="ic fl"');
   const PDC={MAO:"#5b7fe0",FOR:"#f0a35e",PVH:"#3fbf8f"}, KS="#1e9be0", KC="#ee4d2d";
@@ -848,56 +966,114 @@ body.full .side,body.full .top,body.full footer{display:none}
     $("#prt").innerHTML=rows.length?`<table><thead><tr><th rowspan="2">Data</th><th rowspan="2">Destino</th><th rowspan="2">Viagem</th><th colspan="3" class="gs1">Saída Teca</th><th colspan="3" class="gs2">Chegada HUB</th><th rowspan="2"></th></tr><tr><th class="gs1">Acordada</th><th class="gs1">Real</th><th class="gs1">Status</th><th class="gs2">Acordada</th><th class="gs2">Real</th><th class="gs2">Status</th></tr></thead><tbody>`+rows.map(t=>`<tr><td>${dfmt(t.date)}</td><td><span class="bd" style="font-size:12px;padding:3px 10px">${t.dest}</span></td><td><input type="text" data-id="${t.id}" data-f="via" value="${esc(t.via)}"></td><td>${ti(t.id,"sd",t.sd)}</td><td>${ti(t.id,"sr",t.sr)}</td><td>${spill(t.sd,t.sr)}</td><td>${ti(t.id,"ad",t.ad)}</td><td>${ti(t.id,"ar",t.ar)}</td><td>${spill(t.ad,t.ar)}</td><td><button class="x" data-del="${t.id}" title="Excluir viagem" aria-label="Excluir viagem">×</button></td></tr>`).join("")+`</tbody></table>`:'<p class="empty">Nenhuma viagem lançada neste período. Use "Lançar viagem" acima.</p>';
   }
 
-  // ---------- Online: sincronização ao vivo entre todos os usuários (Firebase Realtime Database) ----------
+  // ---------- Online: tudo que alguém altera aparece para os outros (Firebase Realtime Database) ----------
   // Cole abaixo a URL do seu Realtime Database, ex.: "https://azul-shopee-default-rtdb.firebaseio.com"
   // Enquanto estiver vazio, o painel funciona só neste navegador (modo local).
-  const FIREBASE_URL="https://embarqueaereoshopee-default-rtdb.firebaseio.com";
+  const FIREBASE_URL="";
+  const fbUrl=()=>{let u=FIREBASE_URL;if(!u){try{u=localStorage.getItem("azul-shopee-fburl")||""}catch(e){}}return String(u).trim().replace(/\/+$/,"")};
   const TK="azul-shopee-team", QK="azul-shopee-perf-q";
-  let team="",Q=[],net="local",ES=null,R={},synced=false,flushing=false,rp=false;
-  try{team=localStorage.getItem(TK)||""}catch(e){}
+  var cloudReady=false, applying=false;
+  let team="",Q=[],net="local",ES=null,R={},T={},flushing=false,fT=null,rp=false;
+  try{team=localStorage.getItem(TK)||sessionStorage.getItem(TK)||""}catch(e){}
   try{Q=JSON.parse(localStorage.getItem(QK)||"[]")}catch(e){} if(!Array.isArray(Q))Q=[];
   const saveQ=()=>{try{localStorage.setItem(QK,JSON.stringify(Q))}catch(e){}};
-  const cloudOn=()=>!!FIREBASE_URL&&team.length>=6;
-  const base=()=>FIREBASE_URL.replace(/\/+$/,"")+"/perf/"+encodeURIComponent(team);
+  const cloudOn=()=>!!fbUrl()&&team.length>=6;
+  const base=()=>fbUrl()+"/perf/"+encodeURIComponent(team);
+  const isO=x=>!!x&&typeof x==="object";
+  // normaliza como o Firebase guarda: sem null/vazios, arrays viram objetos indexados
+  function norm(x){
+    if(x==null)return undefined;
+    if(typeof x==="object"){const o={};Object.keys(x).forEach(k=>{const v=norm(x[k]);if(v!==undefined)o[k]=v});return Object.keys(o).length?o:undefined}
+    if(typeof x==="number"&&!isFinite(x))return undefined;
+    return x;
+  }
+  function diff(a,b,p,out){
+    if(isO(a)&&isO(b)){const ks={};Object.keys(a).forEach(k=>ks[k]=1);Object.keys(b).forEach(k=>ks[k]=1);Object.keys(ks).forEach(k=>diff(a[k],b[k],p+"/"+k,out))}
+    else if(a!==b)out.push({p:p,v:b});
+  }
+  function setIn(root,parts,val){
+    let o=root; for(let i=0;i<parts.length-1;i++){const k=parts[i]; if(!isO(o[k])){if(val===undefined)return; o[k]={}} o=o[k]}
+    const k=parts[parts.length-1]; if(val===undefined)delete o[k]; else o[k]=val;
+  }
+  const keyBy=(a,f)=>{const o={};(a||[]).forEach(x=>{if(x&&x[f])o[x[f]]=x});return o};
+  const toArr=o=>Array.isArray(o)?o:(isO(o)?Object.keys(o).sort((x,y)=>x-y).map(k=>o[k]):[]);
+  // árvore compartilhada = tudo que o site guarda, menos preferências de visualização de cada pessoa
+  function ser(){
+    G.forEach(g=>{if(!g.id)g.id="d-"+String(g.n||"x").toLowerCase().replace(/[^a-z0-9]+/g,"-")});
+    const ap={}; Object.keys(P).forEach(k=>{if(k!=="dest"&&k!=="n"&&typeof P[k]==="string")ap[k]=P[k]});
+    const pr={}; G.forEach((g,i)=>{pr[g.id]=Object.assign({},g,{o:i})});
+    return norm({painel:{d:S.d,data:S.data,titulo:S.titulo,sub:S.sub,logoazul:S.logoazul,logoshopee:S.logoshopee},hist:keyBy(H,"id"),apres:ap,prog:pr,trips:keyBy(PF.t,"id"),cfg:{meta:PF.meta,tol:PF.tol}})||{};
+  }
+  function treeNow(){const t=norm(R)||{}; Q.forEach(op=>setIn(t,op.p.split("/").filter(Boolean),op.m==="DELETE"?undefined:norm(op.b))); return t}
+  function fixG(g){const x=Object.assign({},g);delete x.o;const m=toArr(x.m),DM=["Voos","Lâminas","TOs"];
+    x.m=[0,1,2].map(i=>({l:(m[i]&&m[i].l)||DM[i],v:(m[i]&&m[i].v)||""}));x.n=x.n||"";x.s=x.s||"";x.c=x.c||"#5b7fe0";return x}
+  const NS=["painel","hist","apres","prog","trips","cfg"];
+  function applyAll(){
+    const before=ser(), t=treeNow(); applying=true;
+    try{
+      const p=t.painel||{}; S.d=p.d||{};
+      ["data","titulo","sub","logoazul","logoshopee"].forEach(k=>{if(p[k]===undefined)delete S[k];else S[k]=p[k]});
+      H=Object.keys(t.hist||{}).map(k=>t.hist[k]).filter(e=>e&&e.id&&e.date).map(e=>{e.d=e.d||{};return e}).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+      const ap=t.apres||{}; Object.keys(P).forEach(k=>{if(k!=="dest"&&k!=="n"&&!(k in ap))delete P[k]}); Object.keys(ap).forEach(k=>P[k]=ap[k]);
+      G=Object.keys(t.prog||{}).map(k=>t.prog[k]).sort((a,b)=>(+a.o||0)-(+b.o||0)).map(fixG);
+      PF.t=Object.keys(t.trips||{}).map(k=>t.trips[k]).filter(x=>x&&x.id&&x.date);
+      if(t.cfg){if(+t.cfg.meta)PF.meta=+t.cfg.meta; if(t.cfg.tol!==undefined)PF.tol=+t.cfg.tol}
+      save();saveH();saveP();savG();savPF();
+    }finally{applying=false}
+    T=ser(); const ch={}; NS.forEach(ns=>{const o=[];diff(before[ns],T[ns],"",o);if(o.length)ch[ns]=1}); return ch;
+  }
   function netUI(){
     const bx=$("#pf-net"); if(!bx)return;
     let st=net,tx;
-    if(!FIREBASE_URL){st="local";tx="<b>Modo local</b> · o servidor online ainda não foi configurado: os dados ficam só neste navegador."}
-    else if(!team){st="local";tx="<b>Offline</b> · informe o código da equipe para ver e compartilhar os lançamentos com todos."}
+    if(!fbUrl()){st="local";tx="<b>Modo local</b> · o servidor online ainda não foi ligado: os dados ficam só neste navegador."}
+    else if(!team){st="local";tx="<b>Offline</b> · saia e entre de novo para sincronizar com a equipe."}
     else if(net==="conn")tx="<b>Conectando…</b>";
-    else if(net==="on")tx="<b>Online</b> · sincronizado ao vivo com a equipe"+(Q.length?" · enviando "+Q.length+" alteraç"+(Q.length>1?"ões":"ão")+"…":"");
+    else if(net==="on")tx="<b>Online</b> · tudo sincronizado ao vivo com a equipe"+(Q.length?" · enviando "+Q.length+" alteraç"+(Q.length>1?"ões":"ão")+"…":"");
     else if(net==="off")tx="<b>Sem conexão</b> · suas alterações ficam neste aparelho e serão enviadas ao reconectar"+(Q.length?" ("+Q.length+" pendente"+(Q.length>1?"s":"")+")":"");
     else tx="<b>Sem permissão no servidor</b> · confira o código da equipe e as regras do banco.";
     bx.className="prs "+st; $("#pf-nt").innerHTML=tx;
-    $("#pf-team").hidden=!FIREBASE_URL||!!team; $("#pf-con").hidden=!FIREBASE_URL||!!team; $("#pf-out").hidden=!FIREBASE_URL||!team;
+    $("#pf-url").hidden=!!fbUrl(); $("#pf-urlgo").hidden=!!fbUrl();
   }
   function flush(){
     if(!cloudOn()||flushing||!Q.length)return; flushing=true; const op=Q[0];
     fetch(base()+op.p+".json",{method:op.m,headers:{"Content-Type":"application/json"},body:op.m==="DELETE"?undefined:JSON.stringify(op.b)})
-      .then(r=>{if(!r.ok){const er=new Error("http");er.s=r.status;throw er} if(Q[0]===op)Q.shift(); saveQ(); flushing=false; netUI(); flush()})
+      .then(r=>{if(!r.ok){const er=new Error("http");er.s=r.status;throw er}
+        if(Q[0]===op){Q.shift();setIn(R,op.p.split("/").filter(Boolean),op.m==="DELETE"?undefined:op.b)} saveQ(); flushing=false; netUI(); flush()})
       .catch(er=>{flushing=false; if(er&&(er.s===401||er.s===403)){net="perm"}else if(net==="on"){net="off"} netUI(); setTimeout(flush,er&&er.s?30000:6000)});
   }
-  function cloudSend(m,p,b){ if(!cloudOn())return; Q=Q.filter(x=>x.p!==p); Q.push({m:m,p:p,b:b}); saveQ(); netUI(); flush(); }
+  function enq(m,p,b){Q=Q.filter(x=>x.p!==p); Q.push({m:m,p:p,b:b}); saveQ(); netUI(); clearTimeout(fT); fT=setTimeout(flush,250)}
+  function cloudSync(){
+    if(applying||!cloudReady||!cloudOn())return;
+    const n=ser(), out=[]; diff(T,n,"",out); T=n;
+    out.forEach(o=>enq(o.v===undefined?"DELETE":"PUT",o.p,o.v));
+  }
+  // primeira conexão: o que a nuvem ainda não tem é enviado a partir deste navegador
+  function seed(){
+    const t=norm(R)||{}, L=ser(), mk="azul-shopee-mig-"+team; let done=false; try{done=localStorage.getItem(mk)}catch(e){}
+    ["painel","apres","prog","cfg"].forEach(ns=>{if(!t[ns]&&L[ns])enq("PUT","/"+ns,L[ns])});
+    if(!done){["hist","trips"].forEach(ns=>{const rt=t[ns]||{};Object.keys(L[ns]||{}).forEach(id=>{if(!rt[id])enq("PUT","/"+ns+"/"+id,L[ns][id])})});try{localStorage.setItem(mk,"1")}catch(e){}}
+    cloudReady=true;
+  }
+  const busyIn=sel=>{const a=document.activeElement;return !!(a&&a!==document.body&&(a.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))&&a.closest&&a.closest(sel))};
+  function refreshUI(ch){
+    ch=ch||{painel:1,hist:1,apres:1,prog:1,trips:1,cfg:1}; rp=false;
+    if(ch.painel){try{load(); if(document.activeElement!==d)d.value=S.data||DEFAULTS.data; all("[data-logo]").forEach(i=>{const u=S["logo"+i.dataset.logo]; if(u)put(i,u)})}catch(e){}}
+    if(ch.hist){$("#hn").textContent=H.length; if(busyIn("#hl"))rp=true; else renderHist()}
+    if(ch.apres){all("[data-p]").forEach(el=>{const k=el.dataset.p; if(el===document.activeElement)return; if(typeof P[k]==="string"&&P[k]!==txt(el))el.textContent=P[k]})}
+    if(!$("#v-apres").hidden&&(ch.hist||ch.apres)){if(busyIn("#v-apres"))rp=true; else renderPres()}
+    if(!$("#v-prog").hidden&&ch.prog){if(busyIn("#v-prog"))rp=true; else renderProg()}
+    if(!$("#v-perf").hidden&&(ch.trips||ch.cfg)){if(busyIn("#prt")||busyIn("#pf-meta")||busyIn("#pf-tol"))rp=true; else renderPerf()}
+  }
   function applyR(path,data,merge){
     const p=path.split("/").filter(Boolean);
-    if(!p.length){
-      if(!synced){synced=true; const mk="azul-shopee-mig-"+team; let done=false; try{done=localStorage.getItem(mk)}catch(e){}
-        if(!done){const rt=(data&&data.trips)||{}; PF.t.forEach(t=>{if(t&&t.id&&!rt[t.id])cloudSend("PUT","/trips/"+t.id,t)}); try{localStorage.setItem(mk,"1")}catch(e){}}}
-      if(merge){R=R||{};Object.keys(data||{}).forEach(k=>{if(data[k]==null)delete R[k];else R[k]=data[k]})}else R=data||{};
-    }else{let o=R;for(let i=0;i<p.length-1;i++){if(typeof o[p[i]]!=="object"||!o[p[i]])o[p[i]]={};o=o[p[i]]}
-      const k=p[p.length-1]; if(data==null)delete o[k]; else if(merge&&typeof data==="object")o[k]=Object.assign(o[k]||{},data); else o[k]=data}
-    let t=Object.keys((R&&R.trips)||{}).map(k=>R.trips[k]).filter(x=>x&&x.id&&x.date);
-    Q.forEach(op=>{if(op.p.indexOf("/trips/")!==0)return; const id=op.p.slice(7); t=t.filter(x=>x.id!==id); if(op.m==="PUT"&&op.b)t.push(op.b)});
-    PF.t=t; if(R&&R.cfg){if(+R.cfg.meta)PF.meta=+R.cfg.meta; if(R.cfg.tol!=null)PF.tol=+R.cfg.tol}
-    savPF(); remoteRender();
-  }
-  function remoteRender(){
-    if(!$("#v-perf")||$("#v-perf").hidden)return;
-    const a=document.activeElement; if(a&&/^(INPUT|SELECT)$/.test(a.tagName)&&(a.closest("#prt")||a.id==="pf-meta"||a.id==="pf-tol")){rp=true;return}
-    renderPerf();
+    if(!p.length){ if(merge){R=R||{};Object.keys(data||{}).forEach(k=>setIn(R,[k],data[k]==null?undefined:data[k]))} else R=isO(data)?data:{} }
+    else if(merge&&isO(data)){Object.keys(data).forEach(k=>setIn(R,p.concat(k),data[k]==null?undefined:data[k]))}
+    else setIn(R,p,data==null?undefined:data);
+    if(!cloudReady&&!p.length&&!merge)seed();
+    if(cloudReady)refreshUI(applyAll());
   }
   function connect(){
-    if(ES){ES.close();ES=null} synced=false; R={};
+    if(ES){ES.close();ES=null}
     if(!cloudOn()){net="local";netUI();return}
     net="conn"; netUI(); flush();
     try{ES=new EventSource(base()+".json")}catch(e){net="off";netUI();return}
@@ -908,12 +1084,12 @@ body.full .side,body.full .top,body.full footer{display:none}
     ES.addEventListener("cancel",()=>{net="perm";netUI()}); ES.addEventListener("auth_revoked",()=>{net="perm";netUI()});
   }
   addEventListener("online",()=>{if(cloudOn())connect()});
-  document.addEventListener("focusout",e=>{if(rp&&e.target.closest&&e.target.closest("#v-perf"))setTimeout(()=>{const a=document.activeElement;if(rp&&!(a&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.closest("#prt"))){rp=false;renderPerf()}},80)});
-  $("#pf-con").onclick=()=>{const c=$("#pf-team").value.trim(); if(c.length<6){toast("O código da equipe precisa ter pelo menos 6 caracteres. Todos devem usar o mesmo código.");return}
-    team=c; try{localStorage.setItem(TK,c)}catch(e){} $("#pf-team").value=""; connect(); toast("Conectado. O que a equipe lançar aparece aqui ao vivo.")};
-  $("#pf-team").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pf-con").click()});
-  $("#pf-out").onclick=()=>{if(!confirm("Sair deste código da equipe? Os lançamentos continuam salvos no servidor; só deixam de aparecer neste aparelho."))return;
-    team="";Q=[];saveQ();PF.t=[];savPF();try{localStorage.removeItem(TK)}catch(e){} connect(); renderPerf()};
+  document.addEventListener("focusout",()=>{if(rp)setTimeout(()=>{if(rp&&!busyIn("body"))refreshUI()},120)});
+  $("#pf-urlgo").onclick=()=>{const u=$("#pf-url").value.trim(); if(!/^https:\/\/.+/i.test(u)){toast("Cole a URL completa do Realtime Database, começando com https://");return}
+    try{localStorage.setItem("azul-shopee-fburl",u.replace(/\/+$/,""))}catch(e){} cloudReady=false; R={}; connect(); netUI(); toast("Modo online ativado.")};
+  $("#pf-url").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pf-urlgo").click()});
+  // o login define a equipe: quem entra já fica conectado a todos os outros
+  addEventListener("azul-login",e=>{team=String(e.detail||""); cloudReady=false; R={}; connect()});
   (function(){
     const v=$("#v-perf");
     $("#nf-date").value=PF.dia;
@@ -921,19 +1097,19 @@ body.full .side,body.full .top,body.full footer{display:none}
     all("[data-pdst]").forEach(b=>b.onclick=()=>{PF.dest=b.dataset.pdst;savPF();renderPerf()});
     $("#pf-mes").onchange=e=>{if(e.target.value){PF.mes=e.target.value;savPF();renderPerf()}};
     $("#pf-dia").onchange=e=>{if(e.target.value){PF.dia=e.target.value;$("#nf-date").value=e.target.value;savPF();renderPerf()}};
-    $("#pf-meta").onchange=e=>{PF.meta=Math.min(100,Math.max(1,n(e.target.value)||95));savPF();cloudSend("PUT","/cfg",{meta:PF.meta,tol:PF.tol});renderPerf()};
-    $("#pf-tol").onchange=e=>{PF.tol=Math.max(0,Math.round(n(e.target.value)));savPF();cloudSend("PUT","/cfg",{meta:PF.meta,tol:PF.tol});renderPerf()};
+    $("#pf-meta").onchange=e=>{PF.meta=Math.min(100,Math.max(1,n(e.target.value)||95));savPF();renderPerf()};
+    $("#pf-tol").onchange=e=>{PF.tol=Math.max(0,Math.round(n(e.target.value)));savPF();renderPerf()};
     $("#nf-add").onclick=()=>{
       const dt=$("#nf-date").value,ds=$("#nf-dest").value,sd=$("#nf-sd").value,ad=$("#nf-ad").value;
       if(!dt||!sd||!ad){toast("Informe a data, a saída acordada (Teca) e a chegada acordada (HUB).");return}
       const via=$("#nf-via").value.trim()||("V"+(PF.t.filter(t=>t.date===dt&&t.dest===ds).length+1));
-      const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,dest:ds,via:via,sd:sd,sr:$("#nf-sr").value,ad:ad,ar:$("#nf-ar").value};PF.t.push(o);cloudSend("PUT","/trips/"+o.id,o);
+      const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:dt,dest:ds,via:via,sd:sd,sr:$("#nf-sr").value,ad:ad,ar:$("#nf-ar").value};PF.t.push(o);
       PF.mes=dt.slice(0,7);if(PF.mode==="dia")PF.dia=dt;savPF();
       ["#nf-via","#nf-sd","#nf-sr","#nf-ad","#nf-ar"].forEach(q=>$(q).value="");
       renderPerf();toast("Viagem "+via+" · "+ds+" adicionada.");
     };
-    v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=PF.t.find(x=>x.id===id);if(!r)return;r[t.dataset.f]=t.dataset.f==="via"?(t.value.trim()||r.via):t.value;savPF();cloudSend("PUT","/trips/"+r.id,r);renderPerf()});
-    v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta viagem?")){PF.t=PF.t.filter(x=>x.id!==b.dataset.del);cloudSend("DELETE","/trips/"+b.dataset.del);savPF();renderPerf()}});
+    v.addEventListener("change",e=>{const t=e.target,id=t.dataset&&t.dataset.id;if(!id)return;const r=PF.t.find(x=>x.id===id);if(!r)return;r[t.dataset.f]=t.dataset.f==="via"?(t.value.trim()||r.via):t.value;savPF();renderPerf()});
+    v.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(confirm("Excluir esta viagem?")){PF.t=PF.t.filter(x=>x.id!==b.dataset.del);savPF();renderPerf()}});
   })();
   connect();
   const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf"};
@@ -948,6 +1124,47 @@ body.full .side,body.full .top,body.full footer{display:none}
   $("#print").onclick=()=>window.print();
   $("#reset").onclick=()=>{if(confirm("Restaurar os valores originais do destino "+S.dest+"?")){delete S.d[S.dest];save();load();}};
   renderHist(); load(); 
+})();
+</script>
+
+<script>
+// ---------- Login (barreira visual no navegador) ----------
+(function(){
+  var HS="fe54fe5d99e9f55c72f37a375c6bfeba4db68e959ba0d3880d5f2414f65e6e41", HC=6490439141754643, AK="azul-shopee-auth", html=document.documentElement;
+  function cyrb(str){var h1=0xdeadbeef,h2=0x41c6ce57,i,ch;for(i=0;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+  function teamOf(u,p){
+    var m="team|"+u.trim().toLowerCase().replace(/\s+/g," ")+"\n"+p;
+    if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(m)).then(function(b){return "t"+Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("").slice(0,32)});
+    return Promise.resolve("t"+cyrb(m).toString(36)+cyrb(m+"2").toString(36)+cyrb(m+"3").toString(36));
+  }
+  function check(u,p){
+    var m=u.trim().toLowerCase().replace(/\s+/g," ")+"\n"+p;
+    if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(m)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")===HS});
+    return Promise.resolve(cyrb(m)===HC);
+  }
+  var $=function(q){return document.querySelector(q)}, card=$("#lgn-card"), err=$("#lgn-err"), go=$("#lgn-go"), u=$("#lgn-u"), p=$("#lgn-p");
+  function logos(){var a=document.querySelector("[data-logo=azul]"),s=document.querySelector("[data-logo=shopee]");if(!a||!s)return;
+    function cp(i){var l=i.parentNode.cloneNode(true);l.removeAttribute("title");l.classList.remove("logo");var x=l.querySelector("input");if(x)x.remove();return l.outerHTML}
+    $("#lgn-logos").innerHTML=cp(a)+'<i class="vr"></i>'+cp(s)}
+  logos(); setTimeout(logos,400);
+  function fail(msg){err.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg>'+msg;card.classList.remove("sh");void card.offsetWidth;card.classList.add("sh");go.disabled=false;go.firstChild.textContent="Entrar"}
+  $("#lgn-eye").onclick=function(){var s=p.type==="password";p.type=s?"text":"password";this.setAttribute("aria-label",s?"Ocultar senha":"Mostrar senha")};
+  [u,p].forEach(function(i){i.addEventListener("input",function(){err.textContent=""})});
+  $("#lgn-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!u.value.trim()||!p.value){fail("Informe o usuário e a senha.");(u.value.trim()?p:u).focus();return}
+    go.disabled=true;go.firstChild.textContent="Entrando…";
+    check(u.value,p.value).then(function(ok){
+      if(!ok){fail("Usuário ou senha incorretos.");p.select();return}
+      teamOf(u.value,p.value).then(function(tm){var st=($("#lgn-k").checked)?localStorage:sessionStorage;try{st.setItem(AK,"1");st.setItem("azul-shopee-team",tm)}catch(x){}window.dispatchEvent(new CustomEvent("azul-login",{detail:tm}))});
+      var L=$("#lgn");L.classList.add("out");
+      setTimeout(function(){html.classList.remove("lk");L.classList.remove("out");p.value="";p.type="password";go.disabled=false;go.firstChild.textContent="Entrar";window.dispatchEvent(new Event("resize"))},520);
+    })
+  });
+  $("#lgout").onclick=function(){
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("azul-shopee-")===0&&k!=="azul-shopee-fburl")localStorage.removeItem(k)});sessionStorage.clear()}catch(x){}
+    location.reload()};
+  if(html.classList.contains("lk"))setTimeout(function(){u.focus()},300);
 })();
 </script>
 </body>
