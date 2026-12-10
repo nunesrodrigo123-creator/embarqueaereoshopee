@@ -565,9 +565,9 @@ html.lk body{overflow:hidden}
 <section class="sec">
   <h2>Overview</h2>
   <div class="grid">
-    <div class="card"><h3 contenteditable data-k="l12">Total Recebidas</h3><div class="tri"><div class="x0" hidden><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd0"></div><div class="val" contenteditable inputmode="numeric" data-k="rq0">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd1"></div><div class="val" contenteditable inputmode="numeric" data-k="rq1">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd2"></div><div class="val" contenteditable inputmode="numeric" data-k="rq2">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd3"></div><div class="val" contenteditable inputmode="numeric" data-k="rq3">0</div></div></div></div>
-    <div class="card"><h3 contenteditable data-k="l13">Total Embarcadas</h3><div class="tri"><div class="x0" hidden><div class="val sm" contenteditable data-ph="dd/mm" data-k="td0"></div><div class="val" contenteditable inputmode="numeric" data-k="tq0">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="td1"></div><div class="val" contenteditable inputmode="numeric" data-k="tq1">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="td2"></div><div class="val" contenteditable inputmode="numeric" data-k="tq2">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="td3"></div><div class="val" contenteditable inputmode="numeric" data-k="tq3">0</div></div></div></div>
-    <div class="card"><h3 contenteditable data-k="l14">Total no Piso</h3><div class="val" contenteditable inputmode="numeric" data-k="tpiso">0</div></div>
+    <div class="card"><h3 contenteditable data-k="l12">Total Recebidas</h3><div class="tri"><div class="x0"><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd0"></div><div class="val" contenteditable inputmode="numeric" data-k="rq0">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd1"></div><div class="val" contenteditable inputmode="numeric" data-k="rq1">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd2"></div><div class="val" contenteditable inputmode="numeric" data-k="rq2">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="rd3"></div><div class="val" contenteditable inputmode="numeric" data-k="rq3">0</div></div></div></div>
+    <div class="card"><h3 contenteditable data-k="l13">Total Embarcadas</h3><div class="tri"><div class="x0"><div class="val sm" contenteditable data-ph="dd/mm" data-k="td0"></div><div class="val" contenteditable inputmode="numeric" data-k="tq0">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="td1"></div><div class="val" contenteditable inputmode="numeric" data-k="tq1">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="td2"></div><div class="val" contenteditable inputmode="numeric" data-k="tq2">0</div></div><div><div class="val sm" contenteditable data-ph="dd/mm" data-k="td3"></div><div class="val" contenteditable inputmode="numeric" data-k="tq3">0</div></div></div></div>
+    <div class="card"><h3 contenteditable data-k="l14">Total no Piso</h3><div class="tri"><div><div class="val sm">Dia anterior</div><div class="val" contenteditable inputmode="numeric" data-k="tpisop">0</div></div><div><div class="val sm">Dia atual</div><div class="val" contenteditable inputmode="numeric" data-k="tpiso">0</div></div></div></div>
     <div class="card"><h3 contenteditable data-k="l15">Embarcadas 1: data (ex.: 25/11)</h3><div class="val sm" contenteditable data-ph="Automático (D-1)" data-k="ed1"></div></div>
     <div class="card"><h3 contenteditable data-k="l16">Embarcadas 1: quantidade</h3><div class="val" contenteditable inputmode="numeric" data-k="en1">0</div></div>
     <div class="card"><h3 contenteditable data-k="l17">Embarcadas 1: voos</h3><div class="val sm" contenteditable data-ph="Um por linha. Ex.: AD2025" data-k="ev1"></div></div>
@@ -578,7 +578,7 @@ html.lk body{overflow:hidden}
 </section>
 
 <section class="sec">
-  <h2>Previsão</h2>
+  <h2>Previsão de entrega</h2>
   <div class="grid">
     <div class="card"><h3 contenteditable data-k="l9">Projeção de embarque</h3><div class="val" contenteditable inputmode="numeric" data-k="proj">10</div></div>
     <div class="card"><h3 contenteditable data-k="l10">Previsão fretamentos</h3><div class="val" contenteditable data-k="fret" data-ph="—">27/nov</div></div>
@@ -704,7 +704,7 @@ html.lk body{overflow:hidden}
   // Valores padrão exibidos para todos os visitantes do site. Edite aqui e faça commit no GitHub.
   // lancado:true = destino com dados lançados; false = aparece como "Nenhum dado lançado" no overview.
   const DEFAULTS={data:"2026-11-26",
-    PVH:{lancado:true,rem:"1",rec:"7",emb:"10",piso:"0",back:"2",rem2:"0",hemb:"0",hrec:"7",proj:"10",fret:"27/nov",obs:"Voo matutino atrasado",voos:"",trec:"17",temb:"14",tpiso:"06"},
+    PVH:{lancado:true,rem:"1",rec:"7",emb:"10",piso:"0",back:"2",rem2:"0",hemb:"0",hrec:"7",proj:"10",fret:"27/nov",obs:"Voo matutino atrasado",voos:"",trec:"17",temb:"14",tpiso:"06",tpisop:"0"},
     FOR:{lancado:false,rem:"0",rec:"0",emb:"0",piso:"0",back:"0",rem2:"0",hemb:"0",hrec:"0",proj:"0",fret:"",obs:"",voos:""},
     MAO:{lancado:false,rem:"0",rec:"0",emb:"0",piso:"0",back:"0",rem2:"0",hemb:"0",hrec:"0",proj:"0",fret:"",obs:"",voos:""}};
   const KEY="azul-shopee-painel-v2", GL={titulo:1,sub:1};
@@ -716,7 +716,7 @@ html.lk body{overflow:hidden}
   const launched=dst=>!!get(dst,"lancado");
   const txt=el=>el.innerText.replace(/\n+$/,"");
   const n=x=>{const v=parseFloat(String(x==null?"0":x).replace(",","."));return isNaN(v)?0:v};
-  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos","trec","temb","tpiso","ed1","en1","ev1","ed2","en2","ev2","rd0","rq0","td0","tq0","rd1","rq1","rd2","rq2","rd3","rq3","td1","tq1","td2","tq2","td3","tq3"];
+  const KEYS=["rem","rec","emb","piso","back","rem2","hemb","hrec","proj","fret","obs","voos","trec","temb","tpiso","tpisop","ed1","en1","ev1","ed2","en2","ev2","rd0","rq0","td0","tq0","rd1","rq1","rd2","rq2","rd3","rq3","td1","tq1","td2","tq2","td3","tq3"];
   const TXT=k=>k==="fret"||k==="obs"||k==="voos"||/^(rd|td)\d$/.test(k)||k==="ed1"||k==="ev1"||k==="ed2"||k==="ev2";
   const vals=dst=>{const v={};KEYS.forEach(k=>{const g=get(dst,k);v[k]=g==null?(TXT(k)?"":"0"):g});return v};
 
@@ -733,7 +733,7 @@ html.lk body{overflow:hidden}
       if(GL[k]) v=S[k];
       else{v=get(S.dest,k); if(v==null) v=labDef[k]!=null?labDef[k]:(TXT(k)?"":"0")}
       if(v!=null) el.textContent=v;});
-    all(".x0").forEach(x=>x.hidden=S.dest!=="MAO");
+    
     chips();
   }
   const d=$("#data"); d.value=S.data||DEFAULTS.data;
@@ -777,29 +777,29 @@ html.lk body{overflow:hidden}
   const ic=k=>`<i class="ic">${IC[k]}</i>`;
   function card(dst,o,ds,ov,eid){
     ov=ov||{}; const E=(k,d)=>`<span contenteditable spellcheck="false" data-o="${k}">${esc(ov[k]!=null?ov[k]:d)}</span>`;
-    const pfv=x=>{if(!x||!x.lancado)return "0%";let r=0,e=0;(dst==="MAO"?[0,1,2,3]:[1,2,3]).forEach(i=>{r+=n(x["rq"+i]);e+=n(x["tq"+i])});const p=r>0?Math.min(e/r,1):metrics(x).p;return Math.round(p*100)+"%"};
+    const pfv=x=>{if(!x||!x.lancado)return "0%";let r=0,e=0;[0,1,2,3].forEach(i=>{r+=n(x["rq"+i]);e+=n(x["tq"+i])});const p=r>0?Math.min(e/r,1):metrics(x).p;return Math.round(p*100)+"%"};
     const h=`<header class="hc"><span class="bd">${E("bd",dst)}</span><div class="pf"><span class="pv">${E("pf",pfv(o))}</span><span class="pl">${E("pfl","Performance")}</span></div></header>`;
     const at=`<article class="ov" data-eid="${eid||""}" data-dst="${dst}">`;
     if(!o||!o.lancado) return `${at}${h}<p class="mut" style="margin-top:14px">${E("nd","Nenhum dado lançado para "+dst)}</p></article>`;
     const v=o, sq=(k,d)=>`<b class="sq">${E(k,d)}</b>`;
-    const box=(ik,lk,l,dk,qk)=>`<div class="tbx"><div class="tt">${ic(ik)}${E(lk,l)}</div><div class="trow">${(dst==="MAO"?[0,1,2,3]:[1,2,3]).map(i=>`<div class="tc"><b class="sq">${E(qk+i,v[qk+i]||"0")}</b><span class="dc">${E(dk+i,v[dk+i]||dmf(ds,3-i))}</span></div>`).join("")}</div></div>`;
-    const pbox=`<div class="tbx"><div class="tt">${ic("floor")}${E("lp","Total no Piso")}</div><div class="trow"><div class="tc">${sq("tpiso",v.tpiso||"0")}</div></div></div>`;
+    const box=(ik,lk,l,dk,qk)=>`<div class="tbx"><div class="tt">${ic(ik)}${E(lk,l)}</div><div class="trow">${[0,1,2,3].map(i=>`<div class="tc"><b class="sq">${E(qk+i,v[qk+i]||"0")}</b><span class="dc">${E(dk+i,v[dk+i]||dmf(ds,3-i))}</span></div>`).join("")}</div></div>`;
+    const pbox=`<div class="tbx"><div class="tt">${ic("floor")}${E("lp","Total no Piso")}</div><div class="trow"><div class="tc">${sq("tpisop",v.tpisop||"0")}<span class="dc">${E("pl0","Dia anterior")}</span></div><div class="tc">${sq("tpiso",v.tpiso||"0")}<span class="dc">${E("pl1","Dia atual")}</span></div></div></div>`;
     const eb=i=>`<div class="eb"><div class="eh">${ic("plane")}${E("el"+i,"Embarcadas")}<span class="ed">${E("ed"+i,v["ed"+i]||dmf(ds,i))}</span>${sq("en"+i,v["en"+i]||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="ev${i}" data-ml data-ph="Voos — um por linha">${esc(ov["ev"+i]!=null?ov["ev"+i]:(v["ev"+i]||""))}</div></div>`;
-    const pv=`<div class="eb"><div class="eh">${ic("trend")}${E("l5","Previsão")}<span class="ed">${E("pd",v.pd||dmf(ds,-1))}</span>${sq("pn",v.pn||v.proj||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="pv" data-ml data-ph="Fretamentos — um por linha">${esc(ov.pv!=null?ov.pv:(v.fret?"Fretamentos: "+v.fret:""))}</div></div>`;
+    const pv=`<div class="eb"><div class="eh">${ic("trend")}${E("l5","Previsão de entrega")}<span class="ed">${E("pd",v.pd||dmf(ds,-1))}</span>${sq("pn",v.pn||v.proj||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="pv" data-ml data-ph="Fretamentos — um por linha">${esc(ov.pv!=null?ov.pv:(v.fret?"Fretamentos: "+v.fret:""))}</div></div>`;
     return `${at}${h}
       <div class="tot">${box("rec","lr","Total Recebidas","rd","rq")}${box("takeoff","le","Total Embarcadas","td","tq")}${pbox}</div>
       <div class="rows">${pv}${eb(2)}</div>
       <div class="sep"></div>
-      <h4>${ic("obs")}${E("l6","Observação/Ocorrências")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
+      <h4>${ic("obs")}${E("l6","Observação")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
   }
   function textFor(dst,o,ds,ov){
     const T=(k,d)=>ov&&ov[k]!=null?ov[k]:d;
     if(!o||!o.lancado) return `*${dst}*\nNenhum dado lançado.`;
-    const v=o, tri=(lk,l,dk,qk)=>T(lk,l).replace(/\s*-\s*$/,"")+": "+(dst==="MAO"?[0,1,2,3]:[1,2,3]).map(i=>T(dk+i,v[dk+i]||dmf(ds,3-i))+" - "+T(qk+i,v[qk+i]||"0")).join(" | "), blk=i=>[`${T("el"+i,"Embarcadas")} ${T("ed"+i,v["ed"+i]||dmf(ds,i))} - ${T("en"+i,v["en"+i]||"0")}`].concat(lines(T("ev"+i,v["ev"+i]||"")).map(x=>"  • "+x));
-    const pr=(()=>{let r=0,e=0;(dst==="MAO"?[0,1,2,3]:[1,2,3]).forEach(i=>{r+=n(v["rq"+i]);e+=n(v["tq"+i])});return Math.round((r>0?Math.min(e/r,1):metrics(v).p)*100)+"%"})();
+    const v=o, tri=(lk,l,dk,qk)=>T(lk,l).replace(/\s*-\s*$/,"")+": "+[0,1,2,3].map(i=>T(dk+i,v[dk+i]||dmf(ds,3-i))+" - "+T(qk+i,v[qk+i]||"0")).join(" | "), blk=i=>[`${T("el"+i,"Embarcadas")} ${T("ed"+i,v["ed"+i]||dmf(ds,i))} - ${T("en"+i,v["en"+i]||"0")}`].concat(lines(T("ev"+i,v["ev"+i]||"")).map(x=>"  • "+x));
+    const pr=(()=>{let r=0,e=0;[0,1,2,3].forEach(i=>{r+=n(v["rq"+i]);e+=n(v["tq"+i])});return Math.round((r>0?Math.min(e/r,1):metrics(v).p)*100)+"%"})();
     return [`*${T("bd",dst)}*`,`${T("pfl","Performance")}: ${T("pf",pr)}`,
-      tri("lr","Total Recebidas","rd","rq"),tri("le","Total Embarcadas","td","tq"),`${T("lp","Total no Piso").replace(/\s*-\s*$/,"")}: ${T("tpiso",v.tpiso||"0")}`]
-      .concat([`${T("l5","Previsão")} ${T("pd",v.pd||dmf(ds,-1))} - ${T("pn",v.pn||v.proj||"0")}`].concat(lines(T("pv",v.fret?"Fretamentos: "+v.fret:"")).map(x=>"  • "+x)),blk(2),[`${T("l6","Observação/Ocorrências")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
+      tri("lr","Total Recebidas","rd","rq"),tri("le","Total Embarcadas","td","tq"),`${T("lp","Total no Piso").replace(/\s*-\s*$/,"")}: ${T("pl0","Dia anterior")} - ${T("tpisop",v.tpisop||"0")} | ${T("pl1","Dia atual")} - ${T("tpiso",v.tpiso||"0")}`]
+      .concat([`${T("l5","Previsão de entrega")} ${T("pd",v.pd||dmf(ds,-1))} - ${T("pn",v.pn||v.proj||"0")}`].concat(lines(T("pv",v.fret?"Fretamentos: "+v.fret:"")).map(x=>"  • "+x)),blk(2),[`${T("l6","Observação")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
   const copy=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>alert(msg))}catch(e){prompt("Copie:",t)}};
   // ---------- Histórico: Overviews gerados ----------
@@ -887,7 +887,7 @@ html.lk body{overflow:hidden}
   }
 
   // editor
-  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog","n"],["rd0","Recebidas: data 0 (esquerda, só MAO)","t"],["rq0","Recebidas: quantidade 0 (esquerda, só MAO)","n"],["rd1","Recebidas: data 1","t"],["rq1","Recebidas: quantidade 1","n"],["rd2","Recebidas: data 2","t"],["rq2","Recebidas: quantidade 2","n"],["rd3","Recebidas: data 3","t"],["rq3","Recebidas: quantidade 3","n"],["td0","Embarcadas: data 0 (esquerda, só MAO)","t"],["tq0","Embarcadas: quantidade 0 (esquerda, só MAO)","n"],["td1","Embarcadas: data 1","t"],["tq1","Embarcadas: quantidade 1","n"],["td2","Embarcadas: data 2","t"],["tq2","Embarcadas: quantidade 2","n"],["td3","Embarcadas: data 3","t"],["tq3","Embarcadas: quantidade 3","n"],["tpiso","Total no Piso","n"],["ed1","Embarcadas 1: data","t"],["en1","Embarcadas 1: quantidade","n"],["ed2","Embarcadas 2: data","t"],["en2","Embarcadas 2: quantidade","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["ev1","Embarcadas 1: voos (um por linha)","ta"],["ev2","Embarcadas 2: voos (um por linha)","ta"],["obs","Observação/Ocorrências","ta"]];
+  const FIELDS=[["rem","Remanescentes","n"],["rec","Recebimento do dia (ontem)","n"],["emb","Embarque realizado (ontem)","n"],["piso","Total no piso fim do dia (D0)","n"],["back","Backlog","n"],["rd0","Recebidas: data 0 (esquerda)","t"],["rq0","Recebidas: quantidade 0 (esquerda)","n"],["rd1","Recebidas: data 1","t"],["rq1","Recebidas: quantidade 1","n"],["rd2","Recebidas: data 2","t"],["rq2","Recebidas: quantidade 2","n"],["rd3","Recebidas: data 3","t"],["rq3","Recebidas: quantidade 3","n"],["td0","Embarcadas: data 0 (esquerda)","t"],["tq0","Embarcadas: quantidade 0 (esquerda)","n"],["td1","Embarcadas: data 1","t"],["tq1","Embarcadas: quantidade 1","n"],["td2","Embarcadas: data 2","t"],["tq2","Embarcadas: quantidade 2","n"],["td3","Embarcadas: data 3","t"],["tq3","Embarcadas: quantidade 3","n"],["tpisop","Total no Piso: Dia anterior","n"],["tpiso","Total no Piso: Dia atual","n"],["ed1","Embarcadas 1: data","t"],["en1","Embarcadas 1: quantidade","n"],["ed2","Embarcadas 2: data","t"],["en2","Embarcadas 2: quantidade","n"],["rem2","Remanescente","n"],["hemb","Lâminas embarcadas (hoje)","n"],["hrec","Recebimento hoje até o momento","n"],["proj","Projeção de embarque","n"],["fret","Previsão fretamentos","t"],["voos","Voos que embarcaram hoje (um por linha)","ta"],["ev1","Embarcadas 1: voos (um por linha)","ta"],["ev2","Embarcadas 2: voos (um por linha)","ta"],["obs","Observação","ta"]];
   const ed=$("#ed"); let E=null, eDest="PVH";
   $("#edf").innerHTML=FIELDS.map(f=>`<label>${f[1]}${f[2]==="ta"?`<textarea id="ef-${f[0]}" rows="3"></textarea>`:`<input id="ef-${f[0]}" type="text"${f[2]==="n"?' inputmode="decimal"':""}>`}</label>`).join("");
   $("#edc").innerHTML=DESTS.map(x=>`<button class="chip" data-e="${x}" aria-pressed="false">${x}</button>`).join("");
