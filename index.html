@@ -266,6 +266,16 @@ body.full .side,body.full .top,body.full footer{display:none}
 .tri [hidden]{display:none}
 .tri .val{font-size:28px;margin-top:4px}.tri .val.sm{font-size:14px;min-height:0;margin:0}
 .ov h4{display:flex;align-items:center;gap:8px}
+/* ===== Cabeçalho Previsão/Embarcadas em uma linha ===== */
+.ov{container-type:inline-size}
+.eh{font-size:15px;gap:6px}
+@supports (font-size:1cqw){.eh{font-size:clamp(10px,4.8cqw,19px)}}
+.eh [data-o]{white-space:nowrap}
+.eh>span:not(.ic):not(.ed):not(.sq){flex:0 1 auto;min-width:0}
+.eh .ed{font-size:.85em}
+.eh .ed [data-o]{min-width:2.6em}
+.eh .sq{font-size:1.15em;min-width:1.9em;padding:3px 8px}
+.eh .sq [data-o]{min-width:1em}
 /* ===== Apresentação Overview: Embarcadas centralizado ===== */
 .pc .eb{text-align:center}
 .pc .eh{justify-content:center;gap:12px}
