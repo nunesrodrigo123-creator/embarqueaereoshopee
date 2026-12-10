@@ -1208,6 +1208,8 @@ html.lk body{overflow:hidden}
     $("#sj-print").onclick=()=>window.print();
   })();
   connect();
+  // dados protegidos: pede ao navegador armazenamento permanente (não apagar os dados sozinho)
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   const V={painel:"#v-painel",hist:"#v-hist",apres:"#v-apres",pontos:"#v-pontos",prog:"#v-prog",perf:"#v-perf",sj:"#v-sj"};
   all(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.tab; if(k==="apres"||k==="prog")goFull(); if(t.getAttribute("aria-pressed")==="true")return;
     const ld=$("#ld"), fp=ld.querySelector(".fp"); ld.hidden=false; fp.style.animation="none"; void fp.offsetWidth; fp.style.animation="";
@@ -1258,7 +1260,7 @@ html.lk body{overflow:hidden}
     })
   });
   $("#lgout").onclick=function(){
-    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("azul-shopee-")===0&&k!=="azul-shopee-fburl")localStorage.removeItem(k)});sessionStorage.clear()}catch(x){}
+    try{[localStorage,sessionStorage].forEach(function(st){st.removeItem(AK);st.removeItem("azul-shopee-team")})}catch(x){}
     location.reload()};
   if(html.classList.contains("lk"))setTimeout(function(){u.focus()},300);
 })();
