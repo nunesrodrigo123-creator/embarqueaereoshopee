@@ -269,10 +269,10 @@ body.full .side,body.full .top,body.full footer{display:none}
 /* ===== Cabeçalho Previsão/Embarcadas em uma linha ===== */
 .ov{container-type:inline-size}
 .eh{font-size:15px;gap:6px}
-@supports (font-size:1cqw){.eh{font-size:clamp(10px,4.2cqw,19px)}}
+@supports (font-size:1cqw){.eh{font-size:clamp(10px,4.6cqw,20px)}}
 .eh [data-o]{white-space:nowrap}
 .eh>span:not(.ic):not(.ed):not(.sq){flex:0 1 auto;min-width:0}
-.eh .ed{font-size:.85em}
+.eh .ed{font-size:.8em}
 .eh .ed [data-o]{min-width:2.6em}
 .eh .sq{font-size:20px;min-width:54px;padding:6px 8px;border-radius:10px;flex:none;margin-left:auto}
 .eh .sq [data-o]{min-width:1.4em}
@@ -798,7 +798,7 @@ html.lk body{overflow:hidden}
     const pv=`<div class="eb"><div class="eh">${ic("trend")}${E("l5","Previsão de entrega")}<span class="ed">${E("pd",v.pd||dmf(ds,-1))}</span>${sq("pn",v.pn||v.proj||"0")}</div><div class="vl" contenteditable spellcheck="false" data-o="pv" data-ml data-ph="Fretamentos — um por linha">${esc(ov.pv!=null?ov.pv:(v.fret?"Fretamentos: "+v.fret:""))}</div></div>`;
     return `${at}${h}
       <div class="tot">${box("rec","lr","Total Recebidas","rd","rq")}${box("takeoff","le","Total Embarcadas","td","tq")}${pbox}</div>
-      <div class="rows">${pv}${eb(2)}</div>
+      <div class="rows">${eb(2)}${pv}</div>
       <div class="sep"></div>
       <h4>${ic("obs")}${E("l6","Observação")}</h4><p class="${v.obs?"":"mut"}">${E("ob",v.obs||"Sem observações.")}</p></article>`;
   }
@@ -809,7 +809,7 @@ html.lk body{overflow:hidden}
     const pr=(()=>{let r=0,e=0;[0,1,2,3].forEach(i=>{r+=n(v["rq"+i]);e+=n(v["tq"+i])});return Math.round((r>0?Math.min(e/r,1):metrics(v).p)*100)+"%"})();
     return [`*${T("bd",dst)}*`,`${T("pfl","Performance")}: ${T("pf",pr)}`,
       tri("lr","Total Recebidas","rd","rq"),tri("le","Total Embarcadas","td","tq"),`${T("lp","Total no Piso").replace(/\s*-\s*$/,"")}: ${T("pl0","Dia anterior")} - ${T("tpisop",v.tpisop||"0")} | ${T("pl1","Dia atual")} - ${T("tpiso",v.tpiso||"0")}`]
-      .concat([`${T("l5","Previsão de entrega")} ${T("pd",v.pd||dmf(ds,-1))} - ${T("pn",v.pn||v.proj||"0")}`].concat(lines(T("pv",v.fret?"Fretamentos: "+v.fret:"")).map(x=>"  • "+x)),blk(2),[`${T("l6","Observação")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
+      .concat(blk(2),[`${T("l5","Previsão de entrega")} ${T("pd",v.pd||dmf(ds,-1))} - ${T("pn",v.pn||v.proj||"0")}`].concat(lines(T("pv",v.fret?"Fretamentos: "+v.fret:"")).map(x=>"  • "+x)),[`${T("l6","Observação")}: ${T("ob",v.obs||"sem observações")}`]).join("\n");
   }
   const copy=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>alert(msg))}catch(e){prompt("Copie:",t)}};
   // ---------- Histórico: Overviews gerados ----------
